@@ -1,0 +1,186 @@
+{
+  "scope": "Unreferenced historical review logs only; all runs, manifests, models, data and references preserved",
+  "removed": [
+    {
+      "path": "plan/review/efficient-storage-complete-unit.log",
+      "bytes": 46285,
+      "sha256": "c105c3de41ee44fe9542be8be176f1606cc146098a22d6ff9ab7f9e3a1b38b0b"
+    },
+    {
+      "path": "plan/review/efficient-storage-existing-compression-final.log",
+      "bytes": 6154,
+      "sha256": "344205ed79a676d3c0f46d7778978a7137eaa186316f9484b7b31091219e54cd"
+    },
+    {
+      "path": "plan/review/efficient-storage-existing-compression.log",
+      "bytes": 2052,
+      "sha256": "5ce160fe7ac0acb7577503d54b21334a6c05e055e24127ebc7c82e84f3aa9434"
+    },
+    {
+      "path": "plan/review/efficient-storage-final-components.log",
+      "bytes": 1463,
+      "sha256": "962169779b67898aab5f53036841f8d45628f7558e9500c2f02b7cd521994c03"
+    },
+    {
+      "path": "plan/review/efficient-storage-final-static.log",
+      "bytes": 1622,
+      "sha256": "c797ac814a608202aa4eaf0d36a4377b32a300af16d2eac68f72229a2a4de2c0"
+    },
+    {
+      "path": "plan/review/efficient-storage-final.log",
+      "bytes": 1094,
+      "sha256": "de4f20def11b07b437e9be753cdb4e88c1df761b792c9d059fca3b4d400ae7f2"
+    },
+    {
+      "path": "plan/review/efficient-storage-full-final.log",
+      "bytes": 45919,
+      "sha256": "ffe4c61956490db1046c97abe7d807e9cdcb3177c97baf93889325241133e656"
+    },
+    {
+      "path": "plan/review/efficient-storage-full-unit.log",
+      "bytes": 45484,
+      "sha256": "f3c4155c1d63236b2c7ba988117c59e8a0e8dcc58bba804a71fc6078373551e1"
+    },
+    {
+      "path": "plan/review/efficient-storage-integrity-regression.log",
+      "bytes": 1061,
+      "sha256": "e4fda76238c30e89f14eefab6dae7ce05aade694aa4e8e72827c265a856a848c"
+    },
+    {
+      "path": "plan/review/efficient-storage-latest-components.log",
+      "bytes": 1656,
+      "sha256": "5e908595ae937084cf38ccef40121cea405e741951a4949ebd211f71f10aad30"
+    },
+    {
+      "path": "plan/review/efficient-storage-reader-regression.log",
+      "bytes": 3489,
+      "sha256": "b307c987fbcec6c15d498220a1a2a9d68cc79baba48bec45cbbef42db9c14f8f"
+    },
+    {
+      "path": "plan/review/efficient-storage-static.log",
+      "bytes": 1622,
+      "sha256": "c797ac814a608202aa4eaf0d36a4377b32a300af16d2eac68f72229a2a4de2c0"
+    },
+    {
+      "path": "plan/review/efficient-storage-tests.log",
+      "bytes": 1052,
+      "sha256": "e5842b99874e3fa58adaf2444123c5284bf83303c575683d076321645c81cea4"
+    },
+    {
+      "path": "plan/review/efficient-storage-worker-current.log",
+      "bytes": 7544,
+      "sha256": "35ab9eff52e35beac9bdabb73729c280c287374421296a7c70e554d55d7dc1aa"
+    },
+    {
+      "path": "plan/review/efficient-storage-worker-final.log",
+      "bytes": 7661,
+      "sha256": "650f187d758ba29f899a401fcdec1c46ba6b0985dc75845fa44423fce64c8244"
+    },
+    {
+      "path": "plan/review/lfs-cache-prune.log",
+      "bytes": 205,
+      "sha256": "73a8394c7884c810a913edb6d727a9892bf9dbd0750cea970acb49c9b338ee34"
+    },
+    {
+      "path": "plan/review/main-v3-targeted-final.log",
+      "bytes": 1097,
+      "sha256": "6119fcb8b3cd7cfbabfd1522d1e77583f74974a287647155d831a87de28ed9f9"
+    },
+    {
+      "path": "plan/review/main-v3-targeted.log",
+      "bytes": 4621,
+      "sha256": "45d99592654945c6749a7defc8306631a3b277988fb89b94ff35f88ff8731027"
+    },
+    {
+      "path": "plan/review/main-v3-unit-final.log",
+      "bytes": 36180,
+      "sha256": "a43bd5258bc516b0802d6463a233e3964cd4ecfbf2bf83b4f2ee7900f6b9bd8f"
+    },
+    {
+      "path": "plan/review/main-v3-unit-initial.log",
+      "bytes": 36776,
+      "sha256": "5a99cc6b5a336b3330608dee4bdf44547e0b09dba37dbf1199aded6a9cd841fc"
+    },
+    {
+      "path": "plan/review/main-v3-worker.log",
+      "bytes": 1395,
+      "sha256": "8d88fdfb1607021585a2d039994e3f02058f40ace2014231b5efee7a9a723a09"
+    },
+    {
+      "path": "plan/review/p4-unit-expanded-20261121.log",
+      "bytes": 5086,
+      "sha256": "28d4063a840ee4825986388c19d9835fe6281e6737491086d16a1c9ac9a31f07"
+    },
+    {
+      "path": "plan/review/p4-unit-full-initial-20261121.log",
+      "bytes": 22963,
+      "sha256": "ddf979c5d2a2b0ea80783a665e21bc82c6b9f2b468f8a425bf4c53cc639cd12f"
+    },
+    {
+      "path": "plan/review/p4-unit-initial-20261121.log",
+      "bytes": 2362,
+      "sha256": "f88bd8755555a401f0b69ca56707d54c0bdf7608823abcbb61595f94d8c034eb"
+    },
+    {
+      "path": "plan/review/p5-regenerated-protocol-tests.log",
+      "bytes": 427,
+      "sha256": "bfb530803172154f0d0000e0c15aab23ca258565839e8c5ba1307a18fe7e8fa0"
+    },
+    {
+      "path": "plan/review/p5-regenerated-static.log",
+      "bytes": 1622,
+      "sha256": "c797ac814a608202aa4eaf0d36a4377b32a300af16d2eac68f72229a2a4de2c0"
+    },
+    {
+      "path": "plan/review/protocol-preflight-static.log",
+      "bytes": 1622,
+      "sha256": "c797ac814a608202aa4eaf0d36a4377b32a300af16d2eac68f72229a2a4de2c0"
+    },
+    {
+      "path": "plan/review/protocol-preflight-tests.log",
+      "bytes": 427,
+      "sha256": "19611d1fd182702456727e562b7dc19e894941fb6891204254ce19ed79df8fc6"
+    },
+    {
+      "path": "plan/review/storage-p4-initial.log",
+      "bytes": 4565,
+      "sha256": "b172eed4eca4bb88ec18ab26ecc5065d52720318340c3a20b09ee1aabffa2ba3"
+    },
+    {
+      "path": "plan/review/storage-worker-initial.log",
+      "bytes": 5930,
+      "sha256": "6531a9cbc50d70051650f8db119ea50b9d20302902a7500206b7143bfcfdcd0b"
+    },
+    {
+      "path": "plan/review/tensorboard-live-test.log",
+      "bytes": 272,
+      "sha256": "01518952c3b7d8919e18968978298a387374731d47c64852c843fffdc550d8f7"
+    },
+    {
+      "path": "plan/review/tensorboard-native-events.log",
+      "bytes": 272,
+      "sha256": "390871b64abdb56120b817de8453e40d88a051e915b0814b0ee328c74aeb4ea4"
+    },
+    {
+      "path": "plan/review/tensorboard-native-static.log",
+      "bytes": 1622,
+      "sha256": "c797ac814a608202aa4eaf0d36a4377b32a300af16d2eac68f72229a2a4de2c0"
+    },
+    {
+      "path": "plan/review/tensorboard-native-worker.log",
+      "bytes": 1395,
+      "sha256": "e4c4db52fdc353611d7620eb88484d49058362c0e43c92887237d5932909580f"
+    },
+    {
+      "path": "plan/review/training-console-worker.log",
+      "bytes": 3030,
+      "sha256": "8e76be1eaab293cd83673b25cff56ac1267237784ab9b72acb27061e62d83331"
+    },
+    {
+      "path": "plan/review/training-progress-static.log",
+      "bytes": 1622,
+      "sha256": "c797ac814a608202aa4eaf0d36a4377b32a300af16d2eac68f72229a2a4de2c0"
+    }
+  ],
+  "total_bytes": 307649
+}

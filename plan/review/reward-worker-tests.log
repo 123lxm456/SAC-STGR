@@ -1,0 +1,26 @@
+E
+======================================================================
+ERROR: test_p5_worker (unittest.loader._FailedTest.test_p5_worker)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_p5_worker
+Traceback (most recent call last):
+  File "D:\Anaconda3\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\Anaconda3\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "\\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\tests\test_p5_worker.py", line 18, in <module>
+    import p5_worker
+  File "\\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\scripts\p5_worker.py", line 22, in <module>
+    from Env import Env
+  File "\\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\src\sac_rwb\Env.py", line 2, in <module>
+    from core.sumo_interface import SUMO
+  File "\\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\src\sac_rwb\core\sumo_interface.py", line 3, in <module>
+    import sumolib
+ModuleNotFoundError: No module named 'sumolib'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

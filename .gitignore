@@ -1,0 +1,29 @@
+# Local reference copies and remote P0 run artifacts
+/references/
+
+
+
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.local-test-deps/
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+
+.DS_Store
+Thumbs.db
+
+
+
+
+# Temporary disk-mapped replay is not an experiment result or resume checkpoint.
+replay-cache/

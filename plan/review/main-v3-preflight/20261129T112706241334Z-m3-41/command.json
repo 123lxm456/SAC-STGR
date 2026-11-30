@@ -1,0 +1,16 @@
+[
+  "D:\\Anaconda3\\python.exe",
+  "-B",
+  "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\scripts\\p5_worker.py",
+  "train",
+  "--plan",
+  "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\plan\\review\\main-v3-preflight\\20261129T112706241334Z-m3-41\\plan.json",
+  "--variant",
+  "m3",
+  "--seed",
+  "41",
+  "--output",
+  "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\plan\\review\\main-v3-preflight\\20261129T112706241334Z-m3-41\\online\\m3\\41",
+  "--device",
+  "cuda"
+]

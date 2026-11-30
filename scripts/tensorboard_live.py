@@ -1,0 +1,132 @@
+"""Mirror existing training JSON logs into TensorBoard without restarting SAC."""
+import argparse
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import time
+
+
+class ScalarWriter:
+    """TensorBoard events directly; mirroring does not need a GPU or PyTorch."""
+    def __init__(self, directory):
+        from tensorboard.summary.writer.event_file_writer import EventFileWriter
+        self.writer = EventFileWriter(str(directory))
+
+    def add_scalar(self, tag, value, step):
+        from tensorboard.compat.proto.event_pb2 import Event
+        from tensorboard.compat.proto.summary_pb2 import Summary
+        self.writer.add_event(Event(wall_time=time.time(), step=step,
+                                    summary=Summary(value=[Summary.Value(tag=tag, simple_value=float(value))])))
+
+    def flush(self):
+        self.writer.flush()
+
+    def close(self):
+        self.writer.close()
+
+
+def log_training(writer, row):
+    step = row['decision_steps']
+    for key in ('sac_updates', 'risk_updates', 'risk_prevalence', 'risk_weight', 'risk_loss'):
+        if row.get(key) is not None:
+            writer.add_scalar('training/' + key, row[key], step)
+    for key, value in row.get('losses', {}).items():
+        if key != 'updates' and value is not None:
+            writer.add_scalar('loss/' + key, value, step)
+
+
+def log_episode(writer, row, episode):
+    for key in ('collision_events_per_1000_departed', 'aql', 'awt', 'mean_speed',
+                'arrived', 'collision_pair_events', 'departed', 'simulation_steps'):
+        if row.get(key) is not None:
+            writer.add_scalar('episode/' + key, row[key], episode)
+
+
+def log_reward(writer, row):
+    for key in ('reward_sum', 'reward_mean', 'reward_count'):
+        if row.get(key) is not None:
+            writer.add_scalar('reward/' + key, row[key], row['episode'])
+            writer.add_scalar('reward_by_decision/' + key, row[key], row['decision_steps'])
+
+
+class LogMirror:
+    def __init__(self, model_dir, writer):
+        self.model_dir = Path(model_dir)
+        self.writer = writer
+        self.offset = 0
+        self.episodes = set()
+        self.reward_episodes = set()
+
+    def poll(self):
+        path = self.model_dir / 'training.jsonl'
+        if path.exists():
+            with path.open('rb') as stream:
+                stream.seek(self.offset)
+                while True:
+                    line = stream.readline()
+                    # Leave partial writes for the next poll.
+                    if not line or not line.endswith(b'\n'):
+                        break
+                    row = json.loads(line.decode('utf-8'))
+                    log_training(self.writer, row)
+                    self.offset = stream.tell()
+        # Each file covers one reset segment. Use episode index, not an invented
+        # global simulation-step axis or an average over repeated vehicle IDs.
+        for path in sorted(self.model_dir.glob('metrics-episode-*.json')):
+            if path.name in self.episodes:
+                continue
+            try:
+                row = json.loads(path.read_text(encoding='utf-8'))
+            except json.JSONDecodeError:
+                continue  # Writer may still be writing this episode summary.
+            episode = int(path.stem.rsplit('-', 1)[1]) + 1
+            log_episode(self.writer, row, episode)
+            self.episodes.add(path.name)
+        for path in sorted(self.model_dir.glob('reward-episode-*.json')):
+            if path.name in self.reward_episodes:
+                continue
+            try:
+                row = json.loads(path.read_text(encoding='utf-8'))
+            except json.JSONDecodeError:
+                continue
+            log_reward(self.writer, row)
+            self.reward_episodes.add(path.name)
+        self.writer.flush()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-dir', type=Path, required=True,
+                        help='The exact run directory printed by run_candidate.py')
+    parser.add_argument('--variant', default='m1')
+    parser.add_argument('--seed', type=int, default=41)
+    parser.add_argument('--poll-seconds', type=float, default=2.0)
+    parser.add_argument('--once', action='store_true', help='Export existing logs and exit')
+    args = parser.parse_args()
+    if args.poll_seconds <= 0:
+        parser.error('--poll-seconds must be positive')
+    run = args.run_dir.resolve(strict=True)
+    model_dir = run / 'online' / args.variant / str(args.seed)
+    if not model_dir.is_dir():
+        parser.error('Model directory does not exist yet: ' + str(model_dir))
+    timestamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    events = run / 'tensorboard' / (args.variant + '-' + str(args.seed)) / timestamp
+    events.mkdir(parents=True, exist_ok=False)
+    writer = ScalarWriter(events)
+    mirror = LogMirror(model_dir, writer)
+    print('TensorBoard logdir: {}'.format(run / 'tensorboard'), flush=True)
+    print('Loss x-axis: decision steps; episode metrics x-axis: reset segment index.', flush=True)
+    try:
+        while True:
+            mirror.poll()
+            if args.once or (run / 'exitcode').exists():
+                break
+            time.sleep(args.poll_seconds)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        writer.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,14 @@
+{
+  "scope": "Independent JSON-to-TensorBoard mirror; training code and original logs untouched",
+  "test_command": "python -W ignore::DeprecationWarning -B -m unittest discover -s tests -p test_tensorboard_live.py -v",
+  "event_writer": "TensorBoard 2.11.2 EventFileWriter",
+  "verification": "Official Event protobuf decoded from real TFRecord files; checked scalar values, step axes, incremental reads, incomplete writes, null skipping and no duplicate emission",
+  "passed": true,
+  "python37_syntax_passed": true,
+  "references_unchanged": true,
+  "remote_server_web_access_tested": false,
+  "limitations": [
+    "Local NumPy 2 is incompatible with the old TensorBoard EventAccumulator; validated event payloads directly instead",
+    "Target environment uses pinned NumPy 1.21.6; target TensorBoard/SSH web access still requires user execution"
+  ]
+}

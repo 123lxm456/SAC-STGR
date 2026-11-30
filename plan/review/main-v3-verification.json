@@ -1,0 +1,56 @@
+{
+  "implementation_checks_passed": true,
+  "unit_tests": {
+    "tests_run": 140,
+    "skipped": [
+      [
+        "test_default_b0_cuda_optimizer_and_padding (test_p1.P1Tests.test_default_b0_cuda_optimizer_and_padding)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_cuda_forward_and_backward (test_p2.P2Tests.test_cuda_forward_and_backward)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_cuda_m1_online_scoring_and_optimizer (test_p3.P3Tests.test_cuda_m1_online_scoring_and_optimizer)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_ablation_cuda_real_update (test_p5.P5Tests.test_ablation_cuda_real_update)",
+        "CUDA is unavailable"
+      ]
+    ],
+    "failures": [],
+    "errors": [],
+    "require_cuda": false,
+    "passed": true
+  },
+  "static_passed": true,
+  "cleanup": {
+    "references_unchanged": true,
+    "references_files": 24,
+    "deleted_old_files": 979,
+    "old_files_remaining": [],
+    "current_files": [
+      "plan/p5/README.md",
+      "plan/p5/protocol.json",
+      "reports/README.md"
+    ]
+  },
+  "preflight": "plan\\review\\main-v3-preflight\\20261129T112706241334Z-m3-41",
+  "source_fingerprints_match": true,
+  "scene_sources_match": true,
+  "split_routes_disjoint": true,
+  "python37_syntax_passed": true,
+  "training_budget": 100000,
+  "seed": [
+    41
+  ],
+  "target_linux_cuda_sumo_run_completed": false,
+  "performance_improvement_verified": false,
+  "limits": [
+    "CPU engineering checks only",
+    "four CUDA tests skipped",
+    "no new 100000-step traffic training or paired effectiveness evaluation"
+  ]
+}

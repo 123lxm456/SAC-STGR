@@ -1,0 +1,23 @@
+test_a_b_changes_only_fixed_temporal_bias_and_b0_has_no_spatial_attention (test_original_scope.OriginalScopeTests.test_a_b_changes_only_fixed_temporal_bias_and_b0_has_no_spatial_attention) ... D:\Anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:433: UserWarning: Support for mismatched src_key_padding_mask and mask is deprecated. Use same type for both instead.
+  src_key_padding_mask = F._canonical_mask(
+ok
+test_full_execution_missing_mixed_fails_before_creating_jobs (test_original_scope.OriginalScopeTests.test_full_execution_missing_mixed_fails_before_creating_jobs) ... ok
+test_historical_training_cannot_be_relabelled_as_original (test_original_scope.OriginalScopeTests.test_historical_training_cannot_be_relabelled_as_original) ... ok
+test_matrix_has_no_extra_method_density_or_fcfs_training (test_original_scope.OriginalScopeTests.test_matrix_has_no_extra_method_density_or_fcfs_training) ... ok
+test_only_original_seven_are_accepted_and_extra_protocols_fail (test_original_scope.OriginalScopeTests.test_only_original_seven_are_accepted_and_extra_protocols_fail) ... ok
+test_plan_freezes_protocol_source_and_generated_test_scene (test_original_scope.OriginalScopeTests.test_plan_freezes_protocol_source_and_generated_test_scene) ... ok
+test_ppo_real_updates_and_frozen_common_evaluation_without_risk_branch (test_original_scope.OriginalScopeTests.test_ppo_real_updates_and_frozen_common_evaluation_without_risk_branch) ... ok
+test_sac_ablations_train_and_s0_has_no_risk_collection_or_checkpoint (test_original_scope.OriginalScopeTests.test_sac_ablations_train_and_s0_has_no_risk_collection_or_checkpoint) ... ok
+test_fcfs_parses_the_actual_common_network (test_system_baselines.SystemBaselineTests.test_fcfs_parses_the_actual_common_network) ... ok
+test_fcfs_respects_occupied_internal_lane_and_fails_on_unknown_movement (test_system_baselines.SystemBaselineTests.test_fcfs_respects_occupied_internal_lane_and_fails_on_unknown_movement) ... ok
+test_fcfs_uses_control_zone_arrival_even_before_action_eligibility (test_system_baselines.SystemBaselineTests.test_fcfs_uses_control_zone_arrival_even_before_action_eligibility) ... ok
+test_missing_or_misidentified_mixed_adapter_cannot_run (test_system_baselines.SystemBaselineTests.test_missing_or_misidentified_mixed_adapter_cannot_run) ... ok
+test_ppo_gae_keeps_vehicle_trajectories_separate_and_respects_terminal (test_system_baselines.SystemBaselineTests.test_ppo_gae_keeps_vehicle_trajectories_separate_and_respects_terminal) ... ok
+test_ppo_rejects_discrete_substitute_and_invalid_observation (test_system_baselines.SystemBaselineTests.test_ppo_rejects_discrete_substitute_and_invalid_observation) ... ok
+test_ppo_rollout_bootstraps_without_a_terminal (test_system_baselines.SystemBaselineTests.test_ppo_rollout_bootstraps_without_a_terminal) ... ok
+test_ppo_updates_real_parameters_and_frozen_checkpoint_roundtrip (test_system_baselines.SystemBaselineTests.test_ppo_updates_real_parameters_and_frozen_checkpoint_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 35.889s
+
+OK

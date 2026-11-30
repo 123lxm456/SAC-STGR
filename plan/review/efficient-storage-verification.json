@@ -1,0 +1,55 @@
+{
+  "main_scheme": "M1",
+  "groups": [
+    "b0",
+    "a_fixed_bias",
+    "a_b",
+    "m1",
+    "s0"
+  ],
+  "unit_tests": 159,
+  "passed_tests": 154,
+  "cuda_skipped": 5,
+  "failures": 0,
+  "errors": 0,
+  "static_passed": true,
+  "references_unchanged": true,
+  "references_files": 24,
+  "existing_run": {
+    "run": "plan/p5/runs/20261129T151735145777Z-m1-41",
+    "preserved_nonjournal_files": 127,
+    "bulk_journals": 102,
+    "raw_journal_bytes": 2151387110,
+    "compressed_journal_bytes": 80338454,
+    "journal_reduction_percent": 96.26573694587209,
+    "current_run_bytes": 112608200,
+    "models_and_summaries_unchanged": true
+  },
+  "physical_audit": {
+    "episodes": 100,
+    "compressed_files": 102,
+    "metrics_exact_match": true,
+    "stored_hashes_match": true
+  },
+  "preflight": "plan/review/efficient-storage-final-preflight/20261130T075629650430Z-m1-41",
+  "source_fingerprints_match": true,
+  "replay_capacity": 1000000,
+  "replay_float_type": "float32",
+  "original_device_replay_capacity_bytes": 793000000,
+  "actual_gpu_peak_memory_measured": false,
+  "actual_ram_peak_measured": false,
+  "local_test_environment": "Python 3.13; PyTorch 2.14.1 CPU; TensorBoard 2.20; NumPy 2",
+  "target_environment": "Historical Linux/Python3.7/PyTorch1.13.1+cu117/SUMO1.12/RTX4090; new target run not performed",
+  "local_head": "b37c3771541ebbad0bf1df336a35ecea2c1b822e",
+  "remote_main_at_read": "b37c3771541ebbad0bf1df336a35ecea2c1b822e",
+  "remote_push_performed": false,
+  "git_lfs_cache_deleted": false,
+  "history_rewritten": false,
+  "limitations": [
+    "Memmap trades GPU allocation for disk and reclaimable OS page cache; peak RSS reduction is not guaranteed",
+    "I/O and compression can affect runtime",
+    "Strict full-dataset offline audit still materializes decoded samples",
+    "Existing source-hash guards remain; evaluate older models with their matching source version",
+    "No new model-effectiveness claim"
+  ]
+}

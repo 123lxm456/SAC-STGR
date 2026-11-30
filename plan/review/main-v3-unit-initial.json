@@ -1,0 +1,30 @@
+{
+  "tests_run": 138,
+  "skipped": [
+    [
+      "test_default_b0_cuda_optimizer_and_padding (test_p1.P1Tests.test_default_b0_cuda_optimizer_and_padding)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_cuda_forward_and_backward (test_p2.P2Tests.test_cuda_forward_and_backward)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_cuda_m1_online_scoring_and_optimizer (test_p3.P3Tests.test_cuda_m1_online_scoring_and_optimizer)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_ablation_cuda_real_update (test_p5.P5Tests.test_ablation_cuda_real_update)",
+      "CUDA is unavailable"
+    ]
+  ],
+  "failures": [],
+  "errors": [
+    [
+      "test_arrival_removal_preserves_a_terminal_replay_transition (test_review.ReviewTests.test_arrival_removal_preserves_a_terminal_replay_transition)",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_review.py\", line 57, in test_arrival_removal_preserves_a_terminal_replay_transition\n    obs, rewards, dones, _, _, replay_next = env.step_once({'v': 0})\n                                             ~~~~~~~~~~~~~^^^^^^^^^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\Env.py\", line 591, in step_once\n    physical_v3 = self.config.get('reward_version') == 'physical-progress-v3'\n                  ^^^^^^^^^^^\nAttributeError: 'Env' object has no attribute 'config'\n"
+    ]
+  ],
+  "require_cuda": false,
+  "passed": false
+}

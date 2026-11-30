@@ -1,0 +1,816 @@
+{
+  "run": "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\plan\\p5\\runs\\20261129T151735145777Z-m1-41",
+  "applied": true,
+  "files": [
+    {
+      "raw": "online\\m1\\41\\online-data\\samples.jsonl",
+      "gzip": "online\\m1\\41\\online-data\\samples.jsonl.gz",
+      "logical_sha256": "753154a00126dfd3d0afb591654336b3cc2210d9dff63c09d0d537be0a72c496",
+      "logical_bytes": 2103407793,
+      "stored_sha256": "42fd3c9031eae8069e7b50ea7f25a7e8170b3d91d8d24f641101c1b7ac1ae98b",
+      "stored_bytes": 70718713
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0000.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0000.jsonl.gz",
+      "logical_sha256": "1190fdba49884b6e01e1b424dd5ff15d225805c23019e5f88f93ebbe1a66ab66",
+      "logical_bytes": 224082,
+      "stored_sha256": "abe5674d79a286ee134aa148bd2c5c4e028e0304f042ba54e806a3b1e6be67bf",
+      "stored_bytes": 34370
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0001.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0001.jsonl.gz",
+      "logical_sha256": "cb3375802866201f1df3657c9ac2c44f84aa6198272110c7e7b5632053b73c7b",
+      "logical_bytes": 222448,
+      "stored_sha256": "18a3adb84e0806acb4e65b877c4616f02715ae7017c81336d88ed8bd6d6ffdea",
+      "stored_bytes": 33989
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0002.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0002.jsonl.gz",
+      "logical_sha256": "52cd69cbb672fb631e993efa0da47446ea0c38183e34c173a6b2eb9a4d305233",
+      "logical_bytes": 224267,
+      "stored_sha256": "83d5505afec271584698896fc2c6745cc953b88914291c554697f3abcfb1ce38",
+      "stored_bytes": 34319
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0003.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0003.jsonl.gz",
+      "logical_sha256": "0633ab557d92fba9aca5d237002e5b9b2625f4d95beb307315892415fd79f2e6",
+      "logical_bytes": 227624,
+      "stored_sha256": "8f8585121340aaac884faafb73358bceb7be24d1ed42a53f189645ee0f321f17",
+      "stored_bytes": 34913
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0004.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0004.jsonl.gz",
+      "logical_sha256": "f066a7d3486619084b6d142c33af7698f67cf0c8c0ad0728592baa0fe60ba1c4",
+      "logical_bytes": 226805,
+      "stored_sha256": "1048ef84ede46953a987014cac3e020a1e81cb5db4968827fff3133f8854d642",
+      "stored_bytes": 34618
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0005.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0005.jsonl.gz",
+      "logical_sha256": "4146066ce5e0d68eea896379d77bb70506752de3e6862c74143d7a22b3aca920",
+      "logical_bytes": 225594,
+      "stored_sha256": "b279a87b2033b07007ba08a81fe419ee98ec7081e5a41808a5ae330fa26bdd05",
+      "stored_bytes": 34413
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0006.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0006.jsonl.gz",
+      "logical_sha256": "61b4afcad760240ebe399e64b8cf282dcf70052fec24d2f722d9388147465f8a",
+      "logical_bytes": 225867,
+      "stored_sha256": "c79d42968e76c6cf1c959a785ea6132ef25c8cf8c49ad5089940a72e33344584",
+      "stored_bytes": 34555
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0007.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0007.jsonl.gz",
+      "logical_sha256": "6661e3767c39ef9b34513a5bb2034fc7bb4b1dadc8a80da6d69cdbe7f74bd681",
+      "logical_bytes": 226002,
+      "stored_sha256": "83a07aee2bac4f0e8e411df9dcddf9ff1bf5ce93b5966e145b45a7e9e0c352a3",
+      "stored_bytes": 34422
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0008.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0008.jsonl.gz",
+      "logical_sha256": "d81b7c0287cec2dec48f2e2ef69e7be0aefc33b793b4ec2e469d55f066845e07",
+      "logical_bytes": 225888,
+      "stored_sha256": "9736392e95ecb35196c1d4e93e4cd0da4c4f6994155bf9e31e80c01371c7f2d3",
+      "stored_bytes": 34456
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0009.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0009.jsonl.gz",
+      "logical_sha256": "608f7cf5a62dbcf544174af46dde8ed922cb79ef18bb2e0fff27454086cd8e3b",
+      "logical_bytes": 226490,
+      "stored_sha256": "f63158550d8447acef1e68b55db60865d3d2de8f916d4418162eafc0bb27dcb2",
+      "stored_bytes": 34720
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0010.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0010.jsonl.gz",
+      "logical_sha256": "f3a4f430eecb1faba2e642aee5ab261d58620106ad895ec33e385af0af3e42a1",
+      "logical_bytes": 225587,
+      "stored_sha256": "1674af5576269970e502f1af650db9ff8a083abf32d47322e46d2b95ad321b6e",
+      "stored_bytes": 34458
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0011.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0011.jsonl.gz",
+      "logical_sha256": "403d6939e4e570694de0f7bfa6735bb93d76055971b3d21ef29e24733a46f6b7",
+      "logical_bytes": 225459,
+      "stored_sha256": "e05e6a244a78847e311d7a2714bc05122d7f663f1545412f01d7d6e5408a0768",
+      "stored_bytes": 34524
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0012.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0012.jsonl.gz",
+      "logical_sha256": "27f86bd876554666d790847bf52e0831092c33e9b3add9390a145f52f2a5563e",
+      "logical_bytes": 225664,
+      "stored_sha256": "4e723b14b48e0b562cbc6300ddb9c13dc1a92847f25b7046d78cdf159be8b081",
+      "stored_bytes": 34513
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0013.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0013.jsonl.gz",
+      "logical_sha256": "8d887cf83a7028f243cdc2b85c8e0668252ecdac7411614a486e9d159610c2b6",
+      "logical_bytes": 223530,
+      "stored_sha256": "2daf06c8db563f829870f2afc6704641fbe1829da34ba75b0874c75531a575ab",
+      "stored_bytes": 34111
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0014.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0014.jsonl.gz",
+      "logical_sha256": "42e170a19fb19f33ebcd99cf7e02af7e72fff2131c0b32b43b2190042034ee63",
+      "logical_bytes": 224856,
+      "stored_sha256": "16a995816df096af51ed5d676d7a86ba1961054984e970faa82d23542b7ebdbe",
+      "stored_bytes": 34218
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0015.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0015.jsonl.gz",
+      "logical_sha256": "ad8a6d06fde59d227ea1a104724840b503ee49c46d2e6a27fa4447bc98a3c103",
+      "logical_bytes": 226271,
+      "stored_sha256": "25a60c12e8fe1c213446c0c6ea8ba35691d768c8bd28c25e03c6493f8d4ec93e",
+      "stored_bytes": 34608
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0016.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0016.jsonl.gz",
+      "logical_sha256": "46c6d115546e2aecfd0b7cf15c7edae511e047c9820c64dcdde0428d5add7156",
+      "logical_bytes": 226182,
+      "stored_sha256": "636ce502b6c66452d554c92279d5b267ee3a2a632b9bdcf45fe7ee942026b366",
+      "stored_bytes": 34669
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0017.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0017.jsonl.gz",
+      "logical_sha256": "983055b05387b1629fd0b6ef8f5065b1b17a7154f023e5fd2810ba1227d67c90",
+      "logical_bytes": 225702,
+      "stored_sha256": "6f8255e18862027a38481f881800e1b57051451e15d350afd3ff4a04fde032ad",
+      "stored_bytes": 34623
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0018.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0018.jsonl.gz",
+      "logical_sha256": "9f0508e2461b6e704c14b29af8c23424a4871baa270b3852896daeae48ccae6a",
+      "logical_bytes": 227024,
+      "stored_sha256": "90d3cb9fdb7389d68c177e9315a1ee0aa87896e47e2142237ab90e60ff278397",
+      "stored_bytes": 34486
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0019.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0019.jsonl.gz",
+      "logical_sha256": "aaf87d82c050e14b82f48cdc28426f48d14c27e1331ba024445cb2f45ab10726",
+      "logical_bytes": 224508,
+      "stored_sha256": "76f1e9f6114b9b28dcb915f2b34bd45e449d46f5ce437a58820b3863c9faaefb",
+      "stored_bytes": 34231
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0020.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0020.jsonl.gz",
+      "logical_sha256": "8344946861ab463f2c6af8dc198bee1182be046d316e80477d64151cb9c8bc14",
+      "logical_bytes": 227679,
+      "stored_sha256": "dd02d7f4b757a1f8be571b262102c225e5705b28c93c2a446700e5063808d399",
+      "stored_bytes": 34752
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0021.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0021.jsonl.gz",
+      "logical_sha256": "114db13228116e57d28d0d77599179c8fc415b8478069e5d4e22be6ec146bb9f",
+      "logical_bytes": 225304,
+      "stored_sha256": "23bc10e573bd5d71f65ef8b7112aa1d206038f8218e4b2b4a22c24306edb50e6",
+      "stored_bytes": 34322
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0022.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0022.jsonl.gz",
+      "logical_sha256": "170ca34eccfa19229ff93a7964e3c8b80259009f9df0dbb743a9f43fcbf9abe9",
+      "logical_bytes": 226158,
+      "stored_sha256": "12b6bf6fb0edc60f77d72dd63f000f45c00e07ea58f79f1da2b5469d9cc6bfea",
+      "stored_bytes": 34598
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0023.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0023.jsonl.gz",
+      "logical_sha256": "1a74505d378efa1082d7ab582f83948f382352c8962861952a549d9faf00e582",
+      "logical_bytes": 226364,
+      "stored_sha256": "17dac784f1af24a260c9b5dc4ffb005ec24ce31d68e1ab8f06cdd4b561abb9f7",
+      "stored_bytes": 34559
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0024.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0024.jsonl.gz",
+      "logical_sha256": "b9bcaf08bf914866634cca14927dfd7d3c369188bed85af324a50b7d6eed6aa7",
+      "logical_bytes": 224713,
+      "stored_sha256": "64242fd0ba49ad3fd9f52606a4a6085d8c2a8958499161334f554735dd6733e2",
+      "stored_bytes": 34297
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0025.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0025.jsonl.gz",
+      "logical_sha256": "d34111d647791090855acaaae3afed7c006e1455676ee6a310682a2846119cb6",
+      "logical_bytes": 226816,
+      "stored_sha256": "6e8fe3d41a3b9cf90f8043f1e08071608f8bacc689338cca71a8da582acba528",
+      "stored_bytes": 34562
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0026.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0026.jsonl.gz",
+      "logical_sha256": "5dd4b1d378b0c41447add877697c839df8bfd5219922a250f25f5b57eaa9fab2",
+      "logical_bytes": 226731,
+      "stored_sha256": "f379ed8f230cc3b4e2938e73495654c79c26fabcddaf5ffc9d8fb405822c9f87",
+      "stored_bytes": 34567
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0027.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0027.jsonl.gz",
+      "logical_sha256": "aec7445bf98ff70215e1c422fd6708b6b808e092726f59494b6c2d3b454e0063",
+      "logical_bytes": 228036,
+      "stored_sha256": "358d432aa8ea5da594b6dbd9190aecccfdb443c8871ae301868740fee64456c8",
+      "stored_bytes": 34758
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0028.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0028.jsonl.gz",
+      "logical_sha256": "f34d4c060a824e4de52d07668b4d379b0b0078b49d50da0bb1c0ae5f0b5702b1",
+      "logical_bytes": 226714,
+      "stored_sha256": "158834be76a5f4feda4041eedef1729d1092c6f81ec6f05cb3f2ec910c109852",
+      "stored_bytes": 34471
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0029.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0029.jsonl.gz",
+      "logical_sha256": "f61b63885bbc8729b51a6b632ac5ff38d8e0212d00c523d5366e9f034dc13f80",
+      "logical_bytes": 226278,
+      "stored_sha256": "d446ccf1d72086af1c0da90ce20b339307bfed75e8e14f474ef1f002e5ca7fab",
+      "stored_bytes": 34663
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0030.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0030.jsonl.gz",
+      "logical_sha256": "cf907ccc1898c8a7a06f51b5273b436b2e21d01fce3261acb03b9d3cf3d896bf",
+      "logical_bytes": 226317,
+      "stored_sha256": "88f687591b74002329da15d3f1326e3089a9472f75bbdc1c571a6436121bbed3",
+      "stored_bytes": 34459
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0031.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0031.jsonl.gz",
+      "logical_sha256": "2b0a341364468e07f029edbb2d9ecd956be8ac967fc2360a70e1650b0c670078",
+      "logical_bytes": 225719,
+      "stored_sha256": "6405c192758f14e1eeeb9f34e3e83c5e417758e1a527c76caac8fa61ba3e5403",
+      "stored_bytes": 34429
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0032.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0032.jsonl.gz",
+      "logical_sha256": "1d864e07a901ec911186440d8c6baedbcab76ae0ce961b56a49aa0672ce20550",
+      "logical_bytes": 225134,
+      "stored_sha256": "a86ed933c765e1a9945fa82f29e61acd0d3826b4ece9154d9fd9889eb45dca48",
+      "stored_bytes": 34228
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0033.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0033.jsonl.gz",
+      "logical_sha256": "9c23316f894b2a6135d3379e8ad5682aa5673fa9786a6ff1d7da1f6fabb9ca71",
+      "logical_bytes": 224916,
+      "stored_sha256": "b49f494cda1788f7dbe327db50c399a06a5d002b392e432a896ef0e1854623ea",
+      "stored_bytes": 34208
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0034.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0034.jsonl.gz",
+      "logical_sha256": "89b22108cbaf66d3ff9792f7dffe1b90ce80cf6f08382ef34cbf1ff4b88c5b5b",
+      "logical_bytes": 227753,
+      "stored_sha256": "9836571e0e697731bc957da1164fd981f0c3da34d082aac4a8e8dd9556942991",
+      "stored_bytes": 34661
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0035.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0035.jsonl.gz",
+      "logical_sha256": "76ba2dc1cd15fedcf5f9958f5c9ff21534624fc75e3924064d0be370d26955c5",
+      "logical_bytes": 226254,
+      "stored_sha256": "3a3deb46a3d85942fefc813d4810be5780ad4f3515617a04dda0385c7719fbd4",
+      "stored_bytes": 34607
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0036.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0036.jsonl.gz",
+      "logical_sha256": "d36fa4a675d1617ca36025c35d095ccf01d4b661b8b29583b6f7c7b7f0542a06",
+      "logical_bytes": 226544,
+      "stored_sha256": "37491e29414df4d47d2f1d62673a31b7329503f3dee89c9d9005f70f50235e5c",
+      "stored_bytes": 34551
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0037.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0037.jsonl.gz",
+      "logical_sha256": "1e8ed158039e7297315f4c57a8205dff101cb62ee02ac7cbfdef148de63b4e19",
+      "logical_bytes": 226617,
+      "stored_sha256": "6a05a166c7c6bd593ff165bcdf76ef3a8ddd21df7c5a89b17ab0d474ccb8438a",
+      "stored_bytes": 34585
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0038.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0038.jsonl.gz",
+      "logical_sha256": "173f9a1e880f26ee290b874b29746ad734d19f5a664211bf675995d83a2d5737",
+      "logical_bytes": 225357,
+      "stored_sha256": "74000b562e5169f6ce8cf156fc9a6bc018ed260991d3cbf4fae946b56b36164f",
+      "stored_bytes": 34391
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0039.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0039.jsonl.gz",
+      "logical_sha256": "6ce67c6e6e542e3bff734e0ec850fa54cc89254242b09a815d069d1d630df503",
+      "logical_bytes": 225859,
+      "stored_sha256": "f355a77ad2462992f4ea8e2746ae035337c77fe7c48cd003242d86d10b1fc619",
+      "stored_bytes": 34445
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0040.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0040.jsonl.gz",
+      "logical_sha256": "fa1998bcda0b4c9d2ee24ec1f312b2f32203b6e47d3fc8183045568e2db3c483",
+      "logical_bytes": 226155,
+      "stored_sha256": "a49c34198044e09987eb283932cbbe548612fd5477633486b158882adeb07fbc",
+      "stored_bytes": 34574
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0041.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0041.jsonl.gz",
+      "logical_sha256": "3726ff97ced0a4df6c2a70a95467470b25a02512f44f749c238ef48826b13ba7",
+      "logical_bytes": 225193,
+      "stored_sha256": "3104222e4a36cb8c87e7de9e5866d933422d4603cbf83d9171296f246ca946db",
+      "stored_bytes": 34205
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0042.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0042.jsonl.gz",
+      "logical_sha256": "da690c6d09ba3a6eae2932d28224345f8c4638291387fe18ddf5bcade8435f85",
+      "logical_bytes": 226479,
+      "stored_sha256": "567731dee10d9c0eab73c010f440f5a4bd0ada45792656cad8de8dda380a9cd6",
+      "stored_bytes": 34301
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0043.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0043.jsonl.gz",
+      "logical_sha256": "3bc6bfb21494528ff6de6207a45d4ba26b2ff4eeb53aaf3fff4491a3fdef9fec",
+      "logical_bytes": 225798,
+      "stored_sha256": "4335ec50ede7fe7c660e5a2054611062d0ac2e24a5c145e21aa567735260b99c",
+      "stored_bytes": 34517
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0044.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0044.jsonl.gz",
+      "logical_sha256": "b3f954829c6cc2d2a768d8a34d415129e8c7527d6f31b12a45ca07c7ee480ebd",
+      "logical_bytes": 226377,
+      "stored_sha256": "baf5dfd0c7811508a0408ed05996a550cc2717fba643bdf77e0ab9ab7b0b3192",
+      "stored_bytes": 34540
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0045.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0045.jsonl.gz",
+      "logical_sha256": "fbbb78e6a61d3b969738778d5e783c1e89bb00fb1e26e2e06ae59f4aaba94646",
+      "logical_bytes": 225941,
+      "stored_sha256": "a50b3434e8c8d3550a683028f665ebd64c2acd0cd9d558df213e8679a2654cc0",
+      "stored_bytes": 34323
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0046.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0046.jsonl.gz",
+      "logical_sha256": "3759ec4c351fff699a0cc14c0d9d9a416b97d41234e2214367303c43db092961",
+      "logical_bytes": 224900,
+      "stored_sha256": "b381d008760684d697137be05c012fc521d160f9cdd824ffdb20231a1247c215",
+      "stored_bytes": 34283
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0047.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0047.jsonl.gz",
+      "logical_sha256": "97d9c63bf3f6999066d65f9c074ae7edef36bee462c43b32d3fb19ddeed69b00",
+      "logical_bytes": 226896,
+      "stored_sha256": "7cb186758275dbd26e5ae3c7f2c14d9bc0ab4ab1923797aab41a4c68808431a9",
+      "stored_bytes": 34695
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0048.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0048.jsonl.gz",
+      "logical_sha256": "b31f52e555298310b5f308996871b9ef01ff28f5446bc584246e31ef30746948",
+      "logical_bytes": 226049,
+      "stored_sha256": "6fed0c04627b2ff9275fe7b7e7a5db0090259c2bbc6de2fc210924cebd2f08ad",
+      "stored_bytes": 34704
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0049.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0049.jsonl.gz",
+      "logical_sha256": "28454d7a99604b3df7192a352da89a9861d70a85571e69034941ae7468e04df5",
+      "logical_bytes": 226709,
+      "stored_sha256": "fc0c5fe4f81cb4fecbec917de64ceec21e89e95680f8a1be673e08e83728b308",
+      "stored_bytes": 34563
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0050.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0050.jsonl.gz",
+      "logical_sha256": "f1e04848ce22c6e831d6b6f656fcaf9dfd90d65f1a86d5cb2cc2c503410ac726",
+      "logical_bytes": 226117,
+      "stored_sha256": "4fa819da7b0565d06b24a11cc7c19faf3a7500b2b136b588e8798e8bfe91084a",
+      "stored_bytes": 34583
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0051.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0051.jsonl.gz",
+      "logical_sha256": "a95d01d9c53ab6c398ccb1b01451380e6520a736c7c9fdbebee66205c1e03f6e",
+      "logical_bytes": 226121,
+      "stored_sha256": "74384d8c2d604da89c9dae7bed3eb0e9b988707b72e7e7b9ff145d899ce9926b",
+      "stored_bytes": 34509
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0052.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0052.jsonl.gz",
+      "logical_sha256": "0879493eb963e9fda8deff420717ba0dfc8e860a8803de5e8d7452a23935267a",
+      "logical_bytes": 226226,
+      "stored_sha256": "cfb871914fd3d8ca202e17762fc8d258c2bd7cc79dfc74f09d2b6a071dd4b13e",
+      "stored_bytes": 34405
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0053.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0053.jsonl.gz",
+      "logical_sha256": "278828d6d97939fd4935a760fe0ef5f3007973fae766c940f31d30b12b9744ee",
+      "logical_bytes": 226256,
+      "stored_sha256": "91355389ffa3a6e1d0f3e78f74699240553540129be3e20620e02c840d238383",
+      "stored_bytes": 34652
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0054.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0054.jsonl.gz",
+      "logical_sha256": "e991ebb17d887d02edf26ffbfc5c5f5509e0ba740c60ee00add26cd4f5dfec48",
+      "logical_bytes": 226659,
+      "stored_sha256": "a5d1c420ba0e1e8f8286ddd31954e598d692c040814be3a52cc9eedcf8068020",
+      "stored_bytes": 34632
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0055.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0055.jsonl.gz",
+      "logical_sha256": "141334ce49e4d64a0db089d5e6a9b470b2955a69f83a8d7e8901c862de4ed6cc",
+      "logical_bytes": 226050,
+      "stored_sha256": "5e765b723d1f34a2511bcce7863fd2e2b7ba808942e84b117097820693985746",
+      "stored_bytes": 34600
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0056.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0056.jsonl.gz",
+      "logical_sha256": "71efd2c7ee9b0659d11be893042e9b267bc88b9f413b748f0779f93d998b5ab7",
+      "logical_bytes": 225933,
+      "stored_sha256": "78be7e41668ceb6e897b8d90aa752d06303c194ef5335fc9814e4e9dd8152476",
+      "stored_bytes": 34440
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0057.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0057.jsonl.gz",
+      "logical_sha256": "e014ef0d61b9651948107ff85fd8b2316371eeb688b687c1eceadbbdc842e09f",
+      "logical_bytes": 226921,
+      "stored_sha256": "c9e0feff5269d664ec36c62355969243fab22d4c66bb36d6c8487988e2eec557",
+      "stored_bytes": 34598
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0058.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0058.jsonl.gz",
+      "logical_sha256": "fffb37d771c9bb3c34d78b545740aab7854d8b4e1ef4b16798bf1ae0c7e8efae",
+      "logical_bytes": 225749,
+      "stored_sha256": "5604e570d0004f64737e411aa2324b3821688100949eb71b0f8786b9ed27a6b9",
+      "stored_bytes": 34388
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0059.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0059.jsonl.gz",
+      "logical_sha256": "15325b09a981839fddd1aa7e2b1fb7fcb6d91b7cf9fb7eaabd0035bdee3a372e",
+      "logical_bytes": 225753,
+      "stored_sha256": "88dea734e6d05dc3cfa0b934137b0253087a448293884f90dcaa7dcc8cadea46",
+      "stored_bytes": 34499
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0060.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0060.jsonl.gz",
+      "logical_sha256": "a314a834cba366b7f7f9ac30d4f4418d0ce3f25581db7c5970d3a4c35c0b77b3",
+      "logical_bytes": 224442,
+      "stored_sha256": "f4a59a6c1637cf1a3515778f9bf4a2878b284e599f57b159ec11f90646acdb9a",
+      "stored_bytes": 34310
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0061.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0061.jsonl.gz",
+      "logical_sha256": "29e43fe05644a8e70e9ca54b1a7e482c74cb17d6b1c4d79547b0336e90616e8a",
+      "logical_bytes": 225471,
+      "stored_sha256": "cdb1a509e97a71e19c7d0090af2dcfcd2ee3afce2e024587fc7666265c5167c3",
+      "stored_bytes": 34346
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0062.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0062.jsonl.gz",
+      "logical_sha256": "0b5904218247721b50a6fb57ddc66346e92e30ef81af68eeb50fc6e0c2de9634",
+      "logical_bytes": 226013,
+      "stored_sha256": "01fe0991d19e13816e89688ac1cb0a3658cf20001a34530fb0f1d0aac266c28e",
+      "stored_bytes": 34525
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0063.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0063.jsonl.gz",
+      "logical_sha256": "68bf889ec9991591782c7ed5d10513bb178e18d1bd886a9e88db8639ec857270",
+      "logical_bytes": 226439,
+      "stored_sha256": "58aaf2ca7df005f8dbcf802fdff9901c4d06007ee47fcf07a05f1be78eb7da6a",
+      "stored_bytes": 34520
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0064.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0064.jsonl.gz",
+      "logical_sha256": "39c66abe27da8fa1dc885fb32e61a2a58cad017803f6d884ab4b35961d9aff27",
+      "logical_bytes": 226092,
+      "stored_sha256": "5a9f985f05335061335442faae2b79c77c8f4260eead5388ba1c197f1d8afcd0",
+      "stored_bytes": 34521
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0065.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0065.jsonl.gz",
+      "logical_sha256": "f22f89b7a9209d83dec3ff8537d1d2bd9f9792e5e0a69135e2f5fc0f3762a973",
+      "logical_bytes": 225844,
+      "stored_sha256": "f84195d249bc5a92e87be03cb18937fb2515b1ae35897ba0262de7adb13f86ac",
+      "stored_bytes": 34460
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0066.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0066.jsonl.gz",
+      "logical_sha256": "c000d447e59921055433aeee7087d17e5d8cb024b1da88a15845198cd45f8771",
+      "logical_bytes": 227085,
+      "stored_sha256": "f6e03c2523768d49c92fb9b62277dd800e97fd4c0f972cf510b64a78fd20a266",
+      "stored_bytes": 34497
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0067.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0067.jsonl.gz",
+      "logical_sha256": "f89a0b2e0806c176fc2527d02379458f5305e3a5742a2bd0c4392c5ab7970ba7",
+      "logical_bytes": 226690,
+      "stored_sha256": "62084e633dc983692372bfcdd40aa8f414edb2a40f2cba71f99a84d1c9a167c0",
+      "stored_bytes": 34460
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0068.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0068.jsonl.gz",
+      "logical_sha256": "8c6113f8f1a03f52c6c9521a2fb99a2ceb1d93671322f82f041a445b232b7cac",
+      "logical_bytes": 227402,
+      "stored_sha256": "be84d1fcb628cec5dc7db4cf6a16326018a5d92064300d83ed5ace568dd120c9",
+      "stored_bytes": 34577
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0069.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0069.jsonl.gz",
+      "logical_sha256": "d2bfc1989e80aa635cfa4e5d5fa558e8bcfd474e828d0fd1b221627d8be32cd2",
+      "logical_bytes": 226376,
+      "stored_sha256": "041b82c2ef9538a806cd04980d76ab0973673b5bf697ef7d864add6583c93905",
+      "stored_bytes": 34776
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0070.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0070.jsonl.gz",
+      "logical_sha256": "bd673908d5e557b269911bb0e8820f309d8b90f0c2921c77da6f633b4c24cacb",
+      "logical_bytes": 224682,
+      "stored_sha256": "1a4bb30e41727469ab035cc33ff78e07c2ec027e5a4a57fb0a1c3c5d5684c927",
+      "stored_bytes": 34272
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0071.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0071.jsonl.gz",
+      "logical_sha256": "3916c37be60a829d63eeeda324677a8989caeb6e570a3c1aae2910bcf2d62b29",
+      "logical_bytes": 225936,
+      "stored_sha256": "f8c8dc17da8766dd1512aba79a623f5704be6ce87529e721a57f2d1182aa1d6f",
+      "stored_bytes": 34560
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0072.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0072.jsonl.gz",
+      "logical_sha256": "8044d0d4fcbb51ff81bef039efb67954506ccddb94dfa748fd540871381cf24f",
+      "logical_bytes": 226351,
+      "stored_sha256": "652516d2be20087a26e4b91434bd6544b618f98614f40ec3d24f56e607fada36",
+      "stored_bytes": 34610
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0073.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0073.jsonl.gz",
+      "logical_sha256": "4a916becd29cd7e85060b188eb6de55538f483b1828910b6a1ebcbad99ba42cb",
+      "logical_bytes": 226404,
+      "stored_sha256": "9a4bcddd6fc68ef33ceaf1a29a2b10b1bc6871d3518f65a684e4290db155bfb5",
+      "stored_bytes": 34567
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0074.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0074.jsonl.gz",
+      "logical_sha256": "7296d50bf3ae7e445e7718853add3969c9ec074b780cc449683be1cf5d5cd9e5",
+      "logical_bytes": 226703,
+      "stored_sha256": "513a820a3a494d2aade3f227d0a76f170d7811783ddad5349bce7ec889eed6c8",
+      "stored_bytes": 34633
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0075.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0075.jsonl.gz",
+      "logical_sha256": "ee65945e8f0ca39c67a9b2d922046ae5373e8b6a1970145bdd12d9211e6d4c8b",
+      "logical_bytes": 224843,
+      "stored_sha256": "95c020bbc07d8032d9393db6c8856e48066983aba3a46f7743fe252c61cf744c",
+      "stored_bytes": 34236
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0076.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0076.jsonl.gz",
+      "logical_sha256": "51ced619b3f1eb0df5248cbef0a76e4015b772637a38e33c2342cc78f099a91f",
+      "logical_bytes": 227093,
+      "stored_sha256": "89b7829d8e7cc6535702edcd3612662988560cc472b2836f56b400b1ad98c5c1",
+      "stored_bytes": 34684
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0077.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0077.jsonl.gz",
+      "logical_sha256": "29bd94c07db0308ab4b8a8f4219f461b3ed52bdf1b665ab146169282f80b2d13",
+      "logical_bytes": 225884,
+      "stored_sha256": "962001a6619f8feb5b16a03b73d9fda6dacefd094beb0eea79d89e82ad337b86",
+      "stored_bytes": 34413
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0078.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0078.jsonl.gz",
+      "logical_sha256": "f4e2389ae34651cd05cf8d1f9754b3237e3553bcb4e1b60ac42c7780ea4cdc75",
+      "logical_bytes": 225793,
+      "stored_sha256": "8b5e195c148f369c0c3d2a4117c6c4973dd5f4165c355eb17c25c1726815d59e",
+      "stored_bytes": 34381
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0079.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0079.jsonl.gz",
+      "logical_sha256": "6465261a9c0a46ec1ba016cbaf0719940b2e5a89596e67ea7cc26ed1c297bc2d",
+      "logical_bytes": 225590,
+      "stored_sha256": "825d1d6b235a7ae0e4fdd2b4742147bb65db029c61d7778adab392a4b979f5d6",
+      "stored_bytes": 34379
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0080.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0080.jsonl.gz",
+      "logical_sha256": "9c4af7498042d4be862fc0436a960b51d477ef1758bad2f8da7813a6134ce77a",
+      "logical_bytes": 225810,
+      "stored_sha256": "83e8babe18dc6a118795c8d07275e9a1084d91952c3ea3bdc2a16f4a5e596a1f",
+      "stored_bytes": 34481
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0081.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0081.jsonl.gz",
+      "logical_sha256": "c769ad65188d85c55a149e4621b2c3a2dcfc3188fcfab4f75e7dcebf95e4dc2e",
+      "logical_bytes": 227565,
+      "stored_sha256": "86c9d2aaea54c4f0463b8db9feeded54faceb74530c57e54ec7b0edbcec0559d",
+      "stored_bytes": 34713
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0082.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0082.jsonl.gz",
+      "logical_sha256": "0632af4dff921f3c3cbadc1e6c1dd303512d9efb0d1e58150a9cd69d51c065aa",
+      "logical_bytes": 225070,
+      "stored_sha256": "bad39dc8744820913e895e4830108aac0b9601e66d6163c0740fcd5a8d6fa367",
+      "stored_bytes": 34251
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0083.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0083.jsonl.gz",
+      "logical_sha256": "96e7199f64ed02c90e613e3eb7ba01213aaa8d3e505deaac1882c35c3dae7309",
+      "logical_bytes": 226400,
+      "stored_sha256": "52a249639c215dcc17759b4e5278d110660018a88901b7d952f4b0ab966221a4",
+      "stored_bytes": 34513
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0084.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0084.jsonl.gz",
+      "logical_sha256": "fe42d56dc7baec97af7bbcd565f2c957f2e5d97961f5130de5f3a753c2e9bec4",
+      "logical_bytes": 226466,
+      "stored_sha256": "ce67ff086ed6972ec149c7357ca68474b5ae9d4e226f2115fc7ca1982c1027ec",
+      "stored_bytes": 34489
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0085.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0085.jsonl.gz",
+      "logical_sha256": "e5979aac06c7157a7ca679aae864d7ac6c18d1071e385387b173f6ddb4780aba",
+      "logical_bytes": 226794,
+      "stored_sha256": "a067e0a7619a77fc9fb045258fa25e8e25f7380561bf7fd976ac9ea48574dc16",
+      "stored_bytes": 34730
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0086.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0086.jsonl.gz",
+      "logical_sha256": "f000d3057e99bb04ad1a824e141cdeb47576f17d9301684643abfa2a9b6e918e",
+      "logical_bytes": 225825,
+      "stored_sha256": "cf7b8c6cc4ec1f33e07cea07cbb490e63503353df12cbe983df1b12b5dbe13f6",
+      "stored_bytes": 34516
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0087.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0087.jsonl.gz",
+      "logical_sha256": "0d565418f50c17b306c8296e4a0df3e65167d369bbbe791386358de017e191b1",
+      "logical_bytes": 226147,
+      "stored_sha256": "885ff2c10eb849cbff2ef5a15d598cd558654f7bf0d7d874d36cdf113485a3a8",
+      "stored_bytes": 34602
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0088.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0088.jsonl.gz",
+      "logical_sha256": "46a802252d6984f210df5bf6221028fda1a9d857003a9651eac3f84ba13a0f93",
+      "logical_bytes": 227437,
+      "stored_sha256": "289736a403d4955942c5ceb5190b3750bc1c3611d7d00e35036a464d22b54754",
+      "stored_bytes": 34597
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0089.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0089.jsonl.gz",
+      "logical_sha256": "e356e3b914b4ba37f870a3587b22d0eb2f272f9c849c32adbe13a7da9460ffb6",
+      "logical_bytes": 224663,
+      "stored_sha256": "6455e4c9f56a98134dd9088728e27eab4e9b86494085b47b918f94779a702878",
+      "stored_bytes": 34190
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0090.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0090.jsonl.gz",
+      "logical_sha256": "3c76c52b79b237cf6da9772cb0d50a87b2b493754765dce25951d96baf76e674",
+      "logical_bytes": 225657,
+      "stored_sha256": "032701a1bf4e0031e34624c3e80439389ef1c88a13ff19fc9786b1e4a07a7358",
+      "stored_bytes": 34380
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0091.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0091.jsonl.gz",
+      "logical_sha256": "75e0caac6ad71482a215a3d13c0ab61eae88a4fcd3f3964e2d8d76705c7d59ab",
+      "logical_bytes": 226807,
+      "stored_sha256": "4533d4a53e413feca71f3d6f5b8dfbb3c9b778a3916b4719dc730642670e6d3f",
+      "stored_bytes": 34663
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0092.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0092.jsonl.gz",
+      "logical_sha256": "187eaf36a16c02ee532d53b1bfd01093ea4db0061e00c1288b2583d0e3b0399f",
+      "logical_bytes": 226393,
+      "stored_sha256": "9faffc05f5539dd44cf22d9814364afa8e329d751d1a5c6d9e012483dab181f5",
+      "stored_bytes": 34817
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0093.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0093.jsonl.gz",
+      "logical_sha256": "0a025907cfb5c0f36bc8077f49c2c5ad9348780a363ddc51f28f9387f9d6b855",
+      "logical_bytes": 224321,
+      "stored_sha256": "053caa552148233d6f501bd26b392ef44afeaec46d4d80758a08992bb7667dd4",
+      "stored_bytes": 34208
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0094.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0094.jsonl.gz",
+      "logical_sha256": "7ee7facb1c5530e1c2ce9ae887a948c786c993707566d8372b79323340110219",
+      "logical_bytes": 225577,
+      "stored_sha256": "6ec33010904552a0d83f989f0e071af08a326e2f72259274318888df443ad823",
+      "stored_bytes": 34357
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0095.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0095.jsonl.gz",
+      "logical_sha256": "f7955abd7eda750923caebbf8c7d59cab1bd1a9b158fb35f9f84b6bbed12bb6b",
+      "logical_bytes": 226019,
+      "stored_sha256": "0aefbbc5cccce08a40e1e574c9966d0b5801ab9495595c1f9aa683063d516cb6",
+      "stored_bytes": 34520
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0096.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0096.jsonl.gz",
+      "logical_sha256": "81f02979676223d4cd87bb932dff729d9cffc9a85fe11e2652d083f85ae7fdd0",
+      "logical_bytes": 227000,
+      "stored_sha256": "23cdaecee36e40bcfd6720745c3c85e7602d3565e6369b850f055abe928eb031",
+      "stored_bytes": 34558
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0097.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0097.jsonl.gz",
+      "logical_sha256": "c9bbf77d218cfe4fc3306fe350ede3560001c2168c49b6c2170bce6493c2cc96",
+      "logical_bytes": 226693,
+      "stored_sha256": "3e933f8e6ef07ccbd763af37a3fba010a4b5c71fbf3ef2eb4733502bf6dc07ee",
+      "stored_bytes": 34634
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0098.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0098.jsonl.gz",
+      "logical_sha256": "068b7a3c1eb2aae7eb606f4d7b82d07549b3b6876e24639033fe97e4a65b435f",
+      "logical_bytes": 226420,
+      "stored_sha256": "539ea6441ce8c9cf29fb68755aadf73a230d7b5b068fccfe47c4242b63ddcc69",
+      "stored_bytes": 34584
+    },
+    {
+      "raw": "online\\m1\\41\\physical-episode-0099.jsonl",
+      "gzip": "online\\m1\\41\\physical-episode-0099.jsonl.gz",
+      "logical_sha256": "7310d1d4dd86cc05f467754a9f37d2b3b6b96c6c8c7f95fc9ce271001db09f8b",
+      "logical_bytes": 226864,
+      "stored_sha256": "c065c0e7f8a956a79eed6bd6f8c0fcb3adee74afcf8779af58643ddb3b82b0d4",
+      "stored_bytes": 34697
+    }
+  ],
+  "logical_bytes": 2126010249,
+  "stored_bytes": 74168280
+}

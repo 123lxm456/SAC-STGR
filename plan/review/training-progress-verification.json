@@ -1,0 +1,21 @@
+{
+  "scope": "M1 training observability only; model/reward/budget unchanged",
+  "targeted_tests": 8,
+  "passed": true,
+  "test_logs": [
+    "training-progress-console.log",
+    "training-progress-state.log",
+    "training-progress-worker.log"
+  ],
+  "static_passed": true,
+  "python37_syntax_passed": true,
+  "references_unchanged": true,
+  "remote_deployed": false,
+  "existing_remote_training_restarted": false,
+  "status_file": "online/m1/41/progress.json",
+  "limits": [
+    "Status is a last recorded snapshot, not a process heartbeat",
+    "Blocked steps, SIGKILL or machine failure may leave a stale snapshot",
+    "ETA is an estimate; no new effectiveness or target SUMO training claim"
+  ]
+}

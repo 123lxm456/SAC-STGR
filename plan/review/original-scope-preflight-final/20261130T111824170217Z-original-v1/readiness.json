@@ -1,0 +1,18 @@
+{
+  "experiments": [
+    "m1",
+    "b0",
+    "a_b",
+    "s0",
+    "ppo",
+    "fcfs",
+    "mixed"
+  ],
+  "mixed": {
+    "ready": false,
+    "status": "requires_author_adapter",
+    "reason": "mixed requires a reviewed Wang et al. author Rainbow DQN adapter; status=requires_author_adapter, no substitute policy is run"
+  },
+  "target_execution_completed": false,
+  "all_methods_ready": false
+}

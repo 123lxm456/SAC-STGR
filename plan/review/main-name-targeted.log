@@ -1,0 +1,14 @@
+test_actual_env_assigns_physical_collision_and_missing_terminal (test_main_v3.MainV3Tests.test_actual_env_assigns_physical_collision_and_missing_terminal) ... ok
+test_main_name_selects_protocol_implementation_without_changing_baseline (test_main_v3.MainV3Tests.test_main_name_selects_protocol_implementation_without_changing_baseline) ... ok
+test_mask_invariance_action_gradient_independent_layers_and_roundtrip (test_main_v3.MainV3Tests.test_mask_invariance_action_gradient_independent_layers_and_roundtrip) ... D:\Anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:433: UserWarning: Support for mismatched src_key_padding_mask and mask is deprecated. Use same type for both instead.
+  src_key_padding_mask = F._canonical_mask(
+ok
+test_natural_window_eviction_censor_and_balanced_sampling (test_main_v3.MainV3Tests.test_natural_window_eviction_censor_and_balanced_sampling) ... ok
+test_protocol_budget (test_main_v3.MainV3Tests.test_protocol_budget) ... ok
+test_reward_and_gate (test_main_v3.MainV3Tests.test_reward_and_gate) ... ok
+test_weighted_bce_has_natural_prior_optimum (test_main_v3.MainV3Tests.test_weighted_bce_has_natural_prior_optimum) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 19.089s
+
+OK

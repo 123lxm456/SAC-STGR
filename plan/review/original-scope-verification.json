@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-30",
+  "protocol_version": "original-v1",
+  "requested_experiments": [
+    "m1",
+    "b0",
+    "a_b",
+    "s0",
+    "ppo",
+    "fcfs",
+    "mixed"
+  ],
+  "extra_current_experiments": [],
+  "local_checks_passed": true,
+  "unit_tests": {
+    "tests_run": 181,
+    "skipped": [
+      [
+        "test_cuda_replay_indices_and_values_match_original (test_efficient_storage.EfficientStorageTests.test_cuda_replay_indices_and_values_match_original)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_default_b0_cuda_optimizer_and_padding (test_p1.P1Tests.test_default_b0_cuda_optimizer_and_padding)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_cuda_forward_and_backward (test_p2.P2Tests.test_cuda_forward_and_backward)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_cuda_m1_online_scoring_and_optimizer (test_p3.P3Tests.test_cuda_m1_online_scoring_and_optimizer)",
+        "CUDA is unavailable"
+      ],
+      [
+        "test_ablation_cuda_real_update (test_p5.P5Tests.test_ablation_cuda_real_update)",
+        "CUDA is unavailable"
+      ]
+    ],
+    "failures": [],
+    "errors": [],
+    "require_cuda": false,
+    "passed": true
+  },
+  "static_checks": {
+    "scope": "Current seven-method scope, documents, immutable chapter 3.4 and protected file hashes only",
+    "passed": true,
+    "checks": [
+      {
+        "name": "protected references inventory and SHA-256 unchanged",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "output directory removed by request",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "full chapter 3.4 unchanged",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "full chapter ends at 3.4",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "full preserves core formula and limitations",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "brief chapter 3.4 unchanged",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "brief chapter ends at 3.4",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "brief preserves core formula and limitations",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "technical specification has connected spatiotemporal pipeline",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "protocol contains exactly the seven original experiments",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "active documents identify original-v1 and the three system references",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "method claims map to experiments",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "required project planning files",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "active local links resolve",
+        "passed": true,
+        "detail": []
+      }
+    ]
+  },
+  "syntax": {
+    "python37_syntax_passed": true,
+    "files_checked": 89
+  },
+  "preflight": "plan/review/original-scope-preflight-final/20261130T111919282898Z-original-v1",
+  "source_fingerprints_match": true,
+  "scene_fingerprints_match": true,
+  "source_file_count": 64,
+  "training_jobs": 18,
+  "frozen_evaluation_jobs": 57,
+  "readiness": {
+    "experiments": [
+      "m1",
+      "b0",
+      "a_b",
+      "s0",
+      "ppo",
+      "fcfs",
+      "mixed"
+    ],
+    "mixed": {
+      "ready": false,
+      "status": "requires_author_adapter",
+      "reason": "mixed requires a reviewed Wang et al. author Rainbow DQN adapter; status=requires_author_adapter, no substitute policy is run"
+    },
+    "target_execution_completed": false,
+    "all_methods_ready": false
+  },
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.14.1+cpu",
+  "cuda_available": false,
+  "specification_review": "passed: fixed bias M1, bias-only A-B, temporal-only B0, no-risk S0/PPO, exactly seven method IDs",
+  "quality_review": "passed with explicit limitation: author mixed method not implemented; no method substitution or research claim",
+  "target_experiments_run": false,
+  "mixed_author_reproduction_completed": false,
+  "historical_records_rewritten": false,
+  "references_unchanged": true,
+  "chapter34_unchanged": true,
+  "commands": [
+    "python -B -c \"import numpy,runpy; runpy.run_path('scripts/run_unit_checks.py',run_name='__main__')\" --output plan/review/original-scope-unit-complete.json",
+    "python -B scripts/verify_plan.py --report plan/review/original-scope-static-delivery.json",
+    "python -B scripts/run_experiments.py --output-root plan/review/original-scope-preflight-final",
+    "git diff --check -- (current source, tests and active documents)"
+  ],
+  "test_environment": "Windows CPU; MKL_THREADING_LAYER=GNU, OMP_NUM_THREADS=1; local dependencies on PYTHONPATH; numpy imported before torch",
+  "limits": [
+    "Author Rainbow DQN adapter remains required; full execution refuses to start without it",
+    "CUDA tests skipped; Python 3.7 checked by syntax parsing only; target SUMO/PyTorch versions not executed",
+    "No new traffic-performance evidence; existing main-v3 seed 41 is historical"
+  ]
+}
