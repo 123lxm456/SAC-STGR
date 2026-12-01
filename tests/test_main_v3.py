@@ -53,6 +53,22 @@ class MainV3Tests(unittest.TestCase):
         self.assertAlmostEqual(float(model.logit.grad), 0, places=6)
         self.assertAlmostEqual(loss, -.1*np.log(.1)-.9*np.log(.9), places=6)
 
+    def test_positive_floor_preserves_rare_event_gradient(self):
+        class Constant(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.logit = torch.nn.Parameter(torch.tensor(0.0))
+                self.optimizer = torch.optim.SGD(self.parameters(), lr=0)
+            def forward(self, *args):
+                return self.logit.sigmoid().expand(4)
+        model = Constant()
+        batch = (np.zeros((4, 10, 98), np.float32), np.zeros((4, 10, 1), np.float32),
+                 np.ones((4, 10), np.bool_), np.array([0, 0, 1, 1], np.float32))
+        prior_weighted_update(model, batch, .0036, 'cpu', positive_prior_floor=.05)
+        self.assertAlmostEqual(float(model.logit.grad), .45, places=6)
+        with self.assertRaisesRegex(ValueError, 'positive_prior_floor'):
+            prior_weighted_update(model, batch, .0036, 'cpu', positive_prior_floor=.5)
+
     def test_natural_window_eviction_censor_and_balanced_sampling(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             buffer = NaturalWindowBuffer(Path(tmp)/'data', dict(split='train', scenario_id='synthetic',

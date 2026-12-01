@@ -27,6 +27,7 @@
     "risk_updates_per_trigger": 1,
     "learning_starts": 2000,
     "risk_lr": 3e-05,
+    "risk_positive_prior_floor": 0.05,
     "risk_minimum_updates": 100,
     "risk_ramp_updates": 200
   },

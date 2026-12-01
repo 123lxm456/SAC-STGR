@@ -37,6 +37,9 @@ def validate_protocol(protocol):
         raise ValueError('All risk groups must use the same H=10 label protocol')
     if protocol.get('reward_version') != 'physical-progress-v3':
         raise ValueError('The common physical reward is required')
+    floor = protocol.get('online', {}).get('risk_positive_prior_floor', 0.0)
+    if not isinstance(floor, (int, float)) or isinstance(floor, bool) or not 0 <= floor < 0.5:
+        raise ValueError('risk_positive_prior_floor must lie in [0, 0.5)')
     if any(key in protocol for key in ('offline', 'calibration', 'sensitivity', 'extra_ablations')):
         raise ValueError('Additional experiments are outside the requested scope')
     return protocol

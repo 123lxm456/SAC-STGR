@@ -81,7 +81,7 @@ def risk_weight(updates, minimum_updates=100, ramp_updates=200):
     return min(1.0, max(0.0, (updates - minimum_updates) / ramp_updates))
 
 
-def prior_weighted_update(model, batch, prevalence, device):
+def prior_weighted_update(model, batch, prevalence, device, positive_prior_floor=0.0):
     """Unbiased natural-prior BCE estimate from a 50:50 stratified batch.
 
     Separate capped class pools cannot estimate prevalence. The caller supplies
@@ -90,13 +90,18 @@ def prior_weighted_update(model, batch, prevalence, device):
     """
     if not 0 < prevalence < 1:
         raise ValueError('Both natural classes are required')
+    if not 0 <= positive_prior_floor < 0.5:
+        raise ValueError('positive_prior_floor must lie in [0, 0.5)')
     tensors = [torch.as_tensor(x, device=device) for x in batch]
     labels = tensors[3]
     if not bool(((labels == 0) | (labels == 1)).all()) or float(labels.mean()) != 0.5:
         raise ValueError('Expected an exactly balanced binary batch')
     model.train()
     predictions = model(*tensors[:3])
-    weights = torch.where(labels == 1, 2 * prevalence, 2 * (1 - prevalence))
+    # A rare-event prior can almost erase the positive gradient. The floor is
+    # an explicit cost-sensitive objective, not a probability calibration.
+    effective_prior = max(prevalence, positive_prior_floor)
+    weights = torch.where(labels == 1, 2 * effective_prior, 2 * (1 - effective_prior))
     loss = (weights * torch.nn.functional.binary_cross_entropy(
         predictions, labels, reduction='none')).mean()
     if not bool(torch.isfinite(loss)):

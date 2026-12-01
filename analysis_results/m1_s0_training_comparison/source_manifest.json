@@ -1,0 +1,38 @@
+{
+  "data_class": "real recorded training data",
+  "generated_by": "figures/training_comparison/plot_m1_s0_training.py",
+  "episode_rows": 200,
+  "loss_rows": 19602,
+  "episode_sources": {
+    "M1": {
+      "metric_files": 100,
+      "metric_files_aggregate_sha256": "ecc0ace70d5b12b09dba1685996834631336fcafe06529d907b2571bd0068c80",
+      "reward_files": 100,
+      "reward_files_aggregate_sha256": "a5c79414b3c99f3c03a9e73be846d253553a6cc1529329fa88ab891837216d53"
+    },
+    "S0": {
+      "metric_files": 100,
+      "metric_files_aggregate_sha256": "96399c5767e95788ad5f32466b8835210e3a8d3c98f2d2585882be4e658d241b",
+      "reward_files": 100,
+      "reward_files_aggregate_sha256": "cda922ef1b63e5d1107309cdb1bb5f28f7db7d03439dc955e40fc43a9362a7eb"
+    }
+  },
+  "loss_sources": {
+    "M1": {
+      "path": "plan/p5/runs/20261130T130658932695Z-m1-11/online/m1/11/training.jsonl",
+      "sha256": "6d3f22dfd5e8d7fdfa829cb0cad950ee1b08015bcebd560fe953498bdeb44e7a",
+      "rows": 9801
+    },
+    "S0": {
+      "path": "plan/p5/runs/20261130T151411965974Z-s0-11/online/s0/11/training.jsonl",
+      "sha256": "b7ddcd5410c9e4fd1374938f7e5145a6b45777462614f1b243430a580cf9b335",
+      "rows": 9801
+    }
+  },
+  "processing": {
+    "episode_curve": "raw values plus trailing 10-episode arithmetic mean",
+    "loss_curve": "every 20th raw update plus trailing 200-update arithmetic mean",
+    "imputation": "none",
+    "confidence_band": "none; only one seed per method is available"
+  }
+}

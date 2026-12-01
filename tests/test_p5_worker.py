@@ -90,6 +90,18 @@ class FakeAgent:
 
 
 class WorkerTests(unittest.TestCase):
+    def test_changed_training_hyperparameters_rejected_before_environment_start(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            model = Path(tmp)
+            (model / 'result.json').write_text(json.dumps(dict(
+                completed=True, variant='m1', protocol_version='original-v1',
+                online_hyperparameters={'risk_positive_prior_floor': 0.0})))
+            protocol = {'version': 'original-v1', 'online': {'risk_positive_prior_floor': 0.05}}
+            with patch.object(p5_worker, 'Env') as env:
+                with self.assertRaisesRegex(ValueError, 'exact training hyperparameters'):
+                    p5_worker.evaluate(protocol, {}, 'm1', 3000, model, model, 'cpu')
+                env.assert_not_called()
+
     def test_modified_risk_checkpoint_rejected_before_environment_start(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             model = Path(tmp)

@@ -77,6 +77,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     writer = None
     tensorboard_dir = None
     reward_log = None
+    risk_score_sum = risk_score_count = risk_score_high = 0
     try:
         reward_log = RewardRecorder(output / 'rewards.jsonl')
         agent = SAC_countinuous(state_dim=98, action_dim=1, net_width=256, dvc=torch.device(device),
@@ -117,6 +118,10 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 scores = runtime.score(env, state, actions) if runtime is not None else {key: 0.0 for key in state}
                 if modern:
                     weight = risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates'])
+                    if variant != 's0':
+                        risk_score_sum += sum(scores.values())
+                        risk_score_count += len(scores)
+                        risk_score_high += sum(value >= 0.5 for value in scores.values())
                     scores = {key: weight * value for key, value in scores.items()}
                 next_state, rewards, dones, _, _, replay_next = env.step(actions, scores)
                 reward_log.record(rewards, steps + 1, episode + 1)
@@ -139,7 +144,9 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                             s, a, mask, y = collector.sample(128)
                             if s is not None:
                                 if modern:
-                                    risk_loss = prior_weighted_update(predictor, (s, a, mask, y), collector.prevalence, device)
+                                    risk_loss = prior_weighted_update(
+                                        predictor, (s, a, mask, y), collector.prevalence, device,
+                                        hp.get('risk_positive_prior_floor', 0.0))
                                 else:
                                     balanced_update(predictor, (s, a, mask, y), device)
                                 risk_updates += 1
@@ -216,6 +223,9 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                       final_risk_weight=risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates']),
                       natural_window_size=len(collector.natural_window) if collector is not None else 0,
                       natural_prevalence=collector.prevalence if collector is not None else None,
+                      risk_score_mean=(risk_score_sum / risk_score_count if risk_score_count else None),
+                      risk_score_fraction_above_half=(risk_score_high / risk_score_count if risk_score_count else None),
+                      risk_positive_prior_floor=hp.get('risk_positive_prior_floor', 0.0),
                       online_hyperparameters=hp)
         report['storage_configuration'] = storage
         if tensorboard_dir is not None:
@@ -231,6 +241,9 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
         raise ValueError('Evaluation requires completed training for the selected variant')
     if protocol.get('version') == 'original-v1' and trained.get('protocol_version') != 'original-v1':
         raise ValueError('Historical weights cannot be evaluated as an original-v1 experiment')
+    if (protocol.get('version') == 'original-v1'
+            and trained.get('online_hyperparameters') != protocol.get('online')):
+        raise ValueError('Frozen evaluation requires the exact training hyperparameters')
     if protocol.get('version') == 'original-v1' and (
             trained.get('decision_steps') != protocol['online']['decision_steps'] or not trained.get('sac_updates')):
         raise ValueError('Frozen evaluation requires the full original training budget and real SAC updates')

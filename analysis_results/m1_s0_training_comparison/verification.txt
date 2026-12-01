@@ -1,0 +1,10 @@
+Verification status: PASS
+
+- Bundled episode CSV matches every value re-extracted from the recorded JSON sources.
+- Bundled loss CSV matches every value re-extracted from the recorded JSONL sources.
+- M1 and S0 each contain 100 episodes and 9,801 loss records.
+- Episode step range: 1,000 to 100,000 decision steps.
+- Loss step range: 2,000 to 100,000 decision steps.
+- S0 risk-model loss remains absent and was not imputed.
+- PNG files are at least 450 DPI; PNG, SVG and statistical tables passed integrity checks.
+
