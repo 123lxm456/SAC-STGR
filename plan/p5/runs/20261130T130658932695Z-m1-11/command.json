@@ -1,0 +1,17 @@
+[
+  "/home/lab2439/anaconda3/envs/SAC_RWB/bin/python",
+  "-u",
+  "-B",
+  "/home/lab2439/Work/LXM/SAC-STGR/scripts/p5_worker.py",
+  "train",
+  "--plan",
+  "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261130T130658932695Z-m1-11/plan.json",
+  "--variant",
+  "m1",
+  "--seed",
+  "11",
+  "--output",
+  "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261130T130658932695Z-m1-11/online/m1/11",
+  "--device",
+  "cuda"
+]

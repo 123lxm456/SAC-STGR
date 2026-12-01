@@ -1,0 +1,18 @@
+{
+  "simulation_steps": 1088,
+  "departed": 1405,
+  "arrived": 1092,
+  "successful_arrivals": 1092,
+  "unfinished_departed_vehicles": 313,
+  "collision_pair_events": 0,
+  "collision_vehicles": 0,
+  "collision_events_per_1000_departed": 0.0,
+  "collision_vehicle_fraction": 0.0,
+  "completion_fraction": 0.7772241992882563,
+  "aql": 0.021139705882352942,
+  "awt": 0.00432272518382353,
+  "mean_speed": 9.147472818506188,
+  "vehicle_time_samples": 280543,
+  "group_time_samples": 34816,
+  "definitions": "Pair onset after absence (contiguous repeats deduplicated); network-wide departures and arrivals over fixed simulation horizon, unfinished trips censored. AQL/AWT are group-time means of existing queue length/mean waiting time, speed is vehicle-time mean; not completed-trip delay."
+}
