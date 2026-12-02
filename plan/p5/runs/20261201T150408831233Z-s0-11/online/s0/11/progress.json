@@ -1,0 +1,33 @@
+{
+  "phase": "completed",
+  "decision_steps": 100000,
+  "total_steps": 100000,
+  "sac_updates": 49005,
+  "risk_updates": 0,
+  "episode": 100,
+  "simulation_step": 1085,
+  "message": "Final checkpoints and result.json saved",
+  "updated_at": "2026-12-01T16:05:39.970741+00:00",
+  "elapsed_seconds": 3689.981480004033,
+  "percent": 100.0,
+  "eta_seconds": 0.0,
+  "replay_size": 367980,
+  "last_episode_metrics": {
+    "simulation_steps": 1085,
+    "departed": 1399,
+    "arrived": 1085,
+    "successful_arrivals": 1077,
+    "unfinished_departed_vehicles": 314,
+    "collision_pair_events": 5,
+    "collision_vehicles": 10,
+    "collision_events_per_1000_departed": 3.5739814152966405,
+    "collision_vehicle_fraction": 0.007147962830593281,
+    "completion_fraction": 0.7698355968548963,
+    "aql": 0.021255760368663595,
+    "awt": 0.002707373271889401,
+    "mean_speed": 9.154626080796268,
+    "vehicle_time_samples": 279435,
+    "group_time_samples": 34720,
+    "definitions": "Pair onset after absence (contiguous repeats deduplicated); network-wide departures and arrivals over fixed simulation horizon, unfinished trips censored. AQL/AWT are group-time means of existing queue length/mean waiting time, speed is vehicle-time mean; not completed-trip delay."
+  }
+}
