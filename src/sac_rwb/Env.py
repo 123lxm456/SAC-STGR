@@ -434,7 +434,12 @@ class Env(gym.Env):
                 self.inner_lane_newly_enter[JuncID][keyword] = []
                 self.inner_lane_occmap[JuncID][keyword] = [0 for _ in range(10)]
 
+        present_ids = set(self.sumo_interface.tc.vehicle.getIDList())
         for veh in self.vehicles:
+            # Teleported/removed vehicles can retain a cached lane in the
+            # subscription container. They are not physical queue occupants.
+            if veh.id not in present_ids:
+                continue
             if len(veh.road_id) == 0:
                 ## avoid invalid vehicle information
                 continue
@@ -576,6 +581,10 @@ class Env(gym.Env):
                 # print(f"[{self._step}] Victim selected for {JuncID}: {victim}")
 
     def step_once(self, action={}, safe_reward_dict=None):
+        # Per-step components use virtual IDs, just like the returned rewards.
+        # Never reuse reward_record entries from an earlier control segment.
+        self.step_reward_components = {}
+        self.reward_record = {}
         self._print_debug('step')
         self.new_departed = set()  # 可能是新离开的车辆
         self.sumo_interface.set_max_speed_all(10)  # 设置默认车辆最大速度
@@ -663,7 +672,7 @@ class Env(gym.Env):
         junction_colliding_vehicles = set()
         collision_junctions = {}
         for veh_id in sim_res.colliding_vehicles_ids:
-            if physical_v3 and veh_id not in self.sumo_interface.tc.vehicle.getIDList():
+            if veh_id not in self.sumo_interface.tc.vehicle.getIDList():
                 # The physical event remains in sim_res for v3 rewards/labels;
                 # SUMO cannot provide a road for a removed vehicle.
                 continue
@@ -719,7 +728,7 @@ class Env(gym.Env):
 
         TTI_dict = {}
         for rl_veh in self.rl_vehicles:
-            if physical_v3 and rl_veh.id not in current_sumo_veh_ids:
+            if rl_veh.id not in current_sumo_veh_ids:
                 continue
             if self.need_to_control(rl_veh):
                 virtual_id = self.virtual_id_assign(rl_veh.id)
@@ -732,7 +741,7 @@ class Env(gym.Env):
         new_obs = {}
         # 获取当前的状态空间
         for virtual_id, val in self.pre_dir_info.items():
-            if val[2] not in self.rl_vehicles or (physical_v3 and val[2] not in current_sumo_veh_ids):
+            if val[2] not in self.rl_vehicles or val[2] not in current_sumo_veh_ids:
                 # Arrivals were removed above. Keep a terminal replay snapshot;
                 # its value is not bootstrapped because the transition is done.
                 new_obs[virtual_id] = deepcopy(self.previous_obs[virtual_id])
@@ -875,6 +884,16 @@ class Env(gym.Env):
                     rewards[virtual_id] = 0
                     dones[virtual_id] = True
                     self.terminate_veh(virtual_id)
+        if not physical_v3:
+            # A removed vehicle has no next observation, but its executed
+            # action must still produce a terminal replay transition.
+            for virtual_id in action:
+                if virtual_id not in rewards and virtual_id not in obs:
+                    obs[virtual_id] = deepcopy(self.previous_obs[virtual_id])
+                    new_obs[virtual_id] = deepcopy(self.previous_obs[virtual_id])
+                    rewards[virtual_id] = 0.0
+                    dones[virtual_id] = True
+                    self.terminate_veh(virtual_id)
         if physical_v3:
             from core.physical_reward import physical_reward
             present = set(self.sumo_interface.tc.vehicle.getIDList())
@@ -889,12 +908,34 @@ class Env(gym.Env):
                         progress = max(0.0, after - before_distance[virtual_id])
                 risk = (safe_reward_dict or {}).get(virtual_id, 0.0)
                 rewards[virtual_id] = physical_reward(progress, real_id in collided, risk)
+                efficiency = min(1.0, max(0.0, progress) / 10.0) - 1.0
+                self.step_reward_components[virtual_id] = dict(
+                    efficiency=efficiency, risk=-3.0 * risk,
+                    collision=-10.0 * float(real_id in collided), total=rewards[virtual_id])
                 if virtual_id not in new_obs:
                     new_obs[virtual_id] = deepcopy(self.previous_obs[virtual_id])
                 if real_id not in present:
                     obs[virtual_id] = deepcopy(self.previous_obs[virtual_id])
                     dones[virtual_id] = True
                     self.terminate_veh(virtual_id)
+        if not physical_v3:
+            for virtual_id, total in rewards.items():
+                real_id = self.convert_virtual_id_to_real_id(virtual_id)
+                record = self.reward_record.get(real_id, {}) if hasattr(self, 'reward_record') else {}
+                # A terminal zero reward has zero components; an active reward
+                # must have been computed during this step, not a cached value.
+                if total == 0 and dones.get(virtual_id, False):
+                    components = dict(efficiency=0.0, risk=0.0, collision=0.0, total=total)
+                elif dones.get(virtual_id, False) and not record:
+                    # The source has a -1 terminal teleport penalty, separate
+                    # from reward_compute's action-signed conflict term.
+                    components = dict(efficiency=0.0, risk=0.0, collision=total, total=total)
+                elif record:
+                    components = dict(efficiency=record['efficiency'], risk=record['safety'],
+                                      collision=total - record['efficiency'] - record['safety'], total=total)
+                else:
+                    raise ValueError('Missing current reward components for ' + virtual_id)
+                self.step_reward_components[virtual_id] = components
         dones['__all__'] = False
         infos = {}
         truncated = {}

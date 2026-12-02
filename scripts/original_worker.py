@@ -13,14 +13,14 @@ from algos.journal_io import journal_digest_size, journal_path
 from algos.system_baselines import PPOAgent, FCFSController, require_mixed_adapter
 from core.runtime import wait_for_observation
 from Env import Env
-from reward_logging import RewardRecorder
+from reward_logging import RewardRecorder, reward_components
 from training_progress import TrainingProgress
 
 
-def system_config(scene, seed, observer, horizon):
+def system_config(scene, seed, observer, horizon, reward_version="physical-progress-v3"):
     from p5_worker import env_config
     config = env_config(scene, seed, None, observer=observer, horizon=horizon)
-    config.update(use_safety_predictor=False, reward_version='physical-progress-v3')
+    config.update(use_safety_predictor=False, reward_version=reward_version)
     return config
 
 
@@ -52,7 +52,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
             writer = ScalarWriter(directory)
             cleanup.callback(writer.close)
         progress.stage('starting_sumo', 'Starting no-risk PPO on the common traffic scenario')
-        env = Env(system_config(scene, seed, None, hp['episode_decisions']))
+        env = Env(system_config(scene, seed, None, hp['episode_decisions'], protocol.get('reward_version', 'physical-progress-v3')))
         cleanup.callback(env.close)
         episode = 0
         try:
@@ -69,7 +69,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                     actions = {key: float(value) * env.max_acc for key, value in normalized.items()}
                     contexts = {key: (episode, env.risk_history_context(key)) for key in state}
                     next_state, reward, dones, _, _, following = env.step(actions, {key: 0.0 for key in state})
-                    rewards.record(reward, steps + 1, episode + 1)
+                    rewards.record(reward, steps + 1, episode + 1, reward_components(env, reward))
                     for key, value in reward.items():
                         agent.record(state[key], normalized[key], value, following[key],
                                      bool(dones.get(key, False)), contexts[key])
@@ -98,13 +98,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                     telemetry.flush()
                 metrics = observer.metrics.summary()
                 write_json(output / ('metrics-episode-{:04d}.json'.format(episode)), metrics)
-                after = rewards.summary()
-                count = after['reward_count'] - before['reward_count']
-                total = after['reward_sum'] - before['reward_sum']
-                reward_summary = dict(episode=episode + 1, decision_steps=steps,
-                                      reward_sum=total, reward_count=count,
-                                      reward_mean=total / count if count else None,
-                                      reward_decisions=after['reward_decisions'] - before['reward_decisions'])
+                reward_summary = rewards.episode_summary(before, episode + 1, steps)
                 write_json(output / ('reward-episode-{:04d}.json'.format(episode)), reward_summary)
                 if writer is not None:
                     from tensorboard_live import log_episode, log_reward
@@ -123,7 +117,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
         # Close resources before a completed result/status is published.
         cleanup.close()
         report = dict(completed=True, variant='ppo', seed=seed, protocol_version='original-v1',
-                      reward_version='physical-progress-v3', decision_steps=steps,
+                      reward_version=protocol.get('reward_version', 'physical-progress-v3'), decision_steps=steps,
                       ppo_updates=updates, sac_updates=0, risk_updates=0,
                       actor_sha256=sha_file(checkpoint), initial_actor_sha256=sha_file(actor_initial),
                       policy_parameter_count=sum(p.numel() for p in agent.actor.parameters()) + agent.log_std.numel(),
@@ -131,6 +125,10 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                       risk_parameter_count=0,
                       network_config=agent.network_config, initialized_from_scratch=True,
                       training_seconds=time.monotonic() - started, rewards=rewards.summary())
+        if protocol.get('metric_schema'):
+            from experiment_plan import protocol_hash
+            report.update(metric_schema=protocol['metric_schema'], implementation_revision=protocol['implementation_revision'],
+                          protocol_sha256=protocol_hash(protocol))
         write_json(output / 'result.json', report)
         progress.complete()
 
@@ -156,6 +154,10 @@ def evaluate_system(protocol, scene, variant, seed, model_dir, output, device):
                 or trained.get('decision_steps') != protocol['online']['decision_steps']
                 or not trained.get('ppo_updates')):
             raise ValueError('PPO evaluation requires complete original-v1 PPO training')
+        if protocol.get('metric_schema'):
+            from experiment_plan import protocol_hash
+            if trained.get('protocol_sha256') != protocol_hash(protocol):
+                raise ValueError('Historical PPO protocol cannot enter the current metric/reward revision')
         checkpoint = model_dir / 'actor.pth'
         if sha_file(checkpoint) != trained['actor_sha256']:
             raise ValueError('Frozen PPO checkpoint changed after training')
@@ -174,7 +176,7 @@ def evaluate_system(protocol, scene, variant, seed, model_dir, output, device):
         cleanup.callback(observer.close)
         rewards = RewardRecorder(output / 'rewards.jsonl')
         cleanup.callback(rewards.close)
-        env = Env(system_config(scene, seed, ControllerObserver(observer, controller), horizon))
+        env = Env(system_config(scene, seed, ControllerObserver(observer, controller), horizon, protocol.get('reward_version', 'physical-progress-v3')))
         cleanup.callback(env.close)
         state, _ = env.reset()
         if env.env_step > horizon:
@@ -197,7 +199,7 @@ def evaluate_system(protocol, scene, variant, seed, model_dir, output, device):
             inference_seconds += time.monotonic() - started
             calls += 1
             state, reward, dones, _, _, _ = env.step(actions, {key: 0.0 for key in state})
-            rewards.record(reward, rewards.decisions + 1, 1)
+            rewards.record(reward, rewards.decisions + 1, 1, reward_components(env, reward))
             state = {key: value for key, value in state.items() if not dones.get(key, False)}
     metrics = audit_physical(output / 'physical.jsonl')
     if metrics != observer.metrics.summary() or metrics['simulation_steps'] != horizon:
@@ -213,7 +215,16 @@ def evaluate_system(protocol, scene, variant, seed, model_dir, output, device):
                        mean_end_to_end_ms_per_batch=1000 * inference_seconds / calls if calls else None),
         physical_sha256=journal_digest_size(output / 'physical.jsonl')[0],
         physical_file=journal_path(output / 'physical.jsonl').name,
-        physical_storage_sha256=sha_file(journal_path(output / 'physical.jsonl'))))
+        physical_storage_sha256=sha_file(journal_path(output / 'physical.jsonl')),
+        **revision_metadata(protocol)))
+
+
+def revision_metadata(protocol):
+    if not protocol.get('metric_schema'):
+        return {}
+    from experiment_plan import protocol_hash
+    return dict(metric_schema=protocol['metric_schema'], implementation_revision=protocol['implementation_revision'],
+                protocol_sha256=protocol_hash(protocol), reward_version=protocol['reward_version'])
 
 
 def run_system(args, plan):

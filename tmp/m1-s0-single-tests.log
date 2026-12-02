@@ -1,0 +1,9 @@
+[job] train-m1
+test_failed_training_never_starts_its_test (test_m1_s0_single.SingleRunTests.test_failed_training_never_starts_its_test) ... ok
+test_jobs_train_then_load_their_own_model_and_log_tensorboard (test_m1_s0_single.SingleRunTests.test_jobs_train_then_load_their_own_model_and_log_tensorboard) ... ok
+test_profile_has_exact_requested_budget_and_one_common_seed (test_m1_s0_single.SingleRunTests.test_profile_has_exact_requested_budget_and_one_common_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.758s
+
+OK

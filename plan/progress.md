@@ -16,3 +16,59 @@ M1 恢复固定近期偏置 0.2；A-B 与 M1 仅偏置不同。B0 移除空间�
 - 产物：七组协议、原模型及消融、PPO/FCFS、mixed 明确缺失阻断、版本和源码/场景冻结、固定矩阵、五指标重算汇总、当前文档与回归检查。
 - 验证：最终完整回归共 181 项，176 通过、5 项 CUDA 跳过，无失败或错误；14 项静态检查通过，含 references 哈希与两章 3.4 哈希。89 份 Python 文件通过 3.7 语法解析。整套配置准备为 18 次学习训练与 57 次冻结评价，覆盖且仅覆盖七种方法；64 份源码及生成场景哈希核验一致。命令、环境及证据见[验证汇总](review/original-scope-verification.json)。未启动目标训练。
 - 剩余风险：mixed 尚未完成真实复现；本机无目标 SUMO/CUDA 性能证据；稀有物理事件和风险门控支持量需在正式运行披露。已有工作区改动与历史删除不回滚、不扩大清理。
+## 2026-12-02 M1/S0 结果可视化与统计（S3/S5）
+
+已读取 `original-v1` 的 M1/S0 seed 11 训练产物和 evaluation seed 3000 闭环测试产物。生成训练物理指标、Reward、SAC loss、M1 risk loss、测试累计指标与测试 Reward 曲线，同时导出可复算 CSV、测试指标表和中文分析报告。没有运行训练或测试，没有修改 `src/`。
+
+规格复核：M1/S0 相同指标均绘制在同图；训练与测试分图；PNG 为 450 DPI 并配套 SVG；表格给出 AQL、AWT、CT 与相对改善；同时保留不利的碰撞事件率、效率与完成指标。质量复核：当前只有一个训练种子和一个测试种子，未进行显著性检验；AQL 单位按实现纠正为 veh；S0 缺少 risk loss、测试无 loss，均明确说明。
+
+### Capability-use audit
+
+- Required skills: paper-orchestration、experiment-results-planning、figures-python、statistical-analysis、writing-core、verification。
+- Skills actually used: 上述技能均已读取并用于任务包、数据清单、统计口径、绘图、正文与验证设计。
+- Inputs consumed: `plan/p5/protocol.json`、M1/S0 的 episode metrics/reward、`training.jsonl`、测试 `physical.jsonl.gz`、`rewards.jsonl`、`result.json`、`p5_metrics.py`。
+- Inputs not used and why: P3/P4/main-v3 与历史实验协议不同；其他组别不在用户指定范围；训练种子 23/37 与测试种子 3001/3002 没有现成结果。
+- Artifacts produced: 已统一归档到 `results/m1_s0_analysis/`，其中包含报告、真实派生数据、指标表、绘图脚本、PNG/SVG 和可追溯记录。
+- Verification run: 绘图脚本成功执行；五张 PNG 与五张 SVG 均存在；PNG 为 450.0118 DPI；训练、损失、测试物理和测试 Reward 行数符合原始产物；派生曲线终点与 `result.json` 的 AQL、AWT、CT 和碰撞事件率误差均小于 `1e-12`；五张图已逐张目视检查；规格复核与质量复核通过。
+- Remaining risk: 单训练种子与单测试种子无法支持总体显著性或稳健性结论；Reward 跨方法受风险惩罚定义差异影响。
+
+## 2026-12-02 训练/测试产物分离修订
+
+根据用户复核意见，将 `results/m1_s0_analysis/figures/` 拆分为 `training/` 与 `test/`，将表格拆分为 `tables/training/` 与 `tables/test/`。新增训练后 20 个 episode 的 AQL、AWT、CT、碰撞事件率和 Reward 汇总表，以及最后 1,000 条更新记录的 Q、Actor、Temperature、Risk loss 汇总表。报告补充指标优化方向：AQL/AWT/CT 越低越好；Reward 仅在奖励定义一致时越高越好；Loss 主要用于训练诊断，Actor/Temperature loss 和跨目标的 loss 绝对值不能直接用于模型排名。旧顶层重复图表和旧表名已在确认替代文件存在后删除。
+
+### Capability-use audit
+
+- Required skills: figures-python、statistical-analysis、verification。
+- Skills actually used: 三项均用于训练/测试分层、描述统计口径、指标方向说明和最终一致性验证。
+- Inputs consumed: 已归档的真实训练 episode CSV、训练 loss CSV、测试曲线 CSV 与原始汇总 JSON。
+- Inputs not used and why: 未新增实验数据；缺失种子仍不存在，未构造误差范围或显著性。
+- Artifacts produced: 独立训练/测试图目录、两张训练表、一张测试表、更新后的报告与说明文件。
+- Verification run: 训练目录含 3 组 PNG/SVG，测试目录含 2 组 PNG/SVG，全部 PNG 为 450 DPI；两张训练表与一张测试表均为 M1/S0 两行，关键数值与描述统计一致；报告五个图片链接全部有效；重绘脚本语法通过；旧顶层重复图表和旧表名均不存在。
+- Remaining risk: 训练表中的标准差是单次运行内 episode/更新记录波动，不是跨种子不确定性。
+
+## 2026-12-02 原文口径、消融和 M1 优化复核
+
+完成论文 PDF、作者源码、当前实现和 M1/S0 seed 11/3000 真实结果的交叉核查。正式指标恢复作者源码 CR，并保留车辆对事件指标为补充审计；测试流程改为冻结确定性 actor 且关闭风险预测器。S0 定义确认无偏差；A-B 明确为新 M1 的纯 beta 消融，在消融因素上对应原文“无偏置”，其余时空框架和参数与 M1 一致。M1 保留时空风险核心，修正动作尺度、字段归一化、时间层初始化、风险先验奖励映射、风险学习率和门控节奏。
+
+优化后尚未运行 SUMO/CUDA 训练，不能作性能提升声明。证据、差异、修改和验证矩阵见 `plan/review/original-literature-alignment-20261202.md`。
+
+
+## 2026-12-02 深度复核续做（S1/S3/S5）
+
+复核发现此前“S0已对齐”结论遗漏了基础奖励、训练更新与论文/代码差异。本轮所有比较组统一source-reward-v1，保留并披露公共真实done等缺陷修复；增加reference-cr-v1和完整协议哈希隔离。完成Efficiency Reward逐步/episode/TensorBoard链路、训练与测试独立曲线入口和显式四组矩阵选择。缓存中已消失车辆不再污染状态/指标，source模式终端转移不丢失。新修订仍未执行真实SUMO/CUDA训练，旧seed11/3000两份物理日志重算与摘要完全一致，且缺原文CR不能补造。
+
+### Capability-use audit
+
+- Required/used skills: using-research-writing、paper-orchestration、pdf、experiment-results-planning、figures-python、verification；本轮为工程核查报告，不改论文正文。
+- Inputs consumed: 原PDF（重新提取与8/9页目视）、作者Env/monitor/train/test/SAC/Transformer、当前模型/奖励/训练/测试/可视化、真实M1/S0原始物理日志和M1训练result。
+- Delegation: 文献只读复核已返回公式/源码差异；日志子任务在额度中断前写入reward_logging及测试/TB，主控已接续并独立验证。没有把子任务未完成当作已完成。
+- Inputs not used: 未公开的作者画图/消融脚本不存在；缺失seed与新协议结果不生成、旧CR分母不推算。
+- Artifacts: 任务包metrics-source-alignment.md、source-alignment-20261202.md及所列源码/测试/日志导出；旧报告保留但已明确由本报告纠正。
+- Verification: 当前执行记录见本轮报告第8节和source-alignment-*机器报告；首次缺依赖的失败原样保留。
+- Remaining risk: 新奖励/优化尚无多seed闭环证据；源码基线与论文训练机制存在已披露差异；mixed仍缺真实作者适配；CPU/合成环境不能证明交通性能。
+
+本轮最终验证：194项回归（189通过、5项CUDA跳过、0失败/错误），14项静态检查通过；最终四组预检66份源码与9份场景哈希一致，12训练+36冻结测试仅准备未执行。报告与能力审计以source-alignment-20261202.md为准。
+
+## 2026-12-02 P5产物清理与M1/S0单种子运行入口
+
+按用户请求实际删除旧P5 runs、对应TensorBoard、results/m1_s0_analysis及用户另行明确确认的三份核查/诊断报告。历史进度中的产物路径仅表示当时工作，不再表示文件仍存在。当前入口run_m1_s0.py使用m1_s0_single.json，seed11、100×1000决策步、测试1000仿真步，训练成功自动测试本组模型；单种子不计算跨seed不确定性。已验证命令构造、训练失败阻断测试、仅准备计划不启动worker及冻结哈希；本轮没有实际启动SUMO训练或测试。清理前后P0–P4/acceptance/references文件清单及大小/mtime指纹一致。

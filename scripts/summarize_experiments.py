@@ -15,7 +15,7 @@ from algos.journal_io import journal_digest_size, journal_path
 from experiment_plan import verify_plan
 from run_experiments import jobs_for
 
-METRICS = ('collision_events_per_1000_departed', 'aql', 'awt', 'mean_speed', 'arrived')
+METRICS = ('reference_cr_percent', 'aql', 'awt', 'mean_speed', 'arrived')
 
 
 def read(path):
@@ -33,6 +33,11 @@ def audit_result(path, variant, mode, protocol, scene_id):
     result = read(path / 'result.json')
     if not result.get('completed') or result.get('variant') != variant or result.get('protocol_version') != 'original-v1':
         raise ValueError('Missing current completed result: ' + str(path))
+    if protocol.get('metric_schema'):
+        from experiment_plan import protocol_hash
+        if (result.get('protocol_sha256') != protocol_hash(protocol)
+                or result.get('metric_schema') != protocol['metric_schema']):
+            raise ValueError('Historical metric/reward revision cannot enter the current comparison')
     if mode == 'train':
         if result.get('decision_steps') != protocol['online']['decision_steps']:
             raise ValueError('Incomplete training budget: ' + str(path))
@@ -59,6 +64,8 @@ def audit_result(path, variant, mode, protocol, scene_id):
         raise ValueError('Evaluation changed policy/risk weights')
     physical = path / 'physical.jsonl'
     metrics = audit_physical(physical)
+    if protocol.get('metric_schema') and 'reference_cr_percent' not in metrics:
+        raise ValueError('Current evaluation requires measured reference CR counts')
     if metrics != result.get('metrics') or metrics['simulation_steps'] != protocol['evaluation']['simulation_steps']:
         raise ValueError('Physical metric recomputation or horizon mismatch')
     if journal_digest_size(physical)[0] != result.get('physical_sha256'):
@@ -68,12 +75,19 @@ def audit_result(path, variant, mode, protocol, scene_id):
     return result
 
 
-def summarize(run):
+def summarize(run, variants=None):
     run = Path(run).resolve()
     plan = read(run / 'plan.json')
     verify_plan(plan)
     protocol = plan['protocol']
     jobs = jobs_for(run, protocol)
+    variants = tuple(variants) if variants is not None else ALL_VARIANTS
+    if not variants or len(set(variants)) != len(variants) or not set(variants).issubset(ALL_VARIANTS):
+        raise ValueError('Unknown or duplicate experiment selection')
+    selection = run / 'selection.json'
+    if selection.exists() and set(read(selection)['variants']) != set(variants):
+        raise ValueError('Summary selection differs from the frozen job selection')
+    jobs = [job for job in jobs if job['variant'] in variants]
     saved_jobs = read(run / 'jobs.json')
     if [(j['name'], j['output']) for j in jobs] != [(j['name'], j['output']) for j in saved_jobs]:
         raise ValueError('Frozen job matrix changed or contains additional experiments')
@@ -97,7 +111,7 @@ def summarize(run):
                         raise ValueError('Frozen evaluation used a different model: ' + key)
             evaluated[(job['variant'], job.get('training_seed'), job['seed'])] = result
     methods = {}
-    for variant in ALL_VARIANTS:
+    for variant in variants:
         rows = {}
         for metric in METRICS:
             if variant == 'fcfs':
@@ -114,7 +128,9 @@ def summarize(run):
                          final_risk_weight=result.get('final_risk_weight'),
                          fully_enabled=result.get('final_risk_weight') == 1.0)
                     for (variant, seed), result in training.items() if variant in RISK_VARIANTS]
-    return dict(protocol_version='original-v1', complete_matrix=True, methods=methods,
+    return dict(protocol_version='original-v1', complete_matrix=set(variants) == set(ALL_VARIANTS),
+                metric_schema=protocol.get('metric_schema'), reward_version=protocol.get('reward_version'),
+                implementation_revision=protocol.get('implementation_revision'), methods=methods,
                 risk_branch_support=risk_support,
                 training_results=[dict(variant=variant, seed=seed, risk_updates=result.get('risk_updates', 0),
                                        final_risk_weight=result.get('final_risk_weight'),
@@ -127,11 +143,12 @@ def summarize(run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir', type=Path, required=True)
+    parser.add_argument('--variants', nargs='+', choices=ALL_VARIANTS)
     args = parser.parse_args()
-    value = summarize(args.run_dir)
+    value = summarize(args.run_dir, variants=args.variants)
     from algos.p5_experiment import write_json
     write_json(args.run_dir / 'summary.json', value)
-    print('Complete seven-method matrix audited and summarized')
+    print('Selected matrix audited and summarized; complete_matrix={}'.format(value['complete_matrix']))
 
 
 if __name__ == '__main__':

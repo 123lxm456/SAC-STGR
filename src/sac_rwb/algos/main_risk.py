@@ -81,8 +81,21 @@ def risk_weight(updates, minimum_updates=100, ramp_updates=200):
     return min(1.0, max(0.0, (updates - minimum_updates) / ramp_updates))
 
 
+def risk_reward_signal(score, effective_prior):
+    """Convert a cost-sensitive classifier score into excess-risk reward input.
+
+    Balanced sampling plus prior weights makes ``effective_prior`` the optimum
+    output of an uninformative classifier.  Penalizing the raw score therefore
+    charges every ordinary transition a background risk cost.  Subtract that
+    neutral point and rescale the remaining interval, preserving [0, 1].
+    """
+    if not 0 <= score <= 1 or not 0 <= effective_prior < 1:
+        raise ValueError('Risk score/prior must lie in [0,1]')
+    return min(1.0, max(0.0, (score - effective_prior) / (1.0 - effective_prior)))
+
+
 def prior_weighted_update(model, batch, prevalence, device, positive_prior_floor=0.0):
-    """Unbiased natural-prior BCE estimate from a 50:50 stratified batch.
+    """Prior-weighted BCE from a 50:50 stratified batch; cost-sensitive with a floor.
 
     Separate capped class pools cannot estimate prevalence. The caller supplies
     the rate from a single chronological window of resolved, uncensored labels.

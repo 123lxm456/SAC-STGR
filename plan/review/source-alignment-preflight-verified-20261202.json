@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "run": "plan\\review\\source-preflight-final-20261202\\20261202T125047055503Z-original-v1",
+  "source_files": 66,
+  "scenario_files": 9,
+  "training_jobs": 12,
+  "evaluation_jobs": 36,
+  "selection": {
+    "variants": [
+      "m1",
+      "s0",
+      "b0",
+      "a_b"
+    ],
+    "complete_matrix": false
+  },
+  "target_execution_completed": false,
+  "protocol_sha256": "945d06a5ac8200a4613a8933377580f4aaf7eb4d9648c38cc66c28519d26bec4"
+}

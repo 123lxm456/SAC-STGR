@@ -37,7 +37,8 @@ class TensorBoardTests(unittest.TestCase):
             mirror.poll()
             mirror.poll()  # No duplicated events on repeated polls.
             (model / 'reward-episode-0000.json').write_text(json.dumps(dict(
-                episode=1, decision_steps=1000, reward_sum=-20., reward_mean=-.5, reward_count=40)))
+                episode=1, decision_steps=1000, reward_sum=-20., reward_mean=-.5, reward_count=40,
+                efficiency_reward_sum=-10., efficiency_reward_mean=-.25, efficiency_reward_count=40)))
             mirror.poll()
             mirror.poll()
             writer.close()
@@ -60,5 +61,7 @@ class TensorBoardTests(unittest.TestCase):
             self.assertEqual(scalars['episode/aql'], [(1, .5)])
             self.assertEqual(scalars['reward/reward_sum'], [(1, -20.)])
             self.assertEqual(scalars['reward_by_decision/reward_mean'], [(1000, -.5)])
+            self.assertEqual(scalars['reward/efficiency_reward_sum'], [(1, -10.)])
+            self.assertEqual(scalars['reward_by_decision/efficiency_reward_mean'], [(1000, -.25)])
             self.assertNotIn('training/risk_loss', scalars)
             self.assertNotIn('episode/collision_events_per_1000_departed', scalars)

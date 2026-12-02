@@ -267,7 +267,8 @@ def main():
             writer.add_scalar('Env_Data/avg_quene_length', env_data['avg_quene_length'], total_steps)
             writer.add_scalar('Env_Data/quene_wait', env_data['quene_wait'], total_steps)
             writer.add_scalar('Env_Data/conflict', env_data['conflict'], total_steps)
-            writer.add_scalar('Env_Data/conflict_rate', env_data['conflict_rate'], total_steps)
+            writer.add_scalar('Env_Data/CR_percent',
+                              env_data.get('cr_percent', 100.0 * env_data['conflict_rate']), total_steps)
             writer.add_scalar('Env_Data/avg_speed', env_data['avg_speed'], total_steps)
 
     finally:

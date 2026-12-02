@@ -1,0 +1,15 @@
+[job] train-m1
+test_failed_training_never_starts_its_test (test_m1_s0_single.SingleRunTests.test_failed_training_never_starts_its_test) ... ok
+test_jobs_train_then_load_their_own_model_and_log_tensorboard (test_m1_s0_single.SingleRunTests.test_jobs_train_then_load_their_own_model_and_log_tensorboard) ... ok
+Run directory: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\tmp8sea1ckc\20261202T131440726711Z-both-single-11
+Training: 100 episodes x 1000 decisions = 100000; test: 1000 simulation steps; seed: 11
+TensorBoard logdir: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\tensorboard_logs\p5
+test_prepare_only_freezes_valid_plan_without_starting_workers (test_m1_s0_single.SingleRunTests.test_prepare_only_freezes_valid_plan_without_starting_workers) ... ok
+test_profile_has_exact_requested_budget_and_one_common_seed (test_m1_s0_single.SingleRunTests.test_profile_has_exact_requested_budget_and_one_common_seed) ... ok
+test_current_protocol_loads_and_bad_json_or_budget_is_rejected (test_candidate_protocol.ProtocolTests.test_current_protocol_loads_and_bad_json_or_budget_is_rejected) ... ok
+test_missing_protocol_fails_before_creating_output (test_candidate_protocol.ProtocolTests.test_missing_protocol_fails_before_creating_output) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 21.576s
+
+OK

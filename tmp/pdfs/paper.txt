@@ -1,0 +1,767 @@
+                                                                                                                                                                              1
+
+
+
+
+                                                                 Biased-Attention Guided Risk Prediction for
+                                                          Safe Decision-Making at Unsignalized Intersections
+                                                                                           Chengyang Dong, Nan Guo
+
+
+
+                                            Abstract—Autonomous driving decision-making at unsignal-         improves both traffic efficiency and driving comfort. In lit-
+                                         ized intersections is highly challenging due to complex dynamic     erature [4], the continuous traffic flow is discretized into
+                                         interactions and high conflict risks. To achieve proactive safety   a series of small-scale vehicle groups, and a cooperative
+                                         control, this paper proposes a deep reinforcement learning (DRL)
+                                         decision-making framework integrated with a biased attention        grouping-based control method is proposed for unsignalized
+                                         mechanism. The framework is built upon the Soft Actor-Critic        intersections. This method decomposes vehicle motion into
+                                                                                                             two processes: branch adjustment and intersection coordina-
+arXiv:2510.12428v1 [cs.AI] 14 Oct 2025
+
+
+
+
+                                         (SAC) algorithm. Its core innovation lies in the use of biased
+                                         attention to construct a traffic risk predictor. This predictor     tion. Concurrently, a Cooperative Adaptive Cruise Control
+                                         assesses the long-term risk of collision for a vehicle entering     (CACC) model with branching is introduced for vehicle track-
+                                         the intersection and transforms this risk into a dense reward
+                                         signal to guide the SAC agent in making safe and efficient          ing control. Simulation results demonstrate that the proposed
+                                         driving decisions. Finally, the simulation results demonstrate      method can achieve smoother vehicle operation while reducing
+                                         that the proposed method effectively improves both traffic ef-      energy consumption by up to 29%. Literature [5] proposed
+                                         ficiency and vehicle safety at the intersection, thereby proving    a cooperative motion planning method that integrates offline
+                                         the effectiveness of the intelligent decision-making framework      optimization learning with online decision-making. First, a
+                                         in complex scenarios. The code of our work is available at
+                                         https://github.com/hank111525/SAC-RWB.                              Learning-Based Iterative Optimization (LBIO) algorithm is
+                                                                                                             used offline to generate speed-optimal, collision-free spatio-
+                                            Index Terms—Deep reinforcement learning, random driving          temporal trajectories for all potential vehicle conflict patterns.
+                                         task, decision-making,autonomous vehicles, unsignalized intersec-
+                                         tion.                                                               During the online application phase, a Monte Carlo Tree
+                                                                                                             Search (MCTS) algorithm is utilized to determine the optimal
+                                                                                                             vehicle passing sequence based on real-time traffic flow, and
+                                                             I. INTRODUCTION                                 vehicles are dynamically partitioned into distinct ”clusters” to
+
+                                         W        ITH the continuous acceleration of urbanization and
+                                                  the latest advancements in autonomous driving tech-
+                                         nology, Intelligent Transportation Systems (ITS) are under-
+                                                                                                             ensure safe and efficient intersection traversal. The authors
+                                                                                                             of [27] developed an optimization model to optimize vehicle
+                                                                                                             passing sequence and travel time, aiming to minimize the
+                                         going a profound transformation [1], [20]. Among these              service time for all vehicles. Reference [28] adopted the
+                                         developments, the intelligent management of unsignalized            waiting time of all vehicles as the loss function. However,
+                                         intersections stands as one of the core challenges for enhancing    with the increase in the number of vehicles, such methods
+                                         urban traffic efficiency and ensuring driving safety [2]. These     face challenges in multi-participant scenarios due to the curse
+                                         intersections are critical nodes within urban road networks;        of dimensionality and computational burden [26].
+                                         however, due to the lack of explicit right-of-way allocation           Reinforcement Learning (RL), as a decision-making algo-
+                                         mechanisms, the complex convergence and weaving of vehicle          rithm, enables the learning of effective policies in complex
+                                         dynamics can easily lead to traffic congestion and safety con-      environments [6], [24].As the complexity of the problem
+                                         flicts. Therefore, designing a control framework that enables       increases, Deep Reinforcement Learning (DRL) methods have
+                                         efficient and safe cooperative decision-making for autonomous       garnered widespread attention for their powerful autonomous
+                                         vehicles in unsignalized intersection scenarios is crucial for      learning and decision-making capabilities [19]. Researchers
+                                         realizing next-generation intelligent transportation [3].           have leveraged DRL to address the uncertainty and high-
+                                            To address the scenario of unsignalized intersections, this      dimensional state spaces inherent in intersection scenarios.
+                                         issue has been extensively studied and discussed by numerous        For instance, in literature [8], routes rather than vehicles are
+                                         researchers [21]–[23]. Regarding the cooperative control of         defined as agents, and multi-agent cooperation is achieved
+                                         vehicles at unsignalized intersections, existing research can be    by introducing a predictive collision term into the state. The
+                                         broadly categorized into three approaches: rule-based methods,      authors validated the effectiveness of this approach through
+                                         optimization-based methods, and reinforcement learning-based        experiments in various scenarios. Some studies have focused
+                                         methods.                                                            on stochastic task scenarios. To tackle the high uncertainty
+                                            Early research primarily focused on rule-based methods           challenge arising from random driving tasks (e.g., going
+                                         founded on mathematical models and optimization theory.             straight, turning left, turning right) at unsignalized intersec-
+                                         These methods calculate conflict-free passage plans for each        tions, the literature [9] designed a Mix-Attention network
+                                         vehicle by precisely planning their trajectories.The author         to filter critical environmental information. Furthermore, task
+                                         of [29] adopts a robust model predictive control strategy           variables were incorporated into the state to distinguish driv-
+                                         to identify safe gaps and plan trajectories at intersections.       ing intentions. Simulation results confirmed that the model
+                                         The results demonstrate that this algorithm simultaneously          achieved superior comprehensive performance in both safety
+                                                                                                                                               2
+
+
+
+and traffic efficiency compared to the original baseline. To         transitions are stored in dedicated sub-buffers. This stratified
+enhance safety, some researchers have explored how to inte-          replay mechanism accelerates convergence by providing the
+grate safety constraints into the DRL framework to achieve           learner with contextually coherent mini-batches that respect
+more reliable driving decisions. Literature [7] proposed a           the intrinsic temporal structure of intersection dynamics.
+hierarchical safety decision-making framework that quantifies           The main contributions of this paper are summarized as
+the epistemic uncertainty of decisions online to assess the          follows:
+reliability of the primary RL policy in real-time. Simulation           We propose a Soft Actor-Critic (SAC) decision-making
+results demonstrated that this framework could effectively           framework integrated with a biased attention mechanism. This
+handle unseen scenarios during training, thereby reducing the        framework combines the Transformer model with the SAC
+risk of collisions. Reference [30] developed an Uncertainty-         reinforcement learning algorithm to address the coordinated
+aware Safety-critical Decision and Control (USDC) frame-             control task of continuous speed and passing order at intersec-
+work, which generates risk-averse policies by constructing           tion scenarios. We leverage the sequential modeling capability
+a risk-aware inheritable distributional reinforcement learning       of the Transformer to construct a model that can learn and
+model. Recently, Wang et al. [10] proposed a method to               predict long-term collision risks from vehicle historical trajec-
+guide and coordinate mixed traffic flow using a small number         tories and the current traffic situation. This model transforms
+of autonomous Robotic Vehicles (RVs). This method makes              the predicted risk into a dense reward signal, providing the
+decisions in a high-level discrete action space (go/stop) and        RL agent with forward-looking safety guidance to proactively
+relies on an external conflict resolution mechanism to ensure        avoid future potential dangers.
+safety. Additionally, to make the behavior of autonomous                The remainder of this paper is structured as follows. First,
+vehicles more understandable and acceptable to human drivers,        Section II defines the scenario and vehicles, formulates the
+other studies have utilized reinforcement learning to train          problem as a Markov Decision Process (MDP), and details
+vehicles to exhibit “polite” driving behaviors [11].                 the design of the state, action, and reward. Section III presents
+   However, vehicle control strategies based on Deep Rein-           the overall framework of the proposed method, including the
+forcement Learning still face the following challenges: 1)           Transformer-based risk predictor and the hierarchical experi-
+Sparse and Catastrophic Collision Penalties: Many existing           ence replay mechanism. Section IV provides the experimental
+reinforcement learning methods primarily rely on sparse,             setup and an analysis of the simulation results. Finally, Section
+catastrophic collision penalties (e.g., assigning a large negative   5 offers the conclusion and outlines future work.
+reward upon a collision) to learn safe policies. The agent
+must learn to avoid hazards through extensive trial-and-error,                         II. PROBLEM FORMULATION
+which results in low learning efficiency and often leads to
+overly conservative driving strategies that converge. 2) Lack of
+Long-Term Risk Assessment: Traditional RL reward functions
+                                                                        Control Area
+often focus on instantaneous states, such as the current speed                                               env
+                                                                                                                                             acc
+or the distance to the preceding vehicle, while lacking an                                                   veh
+assessment of future long-term risks. For instance, an incorrect                   Conflict Area
+decision made at the current time step might not cause a
+collision, but a subsequent reasonable decision could lead to
+one. This indicates a deficiency in proactive risk perception
+capabilities. 3) Imbalanced Experience from Collision Events:
+During the initial stages of training, collision events occur
+frequently. This leads to an imbalance in the experience pool,
+where collision-related experiences are either overrepresented
+or underrepresented compared to safe driving events. Such an
+                                                                                                            Decelerated vehicle (acc <= 0)
+imbalance hinders the model’s ability to be adequately trained,                                             Accelerated vehicle (acc > 0)
+thereby compromising its final performance and stability.
+   To transcend the conventional “reactive-safety” paradigm
+and realize a proactive-safety regime for unsignalized inter-
+section negotiation, this paper proposes a biased-attention-            Fig. 1: Schematic Diagram of the Intersection Scenario
+augmented deep reinforcement-learning (DRL) decision
+framework built upon the Soft Actor-Critic (SAC) algorithm.             In this section, we provide a detailed description of the
+The methodology comprises two synergistic contributions.             unsignalized intersection scenario and the modeling approach
+First, a transformer-based risk predictor is devised that maps       for environmental vehicles, framing the vehicle decision-
+the historical state-decision sequence into a continuous risk        making problem as a multi-agent reinforcement learning
+coefficient; this coefficient is subsequently embedded into the      (MARL) task. The discussion begins with the construction
+SAC reward function as a dense, risk-aware reward, thereby           of a four-way intersection environment. This is followed by
+mitigating the notorious sparse-reward problem and dissolving        an explanation of the low-level controller of the vehicle. The
+the myopic bias toward instantaneous states. Second, a hierar-       section concludes with a presentation of the formulation of the
+chical experience buffer is constructed in which heterogeneous       Markov Decision Process (MDP) model.
+                                                                                                                                              3
+
+
+
+
+                     Risk Predictor                              Unsignalized Intersection                          RL Agent
+                                Biased-Attention
+         ��� , ���                                                                                                              Q2
+                                                                                                                                     Q(s,a)
+         ��� , ���                                                                                 ���                    Q1
+                                                         �����
+          ...
+
+
+
+
+         ��� , ���
+
+         �, �                                                                                                                     TD
+                                Trained
+                                                                                                                                 error
+                                  Data
+                                                                    Reward Function                ���           Actor
+        Inactive Buffer           Activate Buffer
+
+                          ooc                                       �� = ����� �����
+         Seq data                  safe       risk                 + ���� ���� + �����
+
+
+
+                                    [��� , ��� ], ����                                            �� ，��+�
+
+        Fig. 2: Schematic of the decision framework. Note: OOC stands for Out of Control (vehicle has lost control).
+
+
+A. Scenario Definition                                                  B. Vehicle Control Model
+                                                                           The Intelligent Driver Model (IDM) [12] is a microscopic
+                                                                        traffic flow model that simulates longitudinal driving behavior,
+   We consider a classic unsignalized intersection scenario,            specifically car-following. It is founded on a set of well-
+which consists of four roads, each with K ≥ 3 lanes, as illus-          defined physical and behavioral assumptions, employing math-
+trated in Figure 1. Each lane is designated for a single specific       ematical formulations to characterize how a driver smoothly
+task, such as a left turn. This setting effectively distinguishes       modulates their acceleration based on the state (i.e., speed and
+the passing intentions of vehicles, prevents random maneuvers,          distance) of the front vehicle.
+and enhances driving safety.                                               Compared to other models, the IDM exhibits greater ap-
+                                                                        plicability. Firstly, the parameters of the IDM, such as the
+   The blue region in the figure denotes the control zone.
+                                                                        desired speed and safe time headway, have clear physi-
+The objective of this paper is to control the vehicles entering
+                                                                        cal meanings. This makes it more intuitive to understand
+the intersection, guiding them to enter the intersection at
+                                                                        and calibrate than complex psycho-physical models like the
+an appropriate speed to ensure a safe and orderly passing
+                                                                        Wiedemann model. Secondly, the model generates continuous
+sequence. The core goal of our research is to investigate
+                                                                        and smooth acceleration trajectories, which more realistically
+the longitudinal behavioral decision-making of autonomous
+                                                                        reflect vehicle dynamics compared to discrete models such
+vehicles.
+                                                                        as Cellular Automata. Furthermore, the IDM theoretically
+   Specifically, when a vehicle’s distance to the intersection is       guarantees collision-free behavior, providing a reliable level
+less than a given threshold (set to 30 m in this paper), it is          of safety for simulations [16].
+designated as a controlled vehicle (the dark blue vehicle in               In this paper, vehicles in the non-controlled area are man-
+1). Through a series of control actions, this vehicle is guided         aged using the Intelligent Driver Model (IDM). The main
+to traverse the intersection safely.                                    parameter settings for the IDM are listed in Table I.
+
+   For a single intersection, vehicles approaching from the                                 TABLE I: IDM Parameters
+four cardinal directions—East, West, South, and North—are                                Parameter              Value    Unit
+denoted as E, W , S, and N , respectively. At the intersection,                          Maximum acceleration     3      m/s2
+vehicles have three possible maneuvers: go left (GL), go                                 Target time interval    1.5      s
+straight (GS), and go right (GR). In general scenarios, most                             Maximum deceleration    -5      m/s2
+                                                                                         Desired jam distance    10       m
+intersections are typically equipped with right-turn lanes, and
+relevant studies have focused on vehicle right-turn scenarios
+[18], [25], [29]. Therefore, this study does not consider right-        C. Markov Decision Process
+turn maneuvers. Under this assumption, there are eight possi-              To solve the autonomous driving problem at unsignalized
+ble movement directions for a single intersection: (E − GL),            intersections using Reinforcement Learning (RL), we formu-
+(E − GS), (W − GL), (W − GS), (N − GL), (N − GS),                       late this problem as a Markov Decision Process (MDP). An
+(S − GL), and (S − GS).                                                 MDP provides a standard mathematical framework for an
+                                                                                                                                           4
+
+
+
+agent to learn an optimal policy through interaction with its        a multi-component reward function. It incorporates a risk-
+environment. Our goal is to find an optimal policy, denoted as       aware reward and an efficiency reward to guide the agent
+π ∗ , which maps environmental states to the agent’s actions,        toward making globally optimal decisions. The total reward
+thereby maximizing the long-term cumulative reward. This             is composed of the following parts:
+MDP is defined by a tuple (S, A, R, P, γ), whose specific               • Driving Efficiency Reward): This component incen-
+components are described as follows.                                      tivizes efficient passage through the intersection. It is
+   1) State Space: The state space S is a complete description            calculated based on the vehicle’s acceleration and its
+of the environment in which the agent is situated at a given              waiting time rank relative to other vehicles. The formula
+time, and it serves as the foundation for the agent’s decision-           is as follows:
+making. In this study, the state space is composed of the
+                                                                                                               
+                                                                                                       8
+agent’s own information and its perceptual information about                                       1  X              acci
+                                                                                   reff = ranki −        rankj  ·        ,    (3)
+the intersection environment.                                                                      8 j=1            accmax
+   The state space S is defined by a set of features representing
+                                                                         where ranki is the rank of vehicle i based on its waiting
+the vehicle’s condition and its surrounding traffic context. A
+                                                                         time, and acci is its current acceleration.
+state at any time t, denoted as st ∈ S, is composed of the
+                                                                       • Collision Penalty: A large negative reward is given if
+following components:
+                                                                         the vehicle is involved in a collision to discourage unsafe
+               st = {dinter , vcontrol , US , UQ , UG },      (1)        actions strongly.
+                                                                                            (
+where the components are defined as follows:                                                  −acci /accmax if conflict
+                                                                                    rsafe =                                      (4)
+   • dinter : Represents the distance from the front of the vehi-                             acci /accmax      otherwise
+     cle to the intersection stop line. This value is normalized       • Risk Reward: This reward is derived from the output of
+     by dividing by the control distance of 30 m, resulting in           the risk predictor module. It provides a dense, forward-
+     a range of dinter ∈ [0, 1].                                         looking signal about the long-term safety of the current
+   • vcontrol : Represents the normalized speed of the vehicle.          policy.The output layer of the risk predictor module uses
+     It is obtained by dividing the current vehicle speed by the         the sigmoid function to get rrisk ∈ [0, 1]. This component
+     maximum speed, with a value range of vcontrol ∈ [0, 1].             is discussed in detail in Section III-C.
+                                                     ′        ′
+   • US : The set of waiting times, US = {us1 , . . . , us8 }.
+                                                                       The total reward r is a weighted sum of these components:
+     Each element is normalized by dividing by a preset
+     maximum waiting time Tmax (where Tmax = 300), i.e.,                             r = λeff reff + λrisk rrisk + λsafe rsafe ,        (5)
+     u′si = usi /Tmax . The normalized values are in the range       where λeff , λrisk and λsafe are weighting coefficients for the
+     u′si ∈ [0, 1].                                                  efficiency, risk and safe reward, respectively.
+                                                     ′        ′
+   • UQ : The set of queue lengths, UQ = {uq1 , . . . , uq8 }.
+     Each element is normalized by dividing by the maximum           D. Optimization Objective
+     number of vehicles in a lane, Qmax , i.e., u′qi = uqi /Qmax .      For complex decision-making tasks such as those at in-
+     The normalized values are in the range u′qi ∈ [0, 1].           tersections, a policy that solely maximizes the cumulative
+   • UG : Represents the occupancy state of the intersection
+                                                                     reward is prone to settling in local optima and may lack
+     area, used to describe internal congestion. For each            adaptability to unseen situations. To learn a more exploratory
+     approach lane, the internal part of the intersection is         and robust driving policy, we introduce Policy Entropy into
+     divided into 10 equal-sized blocks. This state component        the optimization objective, framing the problem within the
+     consists of the vehicle status in these blocks for all          maximum entropy reinforcement learning framework. The
+     eight directions. If a block is occupied, its value is          entropy H of a policy π in a given state st is defined as:
+     the normalized speed of the vehicle; otherwise, it is 0.
+     Thus, UG = {u′g1 , . . . , u′g80 }, with values in the range                H(π(·|st )) = Eat ∼π(·|st ) [− log π(at |st )]         (6)
+     u′gi ∈ [0, 1].                                                     The optimization objective is thus to maximize the entropy-
+   2) Action Space: The objective of reinforcement learning          regularized cumulative return. The optimal policy π ∗ must
+is to map an observed state to a control command for the             not only maximize the reward but also maintain as much
+controlled vehicle. Since this paper focuses on controlling the      randomness as possible:
+vehicle’s behavioral decisions, the action space A is defined                              " T
+                                                                                             X
+                                                                                                                                 #
+as the vehicle’s acceleration:                                         π ∗ = arg max Eτ ∼π       γ t (r(st , at ) + αH(π(·|st ))) (7)
+                                                                                   π
+                                                                                                 t=0
+            A = {acc}       s.t.   acc ∈ [−3, 3] m/s2         (2)
+                                                                     where τ = (s0 , a0 , s1 , a1 , . . . ) is a trajectory generated by the
+   To facilitate the training process, the agent’s network out-      policy π. The parameter α > 0 is the temperature coefficient,
+puts a value in the range of [−1, 1], which is then linearly         which balances the trade-off between reward maximization
+scaled to the defined acceleration space.                            (exploitation) and entropy maximization (exploration). This
+   3) Reward Function: To encourage the controlled vehicle           objective drives the agent to learn a policy that is both efficient
+to simultaneously consider its own driving efficiency and            and highly exploratory, ultimately enabling safe and effective
+the risk of conflicts within the intersection, we designed           navigation through unsignalized intersections.
+                                                                                                                                    5
+
+
+
+                   III. METHODOLOGY                                 where a′ ∼ πϕ (·|s′ )
+A. Overall Framework                                                  The loss function for the Critic network, JQ (θi ), is defined
+                                                                    as follows:
+   This paper proposes a SAC decision-making framework that                                                                
+integrates risk perception and efficient learning. This frame-                                          1                 2
+                                                                            JQ (θi ) = E(s,a,r,s′ )∼D     (Qθi (s, a) − y) ,      (9)
+work is an end-to-end perception-decision-learning closed-                                              2
+loop system, enabling autonomous vehicles to make proactive         where D represents the experience replay buffer. Minimizing
+and safe driving decisions in complex unsignalized intersection     this loss enables the Critic network to learn a more accurate
+environments.                                                       value assessment of the current policy.
+   The architecture of the proposed framework is illustrated           The Actor network’s task is to optimize its policy based
+in Figure 2 . It is primarily composed of three components:         on the evaluation from the Critic network. Its objective is to
+a risk predictor, an intersection simulation environment, and       adjust the policy to produce actions that yield higher Q-values
+an agent. First, the environment provides a corresponding           and greater entropy. The Actor’s loss function Jπ (ϕ) is given
+intersection scenario for each vehicle based on the current         by:
+operational state of the intersection. Subsequently, the agent                                                                
+employs the SAC algorithm to generate an intelligent driving           Jπ (ϕ) = Es∼D,a∼πϕ α log(πϕ (a|s)) − min Qθi (s, a)
+                                                                                                                 i=1,2
+policy based on the environmental state. The environment then
+                                                                                                                             (10)
+computes an efficiency reward and a safety reward according
+                                                                    By minimizing this loss, the policy is updated in a direction
+to this policy. Furthermore, based on historical states and
+                                                                    that maximizes the entropy-regularized return.
+decision-making information, the environment invokes the risk
+predictor to assess the risk of the current decision, converting
+this risk into a risk reward. These rewards are combined to
+form a total reward that accounts for both efficiency and safety.
+Finally, the SAC and Transformer models sample from the
+experience replay buffer to update their networks, continuously
+optimizing the driving policy.
+   In the following subsections, we will introduce each core
+component in detail: the foundational decision-making al-
+gorithm, SAC (Section III-B); the Transformer-based safety
+risk predictor (Section III-C); and the hierarchical experience
+replay mechanism (Section III-D).
+
+B. SAC Algorithm
+   To solve the Markov Decision Process (MDP) defined in
+II, we employ the Soft Actor-Critic (SAC) [13] algorithm
+as the core decision-making module. SAC is an off-policy
+Deep Reinforcement Learning (DRL) algorithm specifically
+designed for tasks with continuous action spaces.
+   The SAC algorithm is grounded in the maximum en-
+tropy reinforcement learning framework. Unlike traditional
+reinforcement learning, which solely aims to maximize the                         Fig. 3: Biased Attention Structure
+cumulative reward, the maximum entropy framework seeks to
+maximize both the cumulative reward and the entropy of the
+policy. By introducing entropy as a regularization term, this       C. Risk Predictor Based on Biased Attention
+approach encourages the agent to explore more thoroughly,              In 2017, the Transformer model based on the self-attention
+prevents the policy from prematurely converging to a local          mechanism was proposed in [14]. Subsequently, the attention
+optimum, and consequently enhances the policy’s robustness.         mechanism has been widely applied across various fields.
+   Soft policy iteration primarily involves two stages: policy      Its foundation is the Scaled Dot-Product Attention, which
+evaluation and policy improvement. The SAC algorithm con-           calculates the similarity scores between a Query and all Keys
+sists of two types of neural networks: an Actor network for         to assign corresponding weights to the Values.
+policy optimization and a Critic network for policy evaluation.        To enhance the model’s expressive power, the Transformer
+   The Critic network’s task is to evaluate the policy accu-        further employs the Multi-Head Attention mechanism. This
+rately. It is updated by minimizing the Mean Squared Error          mechanism operates multiple independent attention heads in
+(MSE) between its predicted Q-value and a more accurate             parallel and concatenates their outputs, allowing the model
+”target Q-value” denoted by y. This target value is a concrete      to jointly attend to information from different representa-
+representation of the maximum entropy Bellman equation:             tion subspaces at various positions. Since the self-attention
+                                                                    mechanism itself is inherently unaware of sequence order,
+                                                          
+   y = r(s, a) + γ min Qθi′ (s′ , a′ ) − α log πϕ (a′ |s′ ) , (8)   Positional Encoding is also introduced. It injects absolute
+                     i=1,2
+                                                                                                                                           6
+
+
+
+
+                                                                        √                                  √
+Fig. 4: Biased Attention Visualization. (a) Raw Attention Scores (QK T / dk ). (b) Scores with Bias (QK T / dk + B). (c)
+Attention Bias Matrix.
+
+
+or relative positional information into the input vectors to              the higher the attention score. As shown in Figure 4b, the
+preserve sequential characteristics.                                      attention scores are highest towards the right side (representing
+   Risk assessment in unsignalized intersection scenarios is              the most recent decisions), indicating that the bias matrix
+highly dependent on the behavioral sequences of vehicles                  effectively assigns the highest attention to the latest decisions.
+over time. The self-attention mechanism, with its ability to                 The classifier is a multi-layer perceptron (MLP) with three
+effectively capture long-range dependencies in sequential data,           layers, containing [128, 64, 1] neurons respectively, using
+is naturally suited for modeling and predicting traffic trajec-           ReLU as the activation function for each hidden layer. Finally,
+tories. Reference [17] proposed Attention with Linear Biases              a Sigmoid activation function is applied to produce a predicted
+(ALiBi), which achieves efficient extrapolation by introducing            risk value between [0, 1]. The computational process is as
+distance-proportional linear biases into attention scores. Con-           follows:
+sidering that intersection decision-making scenarios involve
+strong prior knowledge, where events occurring closer in                       z0 = X + Epos ,                      Epos ∈ RN ×D       (13)
+time are more critical for risk prediction, we construct an
+attention bias matrix, denoted as B, within the self-attention                  zl′ = MSA(LN(zl−1 )) + zl−1 ,           l = 1...L      (14)
+mechanism, as illustrated in Figure 3. This matrix applies                     zl = MLP(LN(zl′ )) + zl′ ,               l = 1...L      (15)
+a positive additive bias to later time steps during standard                                 N
+                                                                               h1 = ReLU(W1 zL   + b1 )                                (16)
+attention score computation, thereby encouraging the model to
+                                                                               h2 = ReLU(W2 h1 + b2 )                                  (17)
+prioritize recent states and actions during the learning process.
+   The model’s risk prediction process can be described as                    rrisk = Sigmoid(W3 h2 + b3 )                             (18)
+follows. First, we concatenate the state-action pairs (si , ai )
+from the most recent n timesteps into an input sequence X =               D. Hierarchical Experience Replay Mechanism
+[x1 , . . . , xn ], where xi = [si ; ai ]. This sequence is then passed      The Transformer-based risk predictor relies on data gen-
+through an embedding layer and positional encoding, followed              erated from interaction for its training. However, during the
+by a linear mapping to generate the query matrix Q, key matrix            initial training phase, actions are largely random, leading to
+K, and value matrix V . We then modify the standard attention             a high frequency of collision experiences. This can cause the
+score with the bias matrix B. The final formula is:                       model to converge to an overly conservative policy.
+                                                                             To address this issue, we design a hierarchical experience
+                                               QK T
+                                                         
+       Attention(Q, K, V ) = softmax √               +B V          (11)   replay mechanism. The core idea is to store data in sepa-
+                                                  dk                      rate buffers based on whether an episode concludes with a
+The bias matrix B is an N × N matrix, where each element                  collision. This results in two distinct buffers:
+Bi,j is defined as:                                                          • High-Risk Experience Buffer: Stores trajectory se-
+                                                                                quences that end in a collision.
+                    Bi,j = β · (j − (N − 1)),                     (12)
+                                                                             • Standard Experience Buffer: Stores other routine, safe
+where i and j represent the indices of the query and key                        trajectory sequences where the vehicle reaches its desti-
+positions in the sequence (i, j ∈ {0, 1, . . . , N − 1}), N is                  nation.
+the input sequence length (set to 10), and β is a decay factor               During the agent’s interaction with the environment, when
+that controls the strength of the bias (set to 0.2). Figure 3             a complete trajectory concludes, it is labeled accordingly: if
+illustrates the structure with the added bias, and Figure 4               the episode ends with a collision, the trajectory sequence is
+provides a visualization. Figure 4a shows the raw attention               assigned a label of 1; if the vehicle successfully reaches its
+matrix, Figure 4c is the bias matrix, and Figure 4b is the                destination, it receives a label of 0. The complete, labeled se-
+attention matrix after adding the bias. The brighter the color,           quence is then stored in the corresponding buffer. Trajectories
+                                                                                                                                     7
+
+
+
+shorter than the required sequence length N are padded to          the safe experience pool is 10,000, and binary cross-entropy
+ensure uniform input size.                                         (BCELoss) is used as the loss function.
+   For model training, we employ a balanced sampling strat-          All experiments were trained on a device equipped with an
+egy in place of traditional random sampling. Specifically, a       NVIDIA RTX-4060Ti (16GB VRAM).
+batch of size B is composed of two sub-batches of size
+B/2, which are sampled independently from the high-risk            B. Evaluation Metrics
+and standard experience buffers, respectively. This ensures
+                                                                      To intuitively evaluate the performance of the proposed
+that the model is trained on an equal proportion of safe and
+                                                                   framework, we selected the following three core evaluation
+unsafe outcomes, preventing the learning process from being
+                                                                   metrics from the dimensions of traffic efficiency and safety:
+dominated by one type of experience. The overall process is
+                                                                         a) Average Waiting Time(AWT): Defined as the average
+summarized in Algorithm 1.
+                                                                   time vehicles spend waiting within the intersection area. This
+                                                                   metric is crucial for measuring traffic efficiency, directly
+                    IV. EXPERIMENTS                                reflecting the congestion and delay levels at the intersection.
+   To validate the effectiveness of the proposed decision          A lower AWT indicates higher traffic efficiency.
+framework, this study establishes a simulation environment               b) Average Queue Length(AQL): Refers to the average
+based on the SUMO platform. This section first introduces          number of vehicles queuing on each entrance lane of the
+the experimental setup and evaluation metrics. Subsequently,       intersection. This metric not only reflects the severity of
+it presents the baseline algorithms. The model is then analyzed    traffic congestion but also indirectly measures the utilization
+from the two dimensions of safety and efficiency. Finally, the     efficiency of road capacity. A shorter AQL implies lighter
+effectiveness of the risk monitoring model is verified through     congestion and more efficient utilization of road resources.
+visualization.                                                           c) Collision Rate(CR): As the core metric for safety as-
+                                                                   sessment, this is defined as the ratio of total collision incidents
+A. Experimental Setup                                              to the total traffic volume successfully passing through the
+                                                                   intersection within a specific evaluation period. A lower CR
+   To validate the effectiveness of the decision-making frame-
+                                                                   directly corresponds to a higher level of traffic safety.
+work proposed in this paper, we built a high-fidelity simulation
+environment based on the open-source microscopic traffic
+simulation platform SUMO (Simulation of Urban Mobility).           C. Comparative experiment
+To enhance the authenticity of the simulation model, the traffic      To comprehensively evaluate the performance of our pro-
+flow data used in the experiments (including turning traffic       posed framework, we selected two representative methods as
+at each intersection) is sourced from the real-world dataset       baselines, encompassing approaches from traditional rules to
+of Colorado Springs, USA. [10] Real-time interaction be-           advanced reinforcement learning algorithms.
+tween the simulation platform and Python control algorithms           First-Come, First-Served (FCFS) [15]: This is a classic
+is achieved through the TraCI interface. The experimental          rule-based coordination strategy for unsignalized intersections.
+scenario is a symmetric four-way intersection, with each           Under this strategy, all vehicles entering the control area (RVs)
+direction having one shared lane for straight-through and left-    are assigned a timestamp upon arrival. The right-of-way is
+turn movements and a dedicated right-turn lane. The speed          granted to the vehicle that first arrives at the intersection stop
+limit for all roads in the scenario is set to 10 m/s, and the      line. In the event that multiple vehicles arrive simultaneously,
+decision control area for the agent is defined as the 30-meter     one is randomly selected to be granted the right of way.
+range before entering the intersection.                               Dawei Wang et al. [10]: This represents one of the cur-
+   To ensure a fair comparison in the experiments, all models      rent state-of-the-art (SOTA) reinforcement learning methods
+based on the Soft Actor-Critic (SAC) algorithm adopt a             for mixed traffic control at complex real-world intersections.
+consistent set of hyperparameters. Specifically, the Actor and     This method also employs a decentralized decision-making
+Critic networks in the SAC model both utilize multi-layer          framework, where each Robotic Vehicle (RV) makes high-
+perceptrons (MLP) with two hidden layers, each containing          level decisions to “Go” or “Stop” based on observations of the
+256 nodes. The core hyperparameters are as follows: the            surrounding traffic environment. Furthermore, it integrates a
+learning rate for the Actor Network is 0.0003, the learning rate   rule-based conflict resolution mechanism: when multiple RVs
+for the Critic Network is 0.0004, the batch size is 256, and the   from conflicting traffic flows all decide to “Go,” only the one
+experience replay pool capacity is 1,000,000. The initial value    with the highest priority (calculated based on waiting time and
+of the entropy coefficient is set to 0.12, and the activation      queue length) is allowed to enter.
+function is uniformly set to ReLU. Each model is trained for          As shown in Figure 5, the SAC model, after training,
+500 episodes, with a step length of 1000. The rewards are set      enables vehicles to achieve the maximum possible cumulative
+as λeff is 1, λrisk is 3, and λsafe is 10.                         reward. The reward function takes into account safety, traffic
+   For the Risk Predictor, the embedding layer dimension is set    efficiency and global information, leading to a more orderly
+to 128, the Transformer module consists of 2 encoder layers,       vehicle movement. Figures 5a and Figure 5b illustrate the
+and utilizes 4 attention heads. The learning rate for this model   convergence results for the total reward and the collision
+is 1e-5, with a batch size of 128, and β is set to 0.2. The        rate, respectively. It should be noted that IDM incorporates
+sequence length is 10, the size of the risk experience pool and    proactive yielding behaviors, which can cause vehicles to
+                                                                                                                                    8
+
+
+
+ Algorithm 1: SAC with Risk Prediction
+  Initialize Actor network πϕ , Critic networks Qθ1 , Qθ2 ;
+  Initialize Target Critic networks with parameters
+   θ1′ ← θ1 , θ2′ ← θ2
+  Initialize Transformer Risk Predictor Pψ
+  Initialize Hierarchical Experience Replay
+   Buffers:DSAC , Dsafe and Drisk
+  for each episode do
+       Reset environment and receive initial state s1
+       for each step t = 1, . . . , T do
+           Select action at ∼ πϕ (·|st )
+           Execute action at , get next state st+1 and
+             efficiency reward reff
+           Get current state-action sequence Xt of length                                         (a)
+             S from Btraj
+           Predict risk: rRisk = Pψ (Xt )
+           Calculate final reward: rt ;
+           Store current transition (st , at ) in temporary
+             buffer Btraj
+           Store complete transition (st , at , rt , st+1 ) in a
+             temporary buffer DSAC
+           if vehicle ends due to a collision then
+                Label trajectory sequence Xt with
+                  label=1
+                Store labeled sequence in Drisk
+           end
+           else if vehicle reaches destination then
+                Label trajectory sequence Xt with
+                  label=0                                                                         (b)
+                Store labeled sequence in Dsafe                     Fig. 5: Convergence Analysis of the Model Training Process
+           end                                                      (a) Conflict Rate Convergence. (b) Average Reward Con-
+       end                                                          vergence. Note: Vehicles with speed less than 0.1 m/s are
+       Take a batch of samples from DSAC and updatae                considered to have collided.
+        the critic network and actor network;
+       Train Risk Predictor Pψ using labeled data from
+        Dsafe and Drisk with BCE loss                               time from 199.26 seconds to 50.81 seconds, a substantial
+  end                                                               decrease of 74.5%, while also significantly reducing the aver-
+                                                                    age queue length. This demonstrates the immense potential
+                                                                    of reinforcement learning in optimizing the utilization of
+                                                                    intersection resources.
+brake abruptly and wait inside an intersection. Although               Superiority of the Proposed Method: Compared to the state-
+such a scenario does not constitute a collision in SUMO,            of-the-art Dawei Wang [10] baseline, the proposed “Risk with
+it signifies a critical conflict situation. To address this, we     bias” model achieves superior performance across all metrics.
+introduce a specific definition for our training phase: a vehicle   It further reduces the average waiting time and average queue
+is considered to have had a “collision” if its speed falls below    length by 17.5% and 28.4%, respectively. Concurrently, the
+0.1 m/s while inside the intersection. Following this event, the    collision rate decreases from 0.19% to 0.1%, indicating an
+vehicle is immediately removed from the simulation. (This           enhanced level of safety. These results fully illustrate that the
+particular setting is deactivated for the testing phase). This      continuous control strategy guided by risk prediction, as pro-
+training strategy enables the collision rate to converge to 3%      posed in this paper, is more efficient and safer than strategies
+%, which demonstrably reduces the potential for conflict risks.     based on discrete actions and external conflict resolution.
+   Table II presents a quantitative comparison of the proposed
+                                                                            TABLE II: Comparison of different methods
+model with the baseline models on three main evaluation
+metrics, based on the results of 1500 test rounds following                  Methods          AQL(veh/s)   AWT(s)    CT(%)
+                                                                             FCFS [15]          8.52       199.26       0
+the simulation.                                                              Wang [10]          6.41        61.57     0.19
+   Advantages of Reinforcement Learning Methods: Compared                    SAC-RWB(ours)      4.59        50.81      0.1
+to the traditional FCFS model, both reinforcement learning-
+based methods demonstrate significant advantages in traffic           To further evaluate the dynamic performance of the model
+efficiency. The proposed model reduces the average waiting          under continuous traffic flow, Figure 6 illustrates the trends
+                                                                                                                                       9
+
+
+
+
+                                                                           Fig. 7: Efficiency reward of the training progress.
+
+                               (a)
+                                                                     contributions from different modules, we specifically compare
+                                                                     the efficiency reward component. As shown in Figure 7, which
+                                                                     illustrates the convergence results of the efficiency reward
+                                                                     of the model, the results indicate that introducing the risk
+                                                                     reward leads to an improvement in the efficiency reward of
+                                                                     the model. Moreover, with the introduction of biased attention,
+                                                                     the efficiency reward is further enhanced.
+                                                                        Table III presents the comparison results of different models
+                                                                     in terms of average waiting time, average queue length, and
+                                                                     collision rate. These results were obtained by setting three
+                                                                     different seed sets in the experimental scenario, followed by
+                                                                     testing the trained models over a simulation time of 1000
+                                                                     steps, after which the results were averaged. After introducing
+                                                                     the biased attention-based risk prediction module, further
+                                                                     reductions in average waiting time, average queue length, and
+                                                                     vehicle collision rate were observed.
+                               (b)
+                                                                     TABLE III: Comparison of evaluation metrics under different
+Fig. 6: Dynamic Performance Comparison against the Baseline
+                                                                     models
+Model. (a) Comparison of Average Waiting Time. (b) Com-
+parison of Average Queue Length.                                            Methods                  AQL(veh)   AWT(s)   CT(%)
+                                                                            - w/o risk predictor      31.67      3.71     0.068
+                                                                            - w/o biased attention    28.37      3.67     0.076
+                                                                            SAC-RWB                   21.08      3.24     0.061
+of various efficiency metrics over simulation time for the
+proposed model and the Dawei Wang [10] baseline. As shown
+                                                                        Figure 8 illustrates the test results under different models.
+in Figure 6, as the number of simulation steps increases
+                                                                     Figure 8a, Figure 8b, and Figure 8c depict the variation curves
+(representing the continuous accumulation of traffic volume),
+                                                                     of average waiting time, average queue length, and average
+the proposed SAC model consistently maintains lower average
+                                                                     collision rate, respectively. As shown in Figure 8a and Fig-
+waiting times and average queue lengths compared to the
+                                                                     ure 8b, with the increase in traffic flow, the proposed method,
+baseline model. This indicates that our decision framework
+                                                                     after the introduction of the risk predictor, can still effectively
+not only outperforms in overall performance but also exhibits
+                                                                     control traffic flow while maintaining a low collision rate,
+greater stability in response to sustained traffic pressure,
+                                                                     demonstrating high driving safety.
+effectively preventing the rapid accumulation of congestion.
+
+D. Ablation experiment                                               E. Analysis of the Risk Prediction Model
+   In this section, we conduct an ablation study on our model.          To validate the superiority of the proposed biased attention
+First, we define a baseline experiment, termed “- w/o risk           mechanism, we conducted an ablation study comparing it with
+predictor” (without risk predictor), where the risk reward is        a model employing standard self-attention.
+directly removed from the model’s training process. Further-            First, regarding the model training process, the loss con-
+more, we introduce an experiment, “- w/o biased attention”           vergence curves for both attention mechanisms are illustrated
+(risk predictor without biased attention), which utilizes the risk   in Figure 9. As clearly observed, the introduction of biased
+reward provided by the risk prediction module with the origi-        attention results in a more stable decline in loss and conver-
+nal attention mechanism. Since the total reward is made up of        gence to a lower final value. This indicates that the biased
+                                                                                                                                 10
+
+
+
+
+                                                                            Fig. 9: Risk model loss of the progress
+                             (a)
+
+                                                                 sitivity between the two mechanisms, we designed a specific
+                                                                 scenario for testing. As depicted in Figure 10a and Figure 10b,
+                                                                 we selected a traffic state with potential collision risk and
+                                                                 manually modified the last action (acceleration) of the current
+                                                                 vehicle to observe changes in the predicted risk value.
+                                                                    • Standard Attention Model: As shown in Figure 10a,
+                                                                       when using the standard attention model, even switching
+                                                                       the vehicle’s acceleration from 3.0 m/s² (acceleration)
+                                                                       to -3.0 m/s² (deceleration) resulted in only a marginal
+                                                                       decrease in the predicted risk value, from 0.042 to 0.039.
+                                                                       This negligible change suggests that the model’s attention
+                                                                       failed to focus on the recent actions most critical for risk
+                                                                       judgment, leading to insensitivity to changes in current
+                                                                       decisions.
+                                                                    • Biased Attention Model: In contrast, as presented in
+                             (b)                                       Figure 10b, the model with biased attention exhibited
+                                                                       exceptional decision sensitivity. Under identical condi-
+                                                                       tions, when the action was acceleration (3.0 m/s²), the
+                                                                       model predicted a high risk of 0.99; upon switching to
+                                                                       deceleration (-3.0 m/s²), the predicted risk plummeted to
+                                                                       0.29.
+                                                                    In summary, this comparative experiment clearly demon-
+                                                                 strates that the biased attention mechanism enables the model
+                                                                 to more effectively focus on recent state-action pairs, allowing
+                                                                 it to associate current decisions with future risks accurately.
+                                                                 Such heightened sensitivity to immediate actions is crucial for
+                                                                 reinforcement learning agents to learn proactive safe driving
+                                                                 strategies.
+
+                                                                                        V. C ONCLUSION
+                                                                    To address the complex decision-making challenges at
+                             (c)
+                                                                 unsignalized intersections, this paper proposes a Deep Rein-
+Fig. 8: Performance Comparison and Analysis of Different         forcement Learning (DRL) framework integrated with biased
+Models. (a) Comparison of Average Waiting Time. (b) Com-         attention. This framework is built upon the Soft Actor-Critic
+parison of Average Queue Length.(c) Comparison of Average        (SAC) algorithm, with its core being a risk predictor based on
+Conflict Rate                                                    biased attention. This predictor transforms long-term collision
+                                                                 risks into dense reward signals, guiding the agent to achieve
+                                                                 proactive and safe decisions. Combined with a hierarchical
+attention mechanism facilitates more efficient learning of the   experience replay mechanism, the framework effectively ac-
+risk assessment task.                                            celerates the model’s convergence speed. Simulation results
+   To intuitively demonstrate the differences in decision sen-   demonstrate that, compared to baseline models, the proposed
+                                                                                                                                                             11
+
+
+
+
+                                     (a)                                                                               (b)
+Fig. 10: Action Sensitivity Analysis of the Risk Prediction Model.(a) Action Sensitivity Analysis of the Original Attention
+Model. (b) Action Sensitivity Analysis of the Biased Attention Model.
+
+
+framework exhibits significant advantages in reducing the                          [8] C. Spatharis and K. Blekas, “Multiagent reinforcement learning for
+collision rate and shortening waiting times.                                           autonomous driving in traffic zones with unsignalized intersections,”
+                                                                                       Journal of Intelligent Transportation Systems, vol. 28, no. 1, pp. 103–
+   Future research will extend the controlled area from the                            119, 2024.
+intersection entrance to the interior of the intersection. The                     [9] W. Xiao, Y. Yang, X. Mu, Y. Xie, X. Tang, D. Cao, and T. Liu,
+current model primarily focuses on access control at the en-                           “Decision-making for autonomous vehicles in random task scenarios
+                                                                                       at unsignalized intersection using deep reinforcement learning,” IEEE
+trance. By incorporating the intersection’s interior into refined                      Transactions on Vehicular Technology, vol. 73, no. 6, pp. 7812–7825,
+management, real-time planning, and dynamic coordination of                            2024.
+vehicle trajectories through conflict areas can be achieved. This                 [10] D. Wang, W. Li, L. Zhu, and J. Pan, “Learning to control and coordi-
+                                                                                       nate mixed traffic through robot vehicles at complex and unsignalized
+would further mitigate potential collision risks and enhance the                       intersections,” The International Journal of Robotics Research, vol. 44,
+overall system safety.                                                                 no. 5, pp. 805–825, 2025.
+                                                                                  [11] S. Yan, T. Welschehold, D. Büscher, and W. Burgard, “Courteous behav-
+                                                                                       ior of automated vehicles at unsignalized intersections via reinforcement
+                              R EFERENCES                                              learning,” IEEE Robotics and Automation Letters, vol. 7, no. 1, pp. 191–
+                                                                                       198, 2021.
+ [1] A. Haydari and Y. Yılmaz, “Deep reinforcement learning for intelligent       [12] M. Treiber, A. Hennecke, and D. Helbing, “Congested traffic states in
+     transportation systems: A survey,” IEEE Transactions on Intelligent               empirical observations and microscopic simulations,” Physical review E,
+     Transportation Systems, vol. 23, no. 1, pp. 11–32, 2020.                          vol. 62, no. 2, p. 1805, 2000.
+ [2] D. Fajardo, T.-C. Au, S. T. Waller, P. Stone, and D. Yang, “Automated        [13] T. Haarnoja, A. Zhou, K. Hartikainen, G. Tucker, S. Ha, J. Tan, V. Ku-
+     intersection control: Performance of future innovation versus current             mar, H. Zhu, A. Gupta, P. Abbeel et al., “Soft actor-critic algorithms
+     traffic signal control,” Transportation Research Record, vol. 2259, no. 1,        and applications,” arXiv preprint arXiv:1812.05905, 2018.
+     pp. 223–232, 2011.                                                           [14] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez,
+ [3] D. Isele and A. Cosgun, “Transferring autonomous driving knowledge                Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in
+     on simulated and real intersections,” arXiv preprint arXiv:1712.01106,            neural information processing systems, vol. 30, 2017.
+     2017.                                                                        [15] K. Dresner and P. Stone, “A multiagent approach to autonomous
+ [4] C. Chen, B. Wu, L. Xuan, J. Chen, and L. Qian, “A discrete control                intersection management,” Journal of artificial intelligence research,
+     method for the unsignalized intersection based on cooperative grouping,”          vol. 31, pp. 591–656, 2008.
+     IEEE Transactions on Vehicular Technology, vol. 71, no. 1, pp. 123–136,      [16] T. T. Zhang, P. J. Jin, S. T. McQuade, A. Bayen, and B. Piccoli, “Car-
+     2021.                                                                             following models: A multidisciplinary review,” IEEE Transactions on
+ [5] X. Gong, B. Wang, and S. Liang, “Collision-free cooperative motion                Intelligent Vehicles, 2024.
+     planning and decision-making for connected and automated vehicles at         [17] O. Press, N. A. Smith, and M. Lewis, “Train short, test long: Attention
+     unsignalized intersections,” IEEE Transactions on Systems, Man, and               with linear biases enables input length extrapolation,” arXiv preprint
+     Cybernetics: Systems, vol. 54, no. 5, pp. 2744–2756, 2024.                        arXiv:2108.12409, 2021.
+ [6] M. Bouton, J. Karlsson, A. Nakhaei, K. Fujimura, M. J. Kochenderfer,         [18] S. Li, K. Peng, F. Hui, Z. Li, C. Wei, and W. Wang, “A decision-making
+     and J. Tumova, “Reinforcement learning with probabilistic guarantees              approach for complex unsignalized intersection by deep reinforcement
+     for autonomous driving,” arXiv preprint arXiv:1904.07189, 2019.                   learning,” IEEE Transactions on Vehicular Technology, vol. 73, no. 11,
+ [7] K. Yang, S. Li, Y. Chen, D. Cao, and X. Tang, “Towards safe decision-             pp. 16 134–16 147, 2024.
+     making for autonomous vehicles at unsignalized intersections,” IEEE          [19] S. K. Pattanayak, M. Bhoyar, and T. Adimulam, “Deep reinforcement
+     Transactions on Vehicular Technology, 2024.                                       learning for complex decision-making tasks,” International Journal of
+                                                                                 12
+
+
+
+     Innovative Research in Science, Engineering and Technology, vol. 13,
+     no. 11, pp. 18 205–18 220, 2024.
+[20] K. Mokhtari and A. R. Wagner, “Pedestrian collision avoidance for
+     autonomous vehicles at unsignalized intersection using deep q-network,”
+     2021. [Online]. Available: https://arxiv.org/abs/2105.00153
+[21] H. Lu, X. Jia, Y. Xie, W. Liao, X. Yang, and J. Yan, “Activead:
+     Planning-oriented active learning for end-to-end autonomous driving,”
+     arXiv preprint arXiv:2403.02877, 2024.
+[22] K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger,
+     “Transfuser: Imitation with transformer-based sensor fusion for
+     autonomous driving,” 2022. [Online]. Available: https://arxiv.org/abs/
+     2205.15997
+[23] Y. Chen, J. Zha, and J. Wang, “An autonomous t-intersection driving
+     strategy considering oncoming vehicles based on connected vehicle
+     technology,” IEEE/ASME Transactions on Mechatronics, vol. 24, no. 6,
+     pp. 2779–2790, 2019.
+[24] C.-J. Hoel, T. Tram, and J. Sjöberg, “Reinforcement learning with
+     uncertainty estimation for tactical decision-making in intersections,” in
+     2020 IEEE 23rd International Conference on Intelligent Transportation
+     Systems (ITSC), 2020, pp. 1–7.
+[25] W. Li, Y. Zhang, L. Li, Y. Lv, and M. Wang, “A pedestrian trajectory
+     prediction model for right-turn unsignalized intersections based on
+     game theory,” IEEE Transactions on Intelligent Transportation Systems,
+     vol. 25, no. 8, pp. 9643–9658, 2024.
+[26] X. Chen, M. Hu, B. Xu, Y. Bian, and H. Qin, “Improved reservation-
+     based method with controllable gap strategy for vehicle coordination
+     at non-signalized intersections,” Physica A: Statistical Mechanics and
+     its Applications, vol. 604, p. 127953, 2022. [Online]. Available:
+     https://www.sciencedirect.com/science/article/pii/S0378437122006033
+[27] J. Wu, A. Abbas-Turki, and A. El Moudni, “Cooperative driving: an
+     ant colony system for autonomous intersection management,” Applied
+     Intelligence, vol. 37, no. 2, p. 207–222, Sep. 2012. [Online]. Available:
+     https://doi.org/10.1007/s10489-011-0322-z
+[28] M. Ahmane, A. Abbas-Turki, F. Perronnet, J. Wu, A. E. Moudni,
+     J. Buisson, and R. Zeo, “Modeling and controlling an isolated urban
+     intersection based on cooperative vehicles,” Transportation Research
+     Part C: Emerging Technologies, vol. 28, pp. 44–62, 2013, euro
+     Transportation: selected paper from the EWGT Meeting, Padova,
+     September 2009. [Online]. Available: https://www.sciencedirect.com/
+     science/article/pii/S0968090X12001374
+[29] W. Li, X. Li, L. Li, Y. Tang, and Y. Hu, “Simulation of
+     human–vehicle interaction at right-turn unsignalized intersections: A
+     game-theoretic deep maximum entropy inverse reinforcement learning
+     method,” Accident Analysis & Prevention, vol. 214, p. 107960, 2025.
+     [Online]. Available: https://www.sciencedirect.com/science/article/pii/
+     S0001457525000466
+[30] R. Yu, Z. Li, L. Xiong, W. Han, and B. Leng, “Uncertainty-aware safety-
+     critical decision and control for autonomous vehicles at unsignalized
+     intersections,” arXiv preprint arXiv:2505.19939, 2025.
+

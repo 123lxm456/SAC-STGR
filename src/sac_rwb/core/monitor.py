@@ -136,6 +136,9 @@ class DataMonitor(object):
         data_dict['quene_wait'] = self.total_data['queue_wait'] / denominator if denominator else float('nan')
         data_dict['conflict'] = self.total_data['conflict']
         data_dict['conflict_rate'] = self.total_data['conflict'] / self.total_data['veh_num'] if self.total_data['veh_num'] else float('nan')
+        # Historical alias retained for readers; new logs use CR and explicit units.
+        data_dict['cr_fraction'] = data_dict['conflict_rate']
+        data_dict['cr_percent'] = 100.0 * data_dict['cr_fraction']
         data_dict['conflict_denominator'] = self.total_data['veh_num']
         data_dict['sample_count'] = count
 

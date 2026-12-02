@@ -1,0 +1,62 @@
+{
+  "tests_run": 191,
+  "skipped": [
+    [
+      "test_cuda_replay_indices_and_values_match_original (test_efficient_storage.EfficientStorageTests.test_cuda_replay_indices_and_values_match_original)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_default_b0_cuda_optimizer_and_padding (test_p1.P1Tests.test_default_b0_cuda_optimizer_and_padding)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_cuda_forward_and_backward (test_p2.P2Tests.test_cuda_forward_and_backward)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_cuda_m1_online_scoring_and_optimizer (test_p3.P3Tests.test_cuda_m1_online_scoring_and_optimizer)",
+      "CUDA is unavailable"
+    ],
+    [
+      "test_ablation_cuda_real_update (test_p5.P5Tests.test_ablation_cuda_real_update)",
+      "CUDA is unavailable"
+    ]
+  ],
+  "failures": [],
+  "errors": [
+    [
+      "test_horizon_mode_integrates_with_both_training_entrypoints (test_p3.P3Tests.test_horizon_mode_integrates_with_both_training_entrypoints) (variant='b0')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_horizon_mode_integrates_with_both_training_entrypoints (test_p3.P3Tests.test_horizon_mode_integrates_with_both_training_entrypoints) (variant='m1')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_training_budget_does_not_reset_an_extra_episode (test_p3.P3Tests.test_training_budget_does_not_reset_an_extra_episode) (variant='b0')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_training_budget_does_not_reset_an_extra_episode (test_p3.P3Tests.test_training_budget_does_not_reset_an_extra_episode) (variant='m1')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_training_budget_stops_within_an_episode (test_p3.P3Tests.test_training_budget_stops_within_an_episode) (variant='b0')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_training_budget_stops_within_an_episode (test_p3.P3Tests.test_training_budget_stops_within_an_episode) (variant='m1')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_training_entrypoint_runs_both_variants_with_stubbed_sumo (test_p3.P3Tests.test_training_entrypoint_runs_both_variants_with_stubbed_sumo) (variant='b0')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ],
+    [
+      "test_training_entrypoint_runs_both_variants_with_stubbed_sumo (test_p3.P3Tests.test_training_entrypoint_runs_both_variants_with_stubbed_sumo) (variant='m1')",
+      "Traceback (most recent call last):\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\tests\\test_p3.py\", line 116, in exercise_training_entrypoint\n    namespace['main']()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\src\\sac_rwb\\train_sac.py\", line 270, in main\n    writer.add_scalar('Env_Data/CR_percent', env_data['cr_percent'], total_steps)\n                                             ~~~~~~~~^^^^^^^^^^^^^^\nKeyError: 'cr_percent'\n"
+    ]
+  ],
+  "require_cuda": false,
+  "passed": false
+}

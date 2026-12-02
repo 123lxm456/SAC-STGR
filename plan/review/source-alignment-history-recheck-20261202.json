@@ -1,0 +1,46 @@
+[
+  {
+    "path": "plan\\p5\\runs\\20261201T084008482094Z-m1-11\\closed-loop\\m1\\11\\nominal\\3000-retry-20261201T145611Z",
+    "matches": true,
+    "metrics": {
+      "simulation_steps": 3600,
+      "departed": 5394,
+      "arrived": 4341,
+      "successful_arrivals": 3996,
+      "unfinished_departed_vehicles": 1053,
+      "collision_pair_events": 418,
+      "collision_vehicles": 440,
+      "collision_events_per_1000_departed": 77.4935113088617,
+      "collision_vehicle_fraction": 0.08157211716722285,
+      "completion_fraction": 0.7408231368186874,
+      "aql": 0.3150954861111111,
+      "awt": 46.206974537037006,
+      "mean_speed": 6.3254719716060945,
+      "vehicle_time_samples": 2440551,
+      "group_time_samples": 115200,
+      "definitions": "Pair onset after absence (contiguous repeats deduplicated); network-wide departures and arrivals over fixed simulation horizon, unfinished trips censored. AQL/AWT are group-time means of existing queue length/mean waiting time, speed is vehicle-time mean; not completed-trip delay."
+    }
+  },
+  {
+    "path": "plan\\p5\\runs\\20261201T150408831233Z-s0-11\\closed-loop\\s0\\11\\nominal\\3000",
+    "matches": true,
+    "metrics": {
+      "simulation_steps": 3600,
+      "departed": 5292,
+      "arrived": 4558,
+      "successful_arrivals": 4159,
+      "unfinished_departed_vehicles": 734,
+      "collision_pair_events": 382,
+      "collision_vehicles": 435,
+      "collision_events_per_1000_departed": 72.18442932728647,
+      "collision_vehicle_fraction": 0.08219954648526077,
+      "completion_fraction": 0.7859032501889645,
+      "aql": 0.2552517361111111,
+      "awt": 27.762986689814795,
+      "mean_speed": 7.189130876668507,
+      "vehicle_time_samples": 2241411,
+      "group_time_samples": 115200,
+      "definitions": "Pair onset after absence (contiguous repeats deduplicated); network-wide departures and arrivals over fixed simulation horizon, unfinished trips censored. AQL/AWT are group-time means of existing queue length/mean waiting time, speed is vehicle-time mean; not completed-trip delay."
+    }
+  }
+]

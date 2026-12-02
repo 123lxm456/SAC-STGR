@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": [
+    "6 command/profile/prepare/failure-gating checks passed",
+    "Python 3.7 syntax checked",
+    "Old P5 outputs absent",
+    "Three explicitly approved reports absent",
+    "P0-P4/acceptance/references inventory metadata unchanged"
+  ],
+  "training_started": false,
+  "testing_started": false,
+  "profile": "plan/p5/m1_s0_single.json",
+  "seed": 11,
+  "episodes": 100,
+  "episode_decisions": 1000,
+  "total_decisions": 100000,
+  "test_simulation_steps": 1000,
+  "tensorboard_root": "tensorboard_logs/p5"
+}

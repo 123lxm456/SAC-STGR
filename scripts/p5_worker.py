@@ -21,10 +21,10 @@ from core.runtime import wait_for_observation
 from sac.SAC import SAC_countinuous
 from sac.utils import Actor
 from Env import Env
-from algos.main_risk import NaturalWindowBuffer, prior_weighted_update, risk_weight
+from algos.main_risk import NaturalWindowBuffer, prior_weighted_update, risk_weight, risk_reward_signal
 from training_progress import TrainingProgress
 from algos.journal_io import journal_digest_size, journal_path
-from reward_logging import RewardRecorder
+from reward_logging import RewardRecorder, reward_components
 
 
 def env_config(scene, seed, predictor, collector=None, observer=None, horizon=1000):
@@ -96,7 +96,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
         if original and variant == 's0':
             config['use_safety_predictor'] = False
         if modern:
-            config['reward_version'] = 'physical-progress-v3'
+            config['reward_version'] = protocol.get('reward_version', 'physical-progress-v3')
         progress.stage('starting_sumo', 'Starting SUMO environment; decision steps have not started')
         env = Env(config)
         episode = 0
@@ -122,9 +122,12 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                         risk_score_sum += sum(scores.values())
                         risk_score_count += len(scores)
                         risk_score_high += sum(value >= 0.5 for value in scores.values())
-                    scores = {key: weight * value for key, value in scores.items()}
+                    prior = max(collector.prevalence, hp.get('risk_positive_prior_floor', 0.0)) \
+                        if collector is not None else 0.0
+                    scores = {key: weight * risk_reward_signal(value, prior)
+                              for key, value in scores.items()}
                 next_state, rewards, dones, _, _, replay_next = env.step(actions, scores)
-                reward_log.record(rewards, steps + 1, episode + 1)
+                reward_log.record(rewards, steps + 1, episode + 1, reward_components(env, rewards))
                 for vehicle, reward in rewards.items():
                     agent.replay_buffer.add(state[vehicle], np.asarray(normalized[vehicle]), reward,
                                             replay_next[vehicle], bool(dones.get(vehicle, False)))
@@ -163,13 +166,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 progress.update(steps, episode=episode + 1, simulation_step=env.env_step,
                                 sac_updates=sac_updates, risk_updates=risk_updates,
                                 replay_size=agent.replay_buffer.size)
-            reward_end = reward_log.summary()
-            count = reward_end['reward_count'] - reward_start['reward_count']
-            total = reward_end['reward_sum'] - reward_start['reward_sum']
-            reward_summary = dict(episode=episode + 1, decision_steps=steps,
-                                  reward_sum=total, reward_count=count,
-                                  reward_mean=total / count if count else None,
-                                  reward_decisions=reward_end['reward_decisions'] - reward_start['reward_decisions'])
+            reward_summary = reward_log.episode_summary(reward_start, episode + 1, steps)
             write_json(output / ('reward-episode-{:04d}.json'.format(episode)), reward_summary)
             if writer is not None:
                 from tensorboard_live import log_reward
@@ -179,8 +176,8 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 metrics = observer.metrics.summary()
                 write_json(output / ('metrics-episode-{:04d}.json'.format(episode)), metrics)
                 progress.stage('episode_complete', 'Episode physical metrics saved', last_episode_metrics=metrics)
-                print('[metrics] AQL={} AWT={} speed={} arrived={} collision_events_per_1000_departed={}'.format(
-                    metrics['aql'], metrics['awt'], metrics['mean_speed'], metrics['arrived'],
+                print('[metrics] AQL={} AWT={} CR(%)={} speed={} arrived={} collision_events_per_1000_departed={}'.format(
+                    metrics['aql'], metrics['awt'], metrics.get('reference_cr_percent'), metrics['mean_speed'], metrics['arrived'],
                     metrics['collision_events_per_1000_departed']), flush=True)
                 if writer is not None:
                     log_episode(writer, metrics, episode + 1)
@@ -219,7 +216,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                   training_seconds=time.monotonic() - started,
                   network_config=predictor.network_config, initialized_from_scratch=True)
     if modern:
-        report.update(protocol_version=protocol['version'], reward_version='physical-progress-v3',
+        report.update(protocol_version=protocol['version'], reward_version=protocol.get('reward_version', 'physical-progress-v3'),
                       final_risk_weight=risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates']),
                       natural_window_size=len(collector.natural_window) if collector is not None else 0,
                       natural_prevalence=collector.prevalence if collector is not None else None,
@@ -230,6 +227,11 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
         report['storage_configuration'] = storage
         if tensorboard_dir is not None:
             report['tensorboard_logdir'] = str(tensorboard_dir.resolve())
+    if protocol.get('metric_schema'):
+        from experiment_plan import protocol_hash
+        report.update(metric_schema=protocol['metric_schema'],
+                      implementation_revision=protocol['implementation_revision'],
+                      protocol_sha256=protocol_hash(protocol))
     write_json(output / 'result.json', report)
 
 
@@ -247,6 +249,10 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
     if protocol.get('version') == 'original-v1' and (
             trained.get('decision_steps') != protocol['online']['decision_steps'] or not trained.get('sac_updates')):
         raise ValueError('Frozen evaluation requires the full original training budget and real SAC updates')
+    if protocol.get('metric_schema'):
+        from experiment_plan import protocol_hash
+        if trained.get('protocol_sha256') != protocol_hash(protocol):
+            raise ValueError('Historical or different protocol cannot enter the current metric/reward revision')
     checkpoints = [(actor_path, 'actor_sha256')]
     if not (protocol.get('version') == 'original-v1' and variant == 's0'):
         checkpoints.append((risk_path, 'risk_sha256'))
@@ -258,7 +264,10 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
     predictor = create_p5_predictor(variant, protocol_version=protocol.get('version')).to(device).eval()
     if (risk_path, 'risk_sha256') in checkpoints:
         predictor.load_state_dict(torch.load(str(risk_path), map_location=device))
-    runtime = None if protocol.get('version') == 'original-v1' and variant == 's0' else OnlineRiskRuntime(predictor, device)
+    # The reference test_sac.py disables the safety predictor and evaluates the
+    # frozen deterministic actor only.  Risk is a training-time reward shaper,
+    # not an evaluation-time controller.
+    runtime = None if protocol.get('version') == 'original-v1' else OnlineRiskRuntime(predictor, device)
     compression = protocol.get('storage', {}).get('journal_compression', 'gzip') if protocol.get('version') in ('main-v3', 'original-v1') else None
     observer = PhysicalObserver(output / 'physical.jsonl', compression=compression)
     env = None
@@ -267,10 +276,10 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
     try:
         reward_log = RewardRecorder(output / 'rewards.jsonl')
         config = env_config(scene, seed, predictor, observer=observer, horizon=horizon)
-        if protocol.get('version') == 'original-v1' and variant == 's0':
+        if protocol.get('version') == 'original-v1':
             config['use_safety_predictor'] = False
         if protocol.get('version') in ('main-v3', 'original-v1'):
-            config['reward_version'] = 'physical-progress-v3'
+            config['reward_version'] = protocol.get('reward_version', 'physical-progress-v3')
         env = Env(config)
         state, _ = env.reset()
         if env.env_step > horizon:
@@ -284,10 +293,8 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
                 actions, _ = actor(tensor, deterministic=True, with_logprob=False)
             actions = dict(zip(state, actions.cpu().numpy().reshape(-1) * env.max_acc))
             scores = runtime.score(env, state, actions) if runtime is not None else {key: 0.0 for key in state}
-            if protocol.get('version') == 'original-v1':
-                scores = {key: trained['final_risk_weight'] * value for key, value in scores.items()}
             state, rewards, dones, _, _, _ = env.step(actions, scores)
-            reward_log.record(rewards, reward_log.decisions + 1, 1)
+            reward_log.record(rewards, reward_log.decisions + 1, 1, reward_components(env, rewards))
             for vehicle, done in dones.items():
                 if done:
                     state.pop(vehicle, None)
@@ -317,6 +324,11 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
                   physical_sha256=journal_digest_size(output / 'physical.jsonl')[0],
                   physical_file=journal_path(output / 'physical.jsonl').name,
                   physical_storage_sha256=sha_file(journal_path(output / 'physical.jsonl')))
+    if protocol.get('metric_schema'):
+        from experiment_plan import protocol_hash
+        report.update(metric_schema=protocol['metric_schema'],
+                      implementation_revision=protocol['implementation_revision'],
+                      protocol_sha256=protocol_hash(protocol))
     write_json(output / 'result.json', report)
 
 
@@ -350,7 +362,7 @@ def main():
     if protocol.get('version') == 'original-v1':
         from algos.experiment_scope import validate_protocol, ALL_VARIANTS
         validate_protocol(protocol)
-        if args.variant not in ALL_VARIANTS:
+        if args.variant not in protocol['experiments']:
             raise ValueError('Experiment is outside the original design: ' + args.variant)
         if args.density != 'nominal':
             raise ValueError('Only the common nominal test flow is in the original scope')

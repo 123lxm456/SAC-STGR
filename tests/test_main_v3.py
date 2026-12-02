@@ -11,7 +11,8 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
-from algos.main_risk import MainRiskPredictor, NaturalWindowBuffer, prior_weighted_update, risk_weight
+from algos.main_risk import (MainRiskPredictor, NaturalWindowBuffer,
+                             prior_weighted_update, risk_weight, risk_reward_signal)
 from core.physical_reward import physical_reward
 
 
@@ -95,6 +96,10 @@ class MainV3Tests(unittest.TestCase):
         self.assertEqual(risk_weight(100), 0)
         self.assertEqual(risk_weight(200), .5)
         self.assertEqual(risk_weight(300), 1)
+        self.assertEqual(risk_reward_signal(.02, .02), 0)
+        self.assertEqual(risk_reward_signal(0, .02), 0)
+        self.assertEqual(risk_reward_signal(1, .02), 1)
+        self.assertAlmostEqual(risk_reward_signal(.51, .02), .5)
 
     def test_protocol_budget(self):
         protocol = json.loads((ROOT/'tests/fixtures/main-v3.json').read_text())

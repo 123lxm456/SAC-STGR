@@ -1,0 +1,127 @@
+{
+  "scope": "Remove old P5 generated artifacts only; preserve source and necessary protocols",
+  "targets": [
+    {
+      "path": "plan/p5/runs",
+      "files": 654,
+      "bytes": 171828025
+    },
+    {
+      "path": "results/m1_s0_analysis",
+      "files": 28,
+      "bytes": 7106113
+    },
+    {
+      "path": "tensorboard_logs/unsignalizedIntersections/20261201T084008482094Z-m1-11",
+      "files": 1,
+      "bytes": 4579014
+    },
+    {
+      "path": "tensorboard_logs/unsignalizedIntersections/20261201T150408831233Z-s0-11",
+      "files": 1,
+      "bytes": 3388896
+    },
+    {
+      "path": "plan/review/efficient-storage-preflight",
+      "files": 16,
+      "bytes": 26242876
+    },
+    {
+      "path": "plan/review/efficient-storage-final-preflight",
+      "files": 16,
+      "bytes": 26242978
+    },
+    {
+      "path": "plan/review/main-name-preflight",
+      "files": 16,
+      "bytes": 26242104
+    },
+    {
+      "path": "plan/review/main-v3-preflight",
+      "files": 47,
+      "bytes": 78725996
+    },
+    {
+      "path": "plan/review/original-scope-preflight",
+      "files": 13,
+      "bytes": 16662055
+    },
+    {
+      "path": "plan/review/original-scope-preflight-final",
+      "files": 26,
+      "bytes": 33327698
+    },
+    {
+      "path": "plan/review/original-scope-single-preflight",
+      "files": 12,
+      "bytes": 16579163
+    },
+    {
+      "path": "plan/review/p5-regenerated-preflight",
+      "files": 16,
+      "bytes": 26242407
+    },
+    {
+      "path": "plan/review/source-preflight-20261202",
+      "files": 14,
+      "bytes": 16632971
+    },
+    {
+      "path": "plan/review/source-preflight-final-20261202",
+      "files": 14,
+      "bytes": 16634171
+    },
+    {
+      "path": "plan/review/main-v3-analysis.md",
+      "files": 1,
+      "bytes": 7578
+    },
+    {
+      "path": "plan/review/original-literature-alignment-20261202.md",
+      "files": 1,
+      "bytes": 10562
+    },
+    {
+      "path": "plan/review/source-alignment-20261202.md",
+      "files": 1,
+      "bytes": 18411
+    },
+    {
+      "path": "plan/review/source-alignment-history-recheck-20261202.json",
+      "files": 1,
+      "bytes": 2129
+    }
+  ],
+  "protected_before": {
+    "plan/p0": {
+      "files": 13,
+      "metadata_sha256": "bbf763dfe4705e479eabbada67607d3c67655bce79ba7b0fb40dd9039d81b6eb"
+    },
+    "plan/p1": {
+      "files": 8,
+      "metadata_sha256": "f09577e5306ee14331e95d215e4ced83b4adae746ed188c9409c0ea0350e745a"
+    },
+    "plan/p2": {
+      "files": 1,
+      "metadata_sha256": "4fc40f538e7a1b253e8d81ae1bd72d93e9db55807f61be772165fe69759f0f06"
+    },
+    "plan/p3": {
+      "files": 316,
+      "metadata_sha256": "bce5333aa0efcf6426d8ae0677e203991003841098904ce825d0def7f816de3b"
+    },
+    "plan/p4": {
+      "files": 252,
+      "metadata_sha256": "42dff0d9d08feabc3a547496fbfe61e19e00db20ff974e09b094883dc7ebce67"
+    },
+    "plan/acceptance": {
+      "files": 145,
+      "metadata_sha256": "e421c177b3699c0ac13b3466f527d5d471981871155410d5aeaee1ee0b86e36a"
+    },
+    "references": {
+      "files": 24,
+      "metadata_sha256": "2be17695468eca416b394b1c284d9cd17f9f7d1b98e8c710c78a71168514c2d3"
+    }
+  },
+  "deleted": [],
+  "failed": []
+}

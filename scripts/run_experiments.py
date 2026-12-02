@@ -37,10 +37,10 @@ def jobs_for(run, protocol, executable=None):
     return jobs
 
 
-def execute_jobs(run, plan, jobs):
+def execute_jobs(run, plan, jobs, variants=None):
     verify_plan(plan)
     ready = mixed_readiness(plan['protocol'], device='cuda')
-    if not ready['ready']:
+    if any(job['variant'] == 'mixed' for job in jobs) and not ready['ready']:
         raise RuntimeError('Full seven-method suite cannot start: ' + ready['reason'])
     commands = []
     for job in jobs:
@@ -52,7 +52,7 @@ def execute_jobs(run, plan, jobs):
         if code:
             raise RuntimeError('Experiment failed: ' + job['name'])
     from summarize_experiments import summarize
-    summary = summarize(run)
+    summary = summarize(run, variants=variants)
     from algos.p5_experiment import write_json
     write_json(run / 'summary.json', summary)
 
@@ -61,13 +61,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-root', type=Path, default=ROOT / 'plan/p5/runs')
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--variants', nargs='+', choices=ALL_VARIANTS,
+                        help='Explicit subset; its report is never marked as a complete seven-method matrix')
     args = parser.parse_args()
+    if args.variants and len(set(args.variants)) != len(args.variants):
+        parser.error('Duplicate experiment names')
     protocol = load_protocol(ROOT / 'plan/p5/protocol.json', 'm1')
     readiness = dict(experiments=list(ALL_VARIANTS), mixed=mixed_readiness(protocol),
                      target_execution_completed=False)
     readiness['all_methods_ready'] = readiness['mixed']['ready']
     if args.execute:
-        if not readiness['all_methods_ready']:
+        if (args.variants is None or 'mixed' in args.variants) and not readiness['all_methods_ready']:
             parser.error('Full suite blocked before training: ' + readiness['mixed']['reason'])
         import torch
         if platform.system() != 'Linux' or not torch.cuda.is_available() or '4090' not in torch.cuda.get_device_name(0):
@@ -77,16 +81,21 @@ def main():
     make_directory(run, new=True)
     plan = build_plan(run, protocol)
     jobs = jobs_for(run, protocol)
+    if args.variants is not None:
+        jobs = [job for job in jobs if job['variant'] in args.variants]
+    write_json(run / 'selection.json', dict(variants=args.variants or list(ALL_VARIANTS),
+                                           complete_matrix=set(args.variants or ALL_VARIANTS) == set(ALL_VARIANTS)))
     write_json(run / 'plan.json', plan)
     write_json(run / 'jobs.json', jobs)
     write_json(run / 'readiness.json', readiness)
     write_json(run / 'environment.json', dict(python=sys.version, platform=platform.platform(), prepare_only=not args.execute))
-    print('Prepared exactly seven methods, {} training jobs and {} frozen evaluations: {}'.format(
+    print('Prepared selected methods, {} training jobs and {} frozen evaluations: {}'.format(
         sum(j['mode'] == 'train' for j in jobs), sum(j['mode'] == 'evaluate' for j in jobs), run), flush=True)
     if not readiness['all_methods_ready']:
-        print('Prepared plan only; full execution remains blocked: ' + readiness['mixed']['reason'], flush=True)
+        print('Full seven-method execution remains blocked; an explicit ready subset can run: '
+              + readiness['mixed']['reason'], flush=True)
     if args.execute:
-        execute_jobs(run, plan, jobs)
+        execute_jobs(run, plan, jobs, variants=args.variants)
     return 0
 
 

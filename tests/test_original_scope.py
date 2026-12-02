@@ -46,9 +46,9 @@ class OriginalScopeTests(unittest.TestCase):
         self.assertFalse(hasattr(temporal, 'readout_attention'))
         self.assertTrue(all('temporal_encoder' in name for name, module in temporal.named_modules()
                             if isinstance(module, torch.nn.MultiheadAttention)))
-        self.assertFalse(hasattr(complete, 'ego_norm'))
-        self.assertTrue(torch.equal(complete.temporal_encoder.layers[0].linear1.weight,
-                                    complete.temporal_encoder.layers[1].linear1.weight))
+        self.assertTrue(hasattr(complete, 'ego_norm'))
+        self.assertFalse(torch.equal(complete.temporal_encoder.layers[0].linear1.weight,
+                                     complete.temporal_encoder.layers[1].linear1.weight))
         self.assertEqual({id(p) for g in temporal.optimizer.param_groups for p in g['params']},
                          {id(p) for p in temporal.parameters()})
         for model in (complete, unbiased, temporal):

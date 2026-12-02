@@ -36,14 +36,16 @@ def log_training(writer, row):
 
 
 def log_episode(writer, row, episode):
-    for key in ('collision_events_per_1000_departed', 'aql', 'awt', 'mean_speed',
+    for key in ('reference_cr_percent', 'collision_events_per_1000_departed', 'aql', 'awt', 'mean_speed',
                 'arrived', 'collision_pair_events', 'departed', 'simulation_steps'):
         if row.get(key) is not None:
             writer.add_scalar('episode/' + key, row[key], episode)
 
 
 def log_reward(writer, row):
-    for key in ('reward_sum', 'reward_mean', 'reward_count'):
+    for key in ('reward_sum', 'reward_mean', 'reward_count',
+                'efficiency_reward_sum', 'efficiency_reward_mean', 'efficiency_reward_count',
+                'risk_reward_sum', 'risk_reward_mean', 'collision_reward_sum', 'collision_reward_mean'):
         if row.get(key) is not None:
             writer.add_scalar('reward/' + key, row[key], row['episode'])
             writer.add_scalar('reward_by_decision/' + key, row[key], row['decision_steps'])

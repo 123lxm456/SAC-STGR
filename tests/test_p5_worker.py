@@ -33,6 +33,8 @@ class FakeEnv:
         self._max_episode_steps = config['max_episode_steps']
         self.closed = False
         self.junction_list, self.keywords_order = ['j'], ['flow']
+        self.conflict_vehids = []
+        self.inner_lane_newly_enter = {'j': {'flow': []}}
         self.sumo_interface = SimpleNamespace(tc=SimpleNamespace(
             simulation=SimpleNamespace(getCollisions=lambda: []),
             vehicle=SimpleNamespace(getIDList=lambda: list(self.vehicles), getSpeed=lambda v: 1.)))
@@ -48,12 +50,14 @@ class FakeEnv:
             for vehicle, action in actions.items():
                 collector.confirm_action(vehicle, action, self.env_step)
         self.env_step += 1
+        self.inner_lane_newly_enter = {'j': {'flow': list(self.vehicles) if self.env_step == 1 else []}}
         if collector is not None:
             collector.observe(self.env_step, [], [], list(self.vehicles))
         observer = self.config.get('physical_observer')
         if observer:
             observer.step(self, SimpleNamespace(departed_vehicles_ids=list(self.vehicles) if self.env_step == 1 else [],
                                                 arrived_vehicles_ids=[], colliding_vehicles_ids=[]))
+        self.step_reward_components = {v: dict(efficiency=-.5, risk=0., collision=0., total=-.5) for v in actions}
         states = {v: np.zeros(98, np.float32) for v in self.vehicles}
         return states, {v: -.5 for v in actions}, {v: False for v in actions}, {}, {}, states
 

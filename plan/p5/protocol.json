@@ -1,5 +1,7 @@
 {
   "version": "original-v1",
+  "implementation_revision": "source-aligned-20261202",
+  "metric_schema": "reference-cr-v1",
   "research_run": true,
   "main_variant": "m1",
   "risk_variants": [
@@ -26,10 +28,10 @@
     "update_every": 10,
     "risk_updates_per_trigger": 1,
     "learning_starts": 2000,
-    "risk_lr": 3e-05,
-    "risk_positive_prior_floor": 0.05,
-    "risk_minimum_updates": 100,
-    "risk_ramp_updates": 200
+    "risk_lr": 1e-05,
+    "risk_positive_prior_floor": 0.02,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500
   },
   "evaluation": {
     "simulation_steps": 3600,
@@ -43,8 +45,8 @@
     }
   },
   "label_protocol": "p4-h10-v1",
-  "reward_version": "physical-progress-v3",
-  "risk_training": "natural-prior-weighted BCE; single chronological 10000-label window; balanced batch 128; min 8 positive and 64 negative windows; positive replacement when fewer than 64",
+  "reward_version": "source-reward-v1",
+  "risk_training": "natural-prior-weighted BCE; single chronological 10000-label window; balanced batch 128; min 8 positive and 64 negative windows; positive replacement when fewer than 64; reward uses excess score above the effective class prior",
   "checkpoint_selection": "fixed final budget; no test selection",
   "acceptance": "Only the seven original experiments; paired training seeds and frozen common test flow; missing author mixed adapter blocks full acceptance",
   "storage": {

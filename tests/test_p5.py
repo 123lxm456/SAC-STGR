@@ -89,10 +89,15 @@ class P5Tests(unittest.TestCase):
         self.assertEqual(first['calibration'], second['calibration'])
         self.assertNotEqual(first['splits']['test'], second['splits']['test'])
 
-    def row(self, step, pairs=(), departed=(), arrived=()):
-        return dict(step=step, pairs=list(pairs), departed=list(departed), arrived=list(arrived),
-                    collided=sorted({v for pair in pairs for v in pair}), vehicles=2,
-                    groups=32, speed_sum=10.0, queue_sum=64.0, wait_sum=96.0)
+    def row(self, step, pairs=(), departed=(), arrived=(), reference_conflicts=None,
+            intersection_entries=None):
+        row = dict(step=step, pairs=list(pairs), departed=list(departed), arrived=list(arrived),
+                   collided=sorted({v for pair in pairs for v in pair}), vehicles=2,
+                   groups=32, speed_sum=10.0, queue_sum=64.0, wait_sum=96.0)
+        if reference_conflicts is not None or intersection_entries is not None:
+            row.update(reference_conflicts=reference_conflicts,
+                       intersection_entries=intersection_entries)
+        return row
 
     def test_physical_pairs_deduplicate_contiguous_reports_not_vehicle_observations(self):
         metrics = PhysicalMetrics()
@@ -110,6 +115,19 @@ class P5Tests(unittest.TestCase):
         path = self.path / 'synthetic_physical.jsonl'
         path.write_text(''.join(json.dumps(r) + '\n' for r in rows))
         self.assertEqual(audit_physical(path), result)
+
+    def test_reference_metrics_match_source_monitor_formula_and_units(self):
+        metrics = PhysicalMetrics()
+        metrics.add(self.row(1, departed=['a'], reference_conflicts=1,
+                             intersection_entries=4))
+        metrics.add(self.row(2, reference_conflicts=1, intersection_entries=6))
+        result = metrics.summary()
+        self.assertEqual(result['aql'], 2.0)
+        self.assertEqual(result['awt'], 3.0)
+        self.assertEqual(result['reference_conflicts'], 2)
+        self.assertEqual(result['intersection_entries'], 10)
+        self.assertEqual(result['reference_cr_fraction'], 0.2)
+        self.assertEqual(result['reference_cr_percent'], 20.0)
 
     def test_missing_physical_step_pair_details_and_departure_denominator_fail_closed(self):
         with self.assertRaises(ValueError):
