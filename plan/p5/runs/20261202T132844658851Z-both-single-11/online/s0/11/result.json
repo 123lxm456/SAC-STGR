@@ -1,0 +1,69 @@
+{
+  "completed": true,
+  "variant": "s0",
+  "seed": 11,
+  "decision_steps": 100000,
+  "rewards": {
+    "reward_sum": 9202723.450249046,
+    "reward_count": 1452869,
+    "reward_mean": 6.334172902201813,
+    "reward_decisions": 100000,
+    "efficiency_reward_sum": -581987.9738828937,
+    "efficiency_reward_count": 1452869,
+    "efficiency_reward_mean": -0.40057842371397123,
+    "risk_reward_sum": 0.0,
+    "risk_reward_count": 1452869,
+    "risk_reward_mean": 0.0,
+    "collision_reward_sum": 9784711.424131872,
+    "collision_reward_count": 1452869,
+    "collision_reward_mean": 6.734751325915738
+  },
+  "sac_updates": 49005,
+  "risk_updates": 0,
+  "risk_update_attempts": 0,
+  "safe_pool": 0,
+  "collision_pool": 0,
+  "initial_actor_sha256": "006e94b855e13582ac6f6721f63ac5204e1b993cbb985df562fe632cd6e629aa",
+  "actor_sha256": "2663fe577da9813601bce1c4519a6d7b3ed9ca2958e84a86b3485e77710f8418",
+  "risk_sha256": null,
+  "risk_supervision": null,
+  "inference": {
+    "calls": 0
+  },
+  "risk_parameter_count": 0,
+  "policy_parameter_count": 91650,
+  "critic_parameter_count": 183298,
+  "training_seconds": 3937.1632026489824,
+  "network_config": {
+    "p5_variant": "s0"
+  },
+  "initialized_from_scratch": true,
+  "protocol_version": "original-v1",
+  "reward_version": "source-reward-v1",
+  "final_risk_weight": 0.0,
+  "natural_window_size": 0,
+  "natural_prevalence": null,
+  "risk_score_mean": null,
+  "risk_score_fraction_above_half": null,
+  "risk_positive_prior_floor": 0.02,
+  "online_hyperparameters": {
+    "decision_steps": 100000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 1e-05,
+    "risk_positive_prior_floor": 0.02,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500,
+    "episodes": 100
+  },
+  "storage_configuration": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "tensorboard_logdir": "/home/lab2439/Work/LXM/SAC-STGR/tensorboard_logs/p5/20261202T132844658851Z-both-single-11/s0-11",
+  "metric_schema": "reference-cr-v1",
+  "implementation_revision": "source-aligned-20261202",
+  "protocol_sha256": "c5055400b4c6e0c701d9628ebfb481a3df13d92cf76131496931b6a020b525b1"
+}

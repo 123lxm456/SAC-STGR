@@ -1,0 +1,1332 @@
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+['sumo', '--begin', '0', '--no-step-log', 'true', '--time-to-teleport', '-1', '--collision.check-junctions', 'true', '--configuration-file', '/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/scenarios/train/osm.sumocfg', '--step-length', '1', '--log', 'sumolog', '--seed', '11', '-S', '--no-warnings']
+self.sumo_cmd
+['sumo', '--begin', '0', '--no-step-log', 'true', '--time-to-teleport', '-1', '--collision.check-junctions', 'true', '--configuration-file', '/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/scenarios/train/osm.sumocfg', '--step-length', '1', '--log', 'sumolog', '--seed', '11', '-S', '--no-warnings']
+ Retrying in 1 seconds
+***Starting server on port 40965 ***
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (568ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+[resetting] Resetting SUMO and waiting for controllable vehicles
+Simulation ended at time: 1.00
+Reason: TraCI issued load command.
+Performance: 
+ Duration: 0.50s
+ TraCI-Duration: 0.49s
+ Real time factor: 2.01613
+ UPS: 0.000000
+Vehicles: 
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Statistics (avg):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+
+[progress] 1/100000 (0.0%) episode=1 sim_step=26 SAC_updates=0 risk_updates=0 elapsed=4s ETA~430751s
+[progress] 100/100000 (0.1%) episode=1 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=6s ETA~6161s
+[progress] 200/100000 (0.2%) episode=1 sim_step=275 SAC_updates=0 risk_updates=0 elapsed=9s ETA~4391s
+[progress] 300/100000 (0.3%) episode=1 sim_step=378 SAC_updates=0 risk_updates=0 elapsed=12s ETA~3863s
+[progress] 400/100000 (0.4%) episode=1 sim_step=478 SAC_updates=0 risk_updates=0 elapsed=15s ETA~3726s
+[progress] 500/100000 (0.5%) episode=1 sim_step=579 SAC_updates=0 risk_updates=0 elapsed=19s ETA~3725s
+[progress] 600/100000 (0.6%) episode=1 sim_step=679 SAC_updates=0 risk_updates=0 elapsed=23s ETA~3769s
+[progress] 700/100000 (0.7%) episode=1 sim_step=779 SAC_updates=0 risk_updates=0 elapsed=27s ETA~3785s
+[progress] 800/100000 (0.8%) episode=1 sim_step=879 SAC_updates=0 risk_updates=0 elapsed=31s ETA~3790s
+[progress] 900/100000 (0.9%) episode=1 sim_step=979 SAC_updates=0 risk_updates=0 elapsed=34s ETA~3793s
+[progress] 1000/100000 (1.0%) episode=1 sim_step=1080 SAC_updates=0 risk_updates=0 elapsed=38s ETA~3796s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025520833333333333 AWT=0.008810763888888889 CR(%)=0.12656447756996203 speed=9.131529123722997 arrived=1080 collision_events_per_1000_departed=6.4701653486700215
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1100/100000 (1.1%) episode=2 sim_step=162 SAC_updates=0 risk_updates=0 elapsed=41s ETA~3685s
+[progress] 1200/100000 (1.2%) episode=2 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=43s ETA~3572s
+[progress] 1300/100000 (1.3%) episode=2 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=46s ETA~3508s
+[progress] 1400/100000 (1.4%) episode=2 sim_step=475 SAC_updates=0 risk_updates=0 elapsed=50s ETA~3498s
+[progress] 1500/100000 (1.5%) episode=2 sim_step=576 SAC_updates=0 risk_updates=0 elapsed=53s ETA~3504s
+[progress] 1600/100000 (1.6%) episode=2 sim_step=676 SAC_updates=0 risk_updates=0 elapsed=57s ETA~3526s
+[progress] 1700/100000 (1.7%) episode=2 sim_step=776 SAC_updates=0 risk_updates=0 elapsed=61s ETA~3541s
+[progress] 1800/100000 (1.8%) episode=2 sim_step=876 SAC_updates=0 risk_updates=0 elapsed=65s ETA~3552s
+[progress] 1900/100000 (1.9%) episode=2 sim_step=976 SAC_updates=0 risk_updates=0 elapsed=69s ETA~3556s
+[progress] 2000/100000 (2.0%) episode=2 sim_step=1076 SAC_updates=5 risk_updates=0 elapsed=73s ETA~3567s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02520910780669145 AWT=0.008175534386617101 CR(%)=0.040069453719780955 speed=9.121943644261961 arrived=1071 collision_events_per_1000_departed=2.1645021645021645
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 2100/100000 (2.1%) episode=3 sim_step=163 SAC_updates=55 risk_updates=0 elapsed=76s ETA~3526s
+[progress] 2200/100000 (2.2%) episode=3 sim_step=273 SAC_updates=105 risk_updates=0 elapsed=78s ETA~3478s
+[progress] 2300/100000 (2.3%) episode=3 sim_step=377 SAC_updates=155 risk_updates=0 elapsed=81s ETA~3454s
+[progress] 2400/100000 (2.4%) episode=3 sim_step=478 SAC_updates=205 risk_updates=0 elapsed=85s ETA~3450s
+[progress] 2500/100000 (2.5%) episode=3 sim_step=578 SAC_updates=255 risk_updates=0 elapsed=89s ETA~3455s
+[progress] 2600/100000 (2.6%) episode=3 sim_step=679 SAC_updates=305 risk_updates=0 elapsed=93s ETA~3472s
+[progress] 2700/100000 (2.7%) episode=3 sim_step=779 SAC_updates=355 risk_updates=0 elapsed=97s ETA~3489s
+[progress] 2800/100000 (2.8%) episode=3 sim_step=879 SAC_updates=405 risk_updates=0 elapsed=101s ETA~3511s
+[progress] 2900/100000 (2.9%) episode=3 sim_step=979 SAC_updates=455 risk_updates=0 elapsed=105s ETA~3520s
+[progress] 3000/100000 (3.0%) episode=3 sim_step=1079 SAC_updates=505 risk_updates=0 elapsed=109s ETA~3529s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.03808503243744207 AWT=0.11781259654000617 CR(%)=0.014001680201624195 speed=9.110179147744418 arrived=1072 collision_events_per_1000_departed=0.7194244604316546
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 3100/100000 (3.1%) episode=4 sim_step=161 SAC_updates=555 risk_updates=0 elapsed=112s ETA~3497s
+[progress] 3200/100000 (3.2%) episode=4 sim_step=269 SAC_updates=605 risk_updates=0 elapsed=114s ETA~3462s
+[progress] 3300/100000 (3.3%) episode=4 sim_step=373 SAC_updates=655 risk_updates=0 elapsed=117s ETA~3443s
+[progress] 3400/100000 (3.4%) episode=4 sim_step=474 SAC_updates=705 risk_updates=0 elapsed=121s ETA~3436s
+[progress] 3500/100000 (3.5%) episode=4 sim_step=574 SAC_updates=755 risk_updates=0 elapsed=125s ETA~3436s
+[progress] 3600/100000 (3.6%) episode=4 sim_step=674 SAC_updates=805 risk_updates=0 elapsed=129s ETA~3446s
+[progress] 3700/100000 (3.7%) episode=4 sim_step=774 SAC_updates=855 risk_updates=0 elapsed=133s ETA~3455s
+[progress] 3800/100000 (3.8%) episode=4 sim_step=874 SAC_updates=905 risk_updates=0 elapsed=137s ETA~3464s
+[progress] 3900/100000 (3.9%) episode=4 sim_step=974 SAC_updates=955 risk_updates=0 elapsed=141s ETA~3470s
+[progress] 4000/100000 (4.0%) episode=4 sim_step=1074 SAC_updates=1005 risk_updates=0 elapsed=145s ETA~3478s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.04120111731843575 AWT=0.05471174736188703 CR(%)=0.09476106673886557 speed=9.071636216160586 arrived=1067 collision_events_per_1000_departed=5.054151624548736
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 4100/100000 (4.1%) episode=5 sim_step=160 SAC_updates=1055 risk_updates=0 elapsed=148s ETA~3453s
+[progress] 4200/100000 (4.2%) episode=5 sim_step=269 SAC_updates=1105 risk_updates=0 elapsed=150s ETA~3425s
+[progress] 4300/100000 (4.3%) episode=5 sim_step=373 SAC_updates=1155 risk_updates=0 elapsed=153s ETA~3408s
+[progress] 4400/100000 (4.4%) episode=5 sim_step=475 SAC_updates=1205 risk_updates=0 elapsed=157s ETA~3402s
+[progress] 4500/100000 (4.5%) episode=5 sim_step=575 SAC_updates=1255 risk_updates=0 elapsed=160s ETA~3402s
+[progress] 4600/100000 (4.6%) episode=5 sim_step=675 SAC_updates=1305 risk_updates=0 elapsed=164s ETA~3409s
+[progress] 4700/100000 (4.7%) episode=5 sim_step=775 SAC_updates=1355 risk_updates=0 elapsed=168s ETA~3413s
+[progress] 4800/100000 (4.8%) episode=5 sim_step=875 SAC_updates=1405 risk_updates=0 elapsed=172s ETA~3419s
+[progress] 4900/100000 (4.9%) episode=5 sim_step=975 SAC_updates=1455 risk_updates=0 elapsed=176s ETA~3423s
+[progress] 5000/100000 (5.0%) episode=5 sim_step=1076 SAC_updates=1505 risk_updates=0 elapsed=180s ETA~3427s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.037523234200743494 AWT=0.024105483271375464 CR(%)=0.08259911894273128 speed=9.09695270839942 arrived=1071 collision_events_per_1000_departed=4.329004329004329
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 5100/100000 (5.1%) episode=6 sim_step=162 SAC_updates=1555 risk_updates=0 elapsed=183s ETA~3407s
+[progress] 5200/100000 (5.2%) episode=6 sim_step=272 SAC_updates=1605 risk_updates=0 elapsed=186s ETA~3386s
+[progress] 5300/100000 (5.3%) episode=6 sim_step=375 SAC_updates=1655 risk_updates=0 elapsed=189s ETA~3373s
+[progress] 5400/100000 (5.4%) episode=6 sim_step=478 SAC_updates=1705 risk_updates=0 elapsed=192s ETA~3369s
+[progress] 5500/100000 (5.5%) episode=6 sim_step=578 SAC_updates=1755 risk_updates=0 elapsed=196s ETA~3369s
+[progress] 5600/100000 (5.6%) episode=6 sim_step=678 SAC_updates=1805 risk_updates=0 elapsed=200s ETA~3376s
+[progress] 5700/100000 (5.7%) episode=6 sim_step=778 SAC_updates=1855 risk_updates=0 elapsed=204s ETA~3380s
+[progress] 5800/100000 (5.8%) episode=6 sim_step=878 SAC_updates=1905 risk_updates=0 elapsed=208s ETA~3385s
+[progress] 5900/100000 (5.9%) episode=6 sim_step=978 SAC_updates=1955 risk_updates=0 elapsed=212s ETA~3388s
+[progress] 6000/100000 (6.0%) episode=6 sim_step=1078 SAC_updates=2005 risk_updates=0 elapsed=217s ETA~3393s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.041135204081632654 AWT=0.09315572820037106 CR(%)=0.0669702652022502 speed=9.051768495220527 arrived=1070 collision_events_per_1000_departed=3.597122302158273
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 6100/100000 (6.1%) episode=7 sim_step=161 SAC_updates=2055 risk_updates=0 elapsed=219s ETA~3376s
+[progress] 6200/100000 (6.2%) episode=7 sim_step=269 SAC_updates=2105 risk_updates=0 elapsed=222s ETA~3357s
+[progress] 6300/100000 (6.3%) episode=7 sim_step=372 SAC_updates=2155 risk_updates=0 elapsed=225s ETA~3344s
+[progress] 6400/100000 (6.4%) episode=7 sim_step=472 SAC_updates=2205 risk_updates=0 elapsed=228s ETA~3339s
+[progress] 6500/100000 (6.5%) episode=7 sim_step=573 SAC_updates=2255 risk_updates=0 elapsed=232s ETA~3337s
+[progress] 6600/100000 (6.6%) episode=7 sim_step=673 SAC_updates=2305 risk_updates=0 elapsed=236s ETA~3341s
+[progress] 6700/100000 (6.7%) episode=7 sim_step=773 SAC_updates=2355 risk_updates=0 elapsed=240s ETA~3344s
+[progress] 6800/100000 (6.8%) episode=7 sim_step=873 SAC_updates=2405 risk_updates=0 elapsed=244s ETA~3346s
+[progress] 6900/100000 (6.9%) episode=7 sim_step=973 SAC_updates=2455 risk_updates=0 elapsed=248s ETA~3347s
+[progress] 7000/100000 (7.0%) episode=7 sim_step=1073 SAC_updates=2505 risk_updates=0 elapsed=252s ETA~3349s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.037977632805219014 AWT=0.02462915501708605 CR(%)=0.013636983499249966 speed=9.092692534443621 arrived=1068 collision_events_per_1000_departed=0.7225433526011561
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 7100/100000 (7.1%) episode=8 sim_step=159 SAC_updates=2555 risk_updates=0 elapsed=255s ETA~3334s
+[progress] 7200/100000 (7.2%) episode=8 sim_step=263 SAC_updates=2605 risk_updates=0 elapsed=257s ETA~3316s
+[progress] 7300/100000 (7.3%) episode=8 sim_step=369 SAC_updates=2655 risk_updates=0 elapsed=260s ETA~3306s
+[progress] 7400/100000 (7.4%) episode=8 sim_step=469 SAC_updates=2705 risk_updates=0 elapsed=264s ETA~3301s
+[progress] 7500/100000 (7.5%) episode=8 sim_step=572 SAC_updates=2755 risk_updates=0 elapsed=268s ETA~3301s
+[progress] 7600/100000 (7.6%) episode=8 sim_step=672 SAC_updates=2805 risk_updates=0 elapsed=272s ETA~3303s
+[progress] 7700/100000 (7.7%) episode=8 sim_step=772 SAC_updates=2855 risk_updates=0 elapsed=276s ETA~3306s
+[progress] 7800/100000 (7.8%) episode=8 sim_step=872 SAC_updates=2905 risk_updates=0 elapsed=280s ETA~3309s
+[progress] 7900/100000 (7.9%) episode=8 sim_step=972 SAC_updates=2955 risk_updates=0 elapsed=284s ETA~3311s
+[progress] 8000/100000 (8.0%) episode=8 sim_step=1072 SAC_updates=3005 risk_updates=0 elapsed=288s ETA~3312s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.040694962686567165 AWT=0.049143928793532334 CR(%)=0.04082743603701688 speed=9.056606354753427 arrived=1064 collision_events_per_1000_departed=2.167630057803468
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 8100/100000 (8.1%) episode=9 sim_step=159 SAC_updates=3055 risk_updates=0 elapsed=291s ETA~3299s
+[progress] 8200/100000 (8.2%) episode=9 sim_step=264 SAC_updates=3105 risk_updates=0 elapsed=293s ETA~3284s
+[progress] 8300/100000 (8.3%) episode=9 sim_step=373 SAC_updates=3155 risk_updates=0 elapsed=296s ETA~3275s
+[progress] 8400/100000 (8.4%) episode=9 sim_step=474 SAC_updates=3205 risk_updates=0 elapsed=300s ETA~3272s
+[progress] 8500/100000 (8.5%) episode=9 sim_step=574 SAC_updates=3255 risk_updates=0 elapsed=304s ETA~3270s
+[progress] 8600/100000 (8.6%) episode=9 sim_step=674 SAC_updates=3305 risk_updates=0 elapsed=308s ETA~3272s
+[progress] 8700/100000 (8.7%) episode=9 sim_step=774 SAC_updates=3355 risk_updates=0 elapsed=312s ETA~3274s
+[progress] 8800/100000 (8.8%) episode=9 sim_step=874 SAC_updates=3405 risk_updates=0 elapsed=316s ETA~3275s
+[progress] 8900/100000 (8.9%) episode=9 sim_step=974 SAC_updates=3455 risk_updates=0 elapsed=320s ETA~3277s
+[progress] 9000/100000 (9.0%) episode=9 sim_step=1074 SAC_updates=3505 risk_updates=0 elapsed=324s ETA~3278s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.03730214152700186 AWT=0.03808775605214153 CR(%)=0.053763440860215055 speed=9.061576920504029 arrived=1063 collision_events_per_1000_departed=2.888086642599278
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 9100/100000 (9.1%) episode=10 sim_step=159 SAC_updates=3555 risk_updates=0 elapsed=327s ETA~3265s
+[progress] 9200/100000 (9.2%) episode=10 sim_step=263 SAC_updates=3605 risk_updates=0 elapsed=329s ETA~3251s
+[progress] 9300/100000 (9.3%) episode=10 sim_step=368 SAC_updates=3655 risk_updates=0 elapsed=332s ETA~3242s
+[progress] 9400/100000 (9.4%) episode=10 sim_step=468 SAC_updates=3705 risk_updates=0 elapsed=336s ETA~3236s
+[progress] 9500/100000 (9.5%) episode=10 sim_step=568 SAC_updates=3755 risk_updates=0 elapsed=340s ETA~3235s
+[progress] 9600/100000 (9.6%) episode=10 sim_step=669 SAC_updates=3805 risk_updates=0 elapsed=344s ETA~3236s
+[progress] 9700/100000 (9.7%) episode=10 sim_step=769 SAC_updates=3855 risk_updates=0 elapsed=348s ETA~3238s
+[progress] 9800/100000 (9.8%) episode=10 sim_step=869 SAC_updates=3905 risk_updates=0 elapsed=352s ETA~3239s
+[progress] 9900/100000 (9.9%) episode=10 sim_step=969 SAC_updates=3955 risk_updates=0 elapsed=356s ETA~3239s
+[progress] 10000/100000 (10.0%) episode=10 sim_step=1069 SAC_updates=4005 risk_updates=0 elapsed=360s ETA~3240s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.04215388213283443 AWT=0.038850561272217025 CR(%)=0.11020801763328282 speed=9.090306892058944 arrived=1062 collision_events_per_1000_departed=5.805515239477503
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 10100/100000 (10.1%) episode=11 sim_step=162 SAC_updates=4055 risk_updates=0 elapsed=363s ETA~3228s
+[progress] 10200/100000 (10.2%) episode=11 sim_step=270 SAC_updates=4105 risk_updates=0 elapsed=365s ETA~3216s
+[progress] 10300/100000 (10.3%) episode=11 sim_step=371 SAC_updates=4155 risk_updates=0 elapsed=368s ETA~3206s
+[progress] 10400/100000 (10.4%) episode=11 sim_step=472 SAC_updates=4205 risk_updates=0 elapsed=372s ETA~3201s
+[progress] 10500/100000 (10.5%) episode=11 sim_step=573 SAC_updates=4255 risk_updates=0 elapsed=375s ETA~3199s
+[progress] 10600/100000 (10.6%) episode=11 sim_step=674 SAC_updates=4305 risk_updates=0 elapsed=379s ETA~3200s
+[progress] 10700/100000 (10.7%) episode=11 sim_step=774 SAC_updates=4355 risk_updates=0 elapsed=383s ETA~3201s
+[progress] 10800/100000 (10.8%) episode=11 sim_step=874 SAC_updates=4405 risk_updates=0 elapsed=388s ETA~3201s
+[progress] 10900/100000 (10.9%) episode=11 sim_step=974 SAC_updates=4455 risk_updates=0 elapsed=392s ETA~3202s
+[progress] 11000/100000 (11.0%) episode=11 sim_step=1074 SAC_updates=4505 risk_updates=0 elapsed=396s ETA~3202s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.03986266294227188 AWT=0.05648180477963998 CR(%)=0.10659560293137908 speed=9.033762144981552 arrived=1064 collision_events_per_1000_departed=5.776173285198556
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 11100/100000 (11.1%) episode=12 sim_step=159 SAC_updates=4555 risk_updates=0 elapsed=398s ETA~3191s
+[progress] 11200/100000 (11.2%) episode=12 sim_step=262 SAC_updates=4605 risk_updates=0 elapsed=401s ETA~3178s
+[progress] 11300/100000 (11.3%) episode=12 sim_step=369 SAC_updates=4655 risk_updates=0 elapsed=404s ETA~3171s
+[progress] 11400/100000 (11.4%) episode=12 sim_step=471 SAC_updates=4705 risk_updates=0 elapsed=407s ETA~3166s
+[progress] 11500/100000 (11.5%) episode=12 sim_step=571 SAC_updates=4755 risk_updates=0 elapsed=411s ETA~3163s
+[progress] 11600/100000 (11.6%) episode=12 sim_step=671 SAC_updates=4805 risk_updates=0 elapsed=415s ETA~3165s
+[progress] 11700/100000 (11.7%) episode=12 sim_step=771 SAC_updates=4855 risk_updates=0 elapsed=419s ETA~3165s
+[progress] 11800/100000 (11.8%) episode=12 sim_step=871 SAC_updates=4905 risk_updates=0 elapsed=424s ETA~3167s
+[progress] 11900/100000 (11.9%) episode=12 sim_step=971 SAC_updates=4955 risk_updates=0 elapsed=428s ETA~3167s
+[progress] 12000/100000 (12.0%) episode=12 sim_step=1071 SAC_updates=5005 risk_updates=0 elapsed=432s ETA~3168s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.04519724556489262 AWT=0.08480683940242764 CR(%)=0.07982969664715274 speed=8.999223416048276 arrived=1059 collision_events_per_1000_departed=4.341534008683068
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 12100/100000 (12.1%) episode=13 sim_step=160 SAC_updates=5055 risk_updates=0 elapsed=435s ETA~3158s
+[progress] 12200/100000 (12.2%) episode=13 sim_step=271 SAC_updates=5105 risk_updates=0 elapsed=437s ETA~3147s
+[progress] 12300/100000 (12.3%) episode=13 sim_step=376 SAC_updates=5155 risk_updates=0 elapsed=440s ETA~3140s
+[progress] 12400/100000 (12.4%) episode=13 sim_step=476 SAC_updates=5205 risk_updates=0 elapsed=444s ETA~3136s
+[progress] 12500/100000 (12.5%) episode=13 sim_step=576 SAC_updates=5255 risk_updates=0 elapsed=448s ETA~3134s
+[progress] 12600/100000 (12.6%) episode=13 sim_step=676 SAC_updates=5305 risk_updates=0 elapsed=452s ETA~3134s
+[progress] 12700/100000 (12.7%) episode=13 sim_step=776 SAC_updates=5355 risk_updates=0 elapsed=456s ETA~3133s
+[progress] 12800/100000 (12.8%) episode=13 sim_step=876 SAC_updates=5405 risk_updates=0 elapsed=460s ETA~3133s
+[progress] 12900/100000 (12.9%) episode=13 sim_step=976 SAC_updates=5455 risk_updates=0 elapsed=464s ETA~3133s
+[progress] 13000/100000 (13.0%) episode=13 sim_step=1076 SAC_updates=5505 risk_updates=0 elapsed=468s ETA~3132s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.04092123605947955 AWT=0.07797978624535316 CR(%)=0.054010261949770454 speed=9.040449189317998 arrived=1073 collision_events_per_1000_departed=2.886002886002886
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 13100/100000 (13.1%) episode=14 sim_step=159 SAC_updates=5555 risk_updates=0 elapsed=471s ETA~3123s
+[progress] 13200/100000 (13.2%) episode=14 sim_step=264 SAC_updates=5605 risk_updates=0 elapsed=473s ETA~3112s
+[progress] 13300/100000 (13.3%) episode=14 sim_step=371 SAC_updates=5655 risk_updates=0 elapsed=476s ETA~3105s
+[progress] 13400/100000 (13.4%) episode=14 sim_step=474 SAC_updates=5705 risk_updates=0 elapsed=480s ETA~3101s
+[progress] 13500/100000 (13.5%) episode=14 sim_step=574 SAC_updates=5755 risk_updates=0 elapsed=484s ETA~3099s
+[progress] 13600/100000 (13.6%) episode=14 sim_step=674 SAC_updates=5805 risk_updates=0 elapsed=488s ETA~3099s
+[progress] 13700/100000 (13.7%) episode=14 sim_step=774 SAC_updates=5855 risk_updates=0 elapsed=492s ETA~3099s
+[progress] 13800/100000 (13.8%) episode=14 sim_step=874 SAC_updates=5905 risk_updates=0 elapsed=496s ETA~3101s
+[progress] 13900/100000 (13.9%) episode=14 sim_step=974 SAC_updates=5955 risk_updates=0 elapsed=501s ETA~3103s
+[progress] 14000/100000 (14.0%) episode=14 sim_step=1074 SAC_updates=6005 risk_updates=0 elapsed=506s ETA~3106s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.03616736499068901 AWT=0.15392225325884545 CR(%)=0.07244277021153289 speed=8.641839856996892 arrived=1024 collision_events_per_1000_departed=3.6075036075036073
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 14100/100000 (14.1%) episode=15 sim_step=159 SAC_updates=6055 risk_updates=0 elapsed=508s ETA~3097s
+[progress] 14200/100000 (14.2%) episode=15 sim_step=264 SAC_updates=6105 risk_updates=0 elapsed=511s ETA~3087s
+[progress] 14300/100000 (14.3%) episode=15 sim_step=369 SAC_updates=6155 risk_updates=0 elapsed=514s ETA~3080s
+[progress] 14400/100000 (14.4%) episode=15 sim_step=471 SAC_updates=6205 risk_updates=0 elapsed=517s ETA~3075s
+[progress] 14500/100000 (14.5%) episode=15 sim_step=572 SAC_updates=6255 risk_updates=0 elapsed=521s ETA~3073s
+[progress] 14600/100000 (14.6%) episode=15 sim_step=672 SAC_updates=6305 risk_updates=0 elapsed=525s ETA~3072s
+[progress] 14700/100000 (14.7%) episode=15 sim_step=772 SAC_updates=6355 risk_updates=0 elapsed=530s ETA~3073s
+[progress] 14800/100000 (14.8%) episode=15 sim_step=872 SAC_updates=6405 risk_updates=0 elapsed=534s ETA~3074s
+[progress] 14900/100000 (14.9%) episode=15 sim_step=972 SAC_updates=6455 risk_updates=0 elapsed=539s ETA~3076s
+[progress] 15000/100000 (15.0%) episode=15 sim_step=1072 SAC_updates=6505 risk_updates=0 elapsed=543s ETA~3079s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.031978777985074626 AWT=0.0932009872512438 CR(%)=0.06431902235086026 speed=8.48517551707571 arrived=1023 collision_events_per_1000_departed=2.8901734104046244
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 15100/100000 (15.1%) episode=16 sim_step=160 SAC_updates=6555 risk_updates=0 elapsed=546s ETA~3070s
+[progress] 15200/100000 (15.2%) episode=16 sim_step=265 SAC_updates=6605 risk_updates=0 elapsed=549s ETA~3061s
+[progress] 15300/100000 (15.3%) episode=16 sim_step=374 SAC_updates=6655 risk_updates=0 elapsed=552s ETA~3055s
+[progress] 15400/100000 (15.4%) episode=16 sim_step=478 SAC_updates=6705 risk_updates=0 elapsed=555s ETA~3051s
+[progress] 15500/100000 (15.5%) episode=16 sim_step=578 SAC_updates=6755 risk_updates=0 elapsed=559s ETA~3049s
+[progress] 15600/100000 (15.6%) episode=16 sim_step=678 SAC_updates=6805 risk_updates=0 elapsed=563s ETA~3048s
+[progress] 15700/100000 (15.7%) episode=16 sim_step=778 SAC_updates=6855 risk_updates=0 elapsed=568s ETA~3048s
+[progress] 15800/100000 (15.8%) episode=16 sim_step=878 SAC_updates=6905 risk_updates=0 elapsed=572s ETA~3048s
+[progress] 15900/100000 (15.9%) episode=16 sim_step=978 SAC_updates=6955 risk_updates=0 elapsed=577s ETA~3050s
+[progress] 16000/100000 (16.0%) episode=16 sim_step=1078 SAC_updates=7005 risk_updates=0 elapsed=581s ETA~3052s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.032177643784786644 AWT=0.08599547773654917 CR(%)=0.09489166534872687 speed=8.454087405154825 arrived=1026 collision_events_per_1000_departed=4.316546762589928
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 16100/100000 (16.1%) episode=17 sim_step=159 SAC_updates=7055 risk_updates=0 elapsed=584s ETA~3044s
+[progress] 16200/100000 (16.2%) episode=17 sim_step=264 SAC_updates=7105 risk_updates=0 elapsed=587s ETA~3034s
+[progress] 16300/100000 (16.3%) episode=17 sim_step=372 SAC_updates=7155 risk_updates=0 elapsed=590s ETA~3028s
+[progress] 16400/100000 (16.4%) episode=17 sim_step=472 SAC_updates=7205 risk_updates=0 elapsed=593s ETA~3023s
+[progress] 16500/100000 (16.5%) episode=17 sim_step=572 SAC_updates=7255 risk_updates=0 elapsed=597s ETA~3021s
+[progress] 16600/100000 (16.6%) episode=17 sim_step=672 SAC_updates=7305 risk_updates=0 elapsed=601s ETA~3020s
+[progress] 16700/100000 (16.7%) episode=17 sim_step=772 SAC_updates=7355 risk_updates=0 elapsed=605s ETA~3020s
+[progress] 16800/100000 (16.8%) episode=17 sim_step=872 SAC_updates=7405 risk_updates=0 elapsed=610s ETA~3020s
+[progress] 16900/100000 (16.9%) episode=17 sim_step=972 SAC_updates=7455 risk_updates=0 elapsed=615s ETA~3022s
+[progress] 17000/100000 (17.0%) episode=17 sim_step=1072 SAC_updates=7505 risk_updates=0 elapsed=619s ETA~3025s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02836403917910448 AWT=0.07672574626865672 CR(%)=0.10005002501250625 speed=8.270115484053184 arrived=1002 collision_events_per_1000_departed=4.335260115606936
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 17100/100000 (17.1%) episode=18 sim_step=162 SAC_updates=7555 risk_updates=0 elapsed=622s ETA~3017s
+[progress] 17200/100000 (17.2%) episode=18 sim_step=270 SAC_updates=7605 risk_updates=0 elapsed=625s ETA~3008s
+[progress] 17300/100000 (17.3%) episode=18 sim_step=373 SAC_updates=7655 risk_updates=0 elapsed=628s ETA~3001s
+[progress] 17400/100000 (17.4%) episode=18 sim_step=475 SAC_updates=7705 risk_updates=0 elapsed=631s ETA~2997s
+[progress] 17500/100000 (17.5%) episode=18 sim_step=575 SAC_updates=7755 risk_updates=0 elapsed=635s ETA~2994s
+[progress] 17600/100000 (17.6%) episode=18 sim_step=675 SAC_updates=7805 risk_updates=0 elapsed=639s ETA~2993s
+[progress] 17700/100000 (17.7%) episode=18 sim_step=775 SAC_updates=7855 risk_updates=0 elapsed=644s ETA~2992s
+[progress] 17800/100000 (17.8%) episode=18 sim_step=875 SAC_updates=7905 risk_updates=0 elapsed=648s ETA~2992s
+[progress] 17900/100000 (17.9%) episode=18 sim_step=975 SAC_updates=7955 risk_updates=0 elapsed=653s ETA~2993s
+[progress] 18000/100000 (18.0%) episode=18 sim_step=1075 SAC_updates=8005 risk_updates=0 elapsed=657s ETA~2995s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02927325581395349 AWT=0.11058139534883721 CR(%)=0.11257639112254744 speed=8.321993603475088 arrived=1013 collision_events_per_1000_departed=5.05050505050505
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 18100/100000 (18.1%) episode=19 sim_step=160 SAC_updates=8055 risk_updates=0 elapsed=660s ETA~2987s
+[progress] 18200/100000 (18.2%) episode=19 sim_step=268 SAC_updates=8105 risk_updates=0 elapsed=663s ETA~2979s
+[progress] 18300/100000 (18.3%) episode=19 sim_step=373 SAC_updates=8155 risk_updates=0 elapsed=666s ETA~2973s
+[progress] 18400/100000 (18.4%) episode=19 sim_step=473 SAC_updates=8205 risk_updates=0 elapsed=669s ETA~2969s
+[progress] 18500/100000 (18.5%) episode=19 sim_step=573 SAC_updates=8255 risk_updates=0 elapsed=673s ETA~2965s
+[progress] 18600/100000 (18.6%) episode=19 sim_step=673 SAC_updates=8305 risk_updates=0 elapsed=677s ETA~2964s
+[progress] 18700/100000 (18.7%) episode=19 sim_step=773 SAC_updates=8355 risk_updates=0 elapsed=682s ETA~2963s
+[progress] 18800/100000 (18.8%) episode=19 sim_step=873 SAC_updates=8405 risk_updates=0 elapsed=686s ETA~2963s
+[progress] 18900/100000 (18.9%) episode=19 sim_step=973 SAC_updates=8455 risk_updates=0 elapsed=690s ETA~2963s
+[progress] 19000/100000 (19.0%) episode=19 sim_step=1073 SAC_updates=8505 risk_updates=0 elapsed=695s ETA~2963s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.029123951537744643 AWT=0.10726351351351351 CR(%)=0.0952078705172961 speed=8.41977766515052 arrived=1011 collision_events_per_1000_departed=4.332129963898917
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 19100/100000 (19.1%) episode=20 sim_step=160 SAC_updates=8555 risk_updates=0 elapsed=698s ETA~2956s
+[progress] 19200/100000 (19.2%) episode=20 sim_step=264 SAC_updates=8605 risk_updates=0 elapsed=700s ETA~2947s
+[progress] 19300/100000 (19.3%) episode=20 sim_step=367 SAC_updates=8655 risk_updates=0 elapsed=703s ETA~2941s
+[progress] 19400/100000 (19.4%) episode=20 sim_step=470 SAC_updates=8705 risk_updates=0 elapsed=707s ETA~2937s
+[progress] 19500/100000 (19.5%) episode=20 sim_step=570 SAC_updates=8755 risk_updates=0 elapsed=711s ETA~2934s
+[progress] 19600/100000 (19.6%) episode=20 sim_step=670 SAC_updates=8805 risk_updates=0 elapsed=715s ETA~2932s
+[progress] 19700/100000 (19.7%) episode=20 sim_step=770 SAC_updates=8855 risk_updates=0 elapsed=719s ETA~2932s
+[progress] 19800/100000 (19.8%) episode=20 sim_step=870 SAC_updates=8905 risk_updates=0 elapsed=724s ETA~2931s
+[progress] 19900/100000 (19.9%) episode=20 sim_step=970 SAC_updates=8955 risk_updates=0 elapsed=728s ETA~2932s
+[progress] 20000/100000 (20.0%) episode=20 sim_step=1070 SAC_updates=9005 risk_updates=0 elapsed=734s ETA~2934s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02739485981308411 AWT=0.11214953271028037 CR(%)=0.09912440112340988 speed=8.19981275890619 arrived=1001 collision_events_per_1000_departed=4.3478260869565215
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 20100/100000 (20.1%) episode=21 sim_step=160 SAC_updates=9055 risk_updates=0 elapsed=736s ETA~2927s
+[progress] 20200/100000 (20.2%) episode=21 sim_step=267 SAC_updates=9105 risk_updates=0 elapsed=739s ETA~2918s
+[progress] 20300/100000 (20.3%) episode=21 sim_step=372 SAC_updates=9155 risk_updates=0 elapsed=742s ETA~2912s
+[progress] 20400/100000 (20.4%) episode=21 sim_step=472 SAC_updates=9205 risk_updates=0 elapsed=745s ETA~2907s
+[progress] 20500/100000 (20.5%) episode=21 sim_step=572 SAC_updates=9255 risk_updates=0 elapsed=749s ETA~2904s
+[progress] 20600/100000 (20.6%) episode=21 sim_step=672 SAC_updates=9305 risk_updates=0 elapsed=753s ETA~2902s
+[progress] 20700/100000 (20.7%) episode=21 sim_step=772 SAC_updates=9355 risk_updates=0 elapsed=757s ETA~2901s
+[progress] 20800/100000 (20.8%) episode=21 sim_step=872 SAC_updates=9405 risk_updates=0 elapsed=762s ETA~2900s
+[progress] 20900/100000 (20.9%) episode=21 sim_step=972 SAC_updates=9455 risk_updates=0 elapsed=766s ETA~2899s
+[progress] 21000/100000 (21.0%) episode=21 sim_step=1072 SAC_updates=9505 risk_updates=0 elapsed=771s ETA~2899s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.029384328358208957 AWT=0.07293610074626866 CR(%)=0.07896399241945673 speed=8.448475945263668 arrived=1012 collision_events_per_1000_departed=3.61271676300578
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 21100/100000 (21.1%) episode=22 sim_step=160 SAC_updates=9555 risk_updates=0 elapsed=773s ETA~2892s
+[progress] 21200/100000 (21.2%) episode=22 sim_step=264 SAC_updates=9605 risk_updates=0 elapsed=776s ETA~2884s
+[progress] 21300/100000 (21.3%) episode=22 sim_step=370 SAC_updates=9655 risk_updates=0 elapsed=779s ETA~2878s
+[progress] 21400/100000 (21.4%) episode=22 sim_step=470 SAC_updates=9705 risk_updates=0 elapsed=782s ETA~2874s
+[progress] 21500/100000 (21.5%) episode=22 sim_step=571 SAC_updates=9755 risk_updates=0 elapsed=786s ETA~2870s
+[progress] 21600/100000 (21.6%) episode=22 sim_step=671 SAC_updates=9805 risk_updates=0 elapsed=790s ETA~2868s
+[progress] 21700/100000 (21.7%) episode=22 sim_step=771 SAC_updates=9855 risk_updates=0 elapsed=794s ETA~2866s
+[progress] 21800/100000 (21.8%) episode=22 sim_step=871 SAC_updates=9905 risk_updates=0 elapsed=798s ETA~2863s
+[progress] 21900/100000 (21.9%) episode=22 sim_step=971 SAC_updates=9955 risk_updates=0 elapsed=802s ETA~2862s
+[progress] 22000/100000 (22.0%) episode=22 sim_step=1071 SAC_updates=10005 risk_updates=0 elapsed=807s ETA~2861s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.037494164332399625 AWT=0.05541938997821351 CR(%)=0.13179089178503442 speed=8.935614780964217 arrived=1056 collision_events_per_1000_departed=6.512301013024602
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 22100/100000 (22.1%) episode=23 sim_step=161 SAC_updates=10055 risk_updates=0 elapsed=810s ETA~2854s
+[progress] 22200/100000 (22.2%) episode=23 sim_step=269 SAC_updates=10105 risk_updates=0 elapsed=812s ETA~2846s
+[progress] 22300/100000 (22.3%) episode=23 sim_step=373 SAC_updates=10155 risk_updates=0 elapsed=815s ETA~2840s
+[progress] 22400/100000 (22.4%) episode=23 sim_step=475 SAC_updates=10205 risk_updates=0 elapsed=819s ETA~2836s
+[progress] 22500/100000 (22.5%) episode=23 sim_step=575 SAC_updates=10255 risk_updates=0 elapsed=822s ETA~2833s
+[progress] 22600/100000 (22.6%) episode=23 sim_step=675 SAC_updates=10305 risk_updates=0 elapsed=827s ETA~2831s
+[progress] 22700/100000 (22.7%) episode=23 sim_step=775 SAC_updates=10355 risk_updates=0 elapsed=831s ETA~2829s
+[progress] 22800/100000 (22.8%) episode=23 sim_step=875 SAC_updates=10405 risk_updates=0 elapsed=835s ETA~2828s
+[progress] 22900/100000 (22.9%) episode=23 sim_step=975 SAC_updates=10455 risk_updates=0 elapsed=840s ETA~2828s
+[progress] 23000/100000 (23.0%) episode=23 sim_step=1075 SAC_updates=10505 risk_updates=0 elapsed=845s ETA~2828s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.029011627906976745 AWT=0.10252906976744186 CR(%)=0.0320666987333654 speed=8.388379938871804 arrived=1022 collision_events_per_1000_departed=1.443001443001443
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 23100/100000 (23.1%) episode=24 sim_step=162 SAC_updates=10555 risk_updates=0 elapsed=848s ETA~2822s
+[progress] 23200/100000 (23.2%) episode=24 sim_step=270 SAC_updates=10605 risk_updates=0 elapsed=850s ETA~2814s
+[progress] 23300/100000 (23.3%) episode=24 sim_step=372 SAC_updates=10655 risk_updates=0 elapsed=853s ETA~2808s
+[progress] 23400/100000 (23.4%) episode=24 sim_step=473 SAC_updates=10705 risk_updates=0 elapsed=857s ETA~2804s
+[progress] 23500/100000 (23.5%) episode=24 sim_step=574 SAC_updates=10755 risk_updates=0 elapsed=860s ETA~2801s
+[progress] 23600/100000 (23.6%) episode=24 sim_step=674 SAC_updates=10805 risk_updates=0 elapsed=865s ETA~2799s
+[progress] 23700/100000 (23.7%) episode=24 sim_step=774 SAC_updates=10855 risk_updates=0 elapsed=869s ETA~2797s
+[progress] 23800/100000 (23.8%) episode=24 sim_step=874 SAC_updates=10905 risk_updates=0 elapsed=873s ETA~2797s
+[progress] 23900/100000 (23.9%) episode=24 sim_step=974 SAC_updates=10955 risk_updates=0 elapsed=878s ETA~2797s
+[progress] 24000/100000 (24.0%) episode=24 sim_step=1074 SAC_updates=11005 risk_updates=0 elapsed=883s ETA~2797s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.028485800744878956 AWT=0.08834283829919302 CR(%)=0.03367003367003367 speed=8.197305701948338 arrived=1008 collision_events_per_1000_departed=1.443001443001443
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 24100/100000 (24.1%) episode=25 sim_step=160 SAC_updates=11055 risk_updates=0 elapsed=886s ETA~2791s
+[progress] 24200/100000 (24.2%) episode=25 sim_step=264 SAC_updates=11105 risk_updates=0 elapsed=889s ETA~2783s
+[progress] 24300/100000 (24.3%) episode=25 sim_step=371 SAC_updates=11155 risk_updates=0 elapsed=892s ETA~2778s
+[progress] 24400/100000 (24.4%) episode=25 sim_step=471 SAC_updates=11205 risk_updates=0 elapsed=895s ETA~2773s
+[progress] 24500/100000 (24.5%) episode=25 sim_step=571 SAC_updates=11255 risk_updates=0 elapsed=899s ETA~2770s
+[progress] 24600/100000 (24.6%) episode=25 sim_step=671 SAC_updates=11305 risk_updates=0 elapsed=903s ETA~2768s
+[progress] 24700/100000 (24.7%) episode=25 sim_step=771 SAC_updates=11355 risk_updates=0 elapsed=907s ETA~2766s
+[progress] 24800/100000 (24.8%) episode=25 sim_step=871 SAC_updates=11405 risk_updates=0 elapsed=912s ETA~2765s
+[progress] 24900/100000 (24.9%) episode=25 sim_step=971 SAC_updates=11455 risk_updates=0 elapsed=917s ETA~2765s
+[progress] 25000/100000 (25.0%) episode=25 sim_step=1071 SAC_updates=11505 risk_updates=0 elapsed=922s ETA~2766s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02862394957983193 AWT=0.1440096872082166 CR(%)=0.06710283509478275 speed=8.108582364014994 arrived=995 collision_events_per_1000_departed=2.894356005788712
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 25100/100000 (25.1%) episode=26 sim_step=160 SAC_updates=11555 risk_updates=0 elapsed=925s ETA~2759s
+[progress] 25200/100000 (25.2%) episode=26 sim_step=263 SAC_updates=11605 risk_updates=0 elapsed=927s ETA~2752s
+[progress] 25300/100000 (25.3%) episode=26 sim_step=370 SAC_updates=11655 risk_updates=0 elapsed=930s ETA~2746s
+[progress] 25400/100000 (25.4%) episode=26 sim_step=470 SAC_updates=11705 risk_updates=0 elapsed=934s ETA~2742s
+[progress] 25500/100000 (25.5%) episode=26 sim_step=570 SAC_updates=11755 risk_updates=0 elapsed=937s ETA~2739s
+[progress] 25600/100000 (25.6%) episode=26 sim_step=670 SAC_updates=11805 risk_updates=0 elapsed=942s ETA~2736s
+[progress] 25700/100000 (25.7%) episode=26 sim_step=770 SAC_updates=11855 risk_updates=0 elapsed=946s ETA~2734s
+[progress] 25800/100000 (25.8%) episode=26 sim_step=870 SAC_updates=11905 risk_updates=0 elapsed=950s ETA~2732s
+[progress] 25900/100000 (25.9%) episode=26 sim_step=970 SAC_updates=11955 risk_updates=0 elapsed=955s ETA~2732s
+[progress] 26000/100000 (26.0%) episode=26 sim_step=1070 SAC_updates=12005 risk_updates=0 elapsed=960s ETA~2732s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.028154205607476637 AWT=0.07917640186915888 CR(%)=0.08276775368316504 speed=8.302028877608427 arrived=1001 collision_events_per_1000_departed=3.6231884057971016
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 26100/100000 (26.1%) episode=27 sim_step=160 SAC_updates=12055 risk_updates=0 elapsed=963s ETA~2725s
+[progress] 26200/100000 (26.2%) episode=27 sim_step=265 SAC_updates=12105 risk_updates=0 elapsed=965s ETA~2718s
+[progress] 26300/100000 (26.3%) episode=27 sim_step=370 SAC_updates=12155 risk_updates=0 elapsed=968s ETA~2713s
+[progress] 26400/100000 (26.4%) episode=27 sim_step=471 SAC_updates=12205 risk_updates=0 elapsed=971s ETA~2708s
+[progress] 26500/100000 (26.5%) episode=27 sim_step=571 SAC_updates=12255 risk_updates=0 elapsed=975s ETA~2705s
+[progress] 26600/100000 (26.6%) episode=27 sim_step=671 SAC_updates=12305 risk_updates=0 elapsed=979s ETA~2702s
+[progress] 26700/100000 (26.7%) episode=27 sim_step=771 SAC_updates=12355 risk_updates=0 elapsed=984s ETA~2700s
+[progress] 26800/100000 (26.8%) episode=27 sim_step=871 SAC_updates=12405 risk_updates=0 elapsed=988s ETA~2698s
+[progress] 26900/100000 (26.9%) episode=27 sim_step=971 SAC_updates=12455 risk_updates=0 elapsed=992s ETA~2697s
+[progress] 27000/100000 (27.0%) episode=27 sim_step=1071 SAC_updates=12505 risk_updates=0 elapsed=997s ETA~2696s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.029586834733893556 AWT=0.08787056489262371 CR(%)=0.032674399607907204 speed=8.318542715618605 arrived=1000 collision_events_per_1000_departed=1.447178002894356
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 27100/100000 (27.1%) episode=28 sim_step=160 SAC_updates=12555 risk_updates=0 elapsed=1000s ETA~2690s
+[progress] 27200/100000 (27.2%) episode=28 sim_step=269 SAC_updates=12605 risk_updates=0 elapsed=1003s ETA~2683s
+[progress] 27300/100000 (27.3%) episode=28 sim_step=373 SAC_updates=12655 risk_updates=0 elapsed=1006s ETA~2678s
+[progress] 27400/100000 (27.4%) episode=28 sim_step=475 SAC_updates=12705 risk_updates=0 elapsed=1009s ETA~2674s
+[progress] 27500/100000 (27.5%) episode=28 sim_step=575 SAC_updates=12755 risk_updates=0 elapsed=1013s ETA~2670s
+[progress] 27600/100000 (27.6%) episode=28 sim_step=675 SAC_updates=12805 risk_updates=0 elapsed=1017s ETA~2668s
+[progress] 27700/100000 (27.7%) episode=28 sim_step=775 SAC_updates=12855 risk_updates=0 elapsed=1021s ETA~2666s
+[progress] 27800/100000 (27.8%) episode=28 sim_step=875 SAC_updates=12905 risk_updates=0 elapsed=1026s ETA~2664s
+[progress] 27900/100000 (27.9%) episode=28 sim_step=975 SAC_updates=12955 risk_updates=0 elapsed=1031s ETA~2663s
+[progress] 28000/100000 (28.0%) episode=28 sim_step=1075 SAC_updates=13005 risk_updates=0 elapsed=1036s ETA~2663s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02633720930232558 AWT=0.1213953488372093 CR(%)=0.10209290454313426 speed=8.187744860278313 arrived=1005 collision_events_per_1000_departed=5.05050505050505
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 28100/100000 (28.1%) episode=29 sim_step=163 SAC_updates=13055 risk_updates=0 elapsed=1038s ETA~2657s
+[progress] 28200/100000 (28.2%) episode=29 sim_step=271 SAC_updates=13105 risk_updates=0 elapsed=1041s ETA~2650s
+[progress] 28300/100000 (28.3%) episode=29 sim_step=376 SAC_updates=13155 risk_updates=0 elapsed=1044s ETA~2645s
+[progress] 28400/100000 (28.4%) episode=29 sim_step=476 SAC_updates=13205 risk_updates=0 elapsed=1047s ETA~2641s
+[progress] 28500/100000 (28.5%) episode=29 sim_step=577 SAC_updates=13255 risk_updates=0 elapsed=1051s ETA~2637s
+[progress] 28600/100000 (28.6%) episode=29 sim_step=677 SAC_updates=13305 risk_updates=0 elapsed=1056s ETA~2635s
+[progress] 28700/100000 (28.7%) episode=29 sim_step=777 SAC_updates=13355 risk_updates=0 elapsed=1060s ETA~2633s
+[progress] 28800/100000 (28.8%) episode=29 sim_step=877 SAC_updates=13405 risk_updates=0 elapsed=1064s ETA~2631s
+[progress] 28900/100000 (28.9%) episode=29 sim_step=977 SAC_updates=13455 risk_updates=0 elapsed=1069s ETA~2630s
+[progress] 29000/100000 (29.0%) episode=29 sim_step=1077 SAC_updates=13505 risk_updates=0 elapsed=1074s ETA~2629s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025330779944289693 AWT=0.06357358402971217 CR(%)=0.06730607437321218 speed=8.191321544100324 arrived=1006 collision_events_per_1000_departed=2.881844380403458
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 29100/100000 (29.1%) episode=30 sim_step=160 SAC_updates=13555 risk_updates=0 elapsed=1077s ETA~2623s
+[progress] 29200/100000 (29.2%) episode=30 sim_step=268 SAC_updates=13605 risk_updates=0 elapsed=1079s ETA~2617s
+[progress] 29300/100000 (29.3%) episode=30 sim_step=373 SAC_updates=13655 risk_updates=0 elapsed=1082s ETA~2612s
+[progress] 29400/100000 (29.4%) episode=30 sim_step=473 SAC_updates=13705 risk_updates=0 elapsed=1086s ETA~2607s
+[progress] 29500/100000 (29.5%) episode=30 sim_step=573 SAC_updates=13755 risk_updates=0 elapsed=1090s ETA~2604s
+[progress] 29600/100000 (29.6%) episode=30 sim_step=673 SAC_updates=13805 risk_updates=0 elapsed=1094s ETA~2602s
+[progress] 29700/100000 (29.7%) episode=30 sim_step=773 SAC_updates=13855 risk_updates=0 elapsed=1098s ETA~2600s
+[progress] 29800/100000 (29.8%) episode=30 sim_step=873 SAC_updates=13905 risk_updates=0 elapsed=1103s ETA~2599s
+[progress] 29900/100000 (29.9%) episode=30 sim_step=973 SAC_updates=13955 risk_updates=0 elapsed=1108s ETA~2598s
+[progress] 30000/100000 (30.0%) episode=30 sim_step=1073 SAC_updates=14005 risk_updates=0 elapsed=1114s ETA~2598s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.023007921714818268 AWT=0.08949790307548929 CR(%)=0.12741172187841282 speed=7.829224385364107 arrived=977 collision_events_per_1000_departed=5.054151624548736
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 30100/100000 (30.1%) episode=31 sim_step=160 SAC_updates=14055 risk_updates=0 elapsed=1116s ETA~2592s
+[progress] 30200/100000 (30.2%) episode=31 sim_step=262 SAC_updates=14105 risk_updates=0 elapsed=1119s ETA~2586s
+[progress] 30300/100000 (30.3%) episode=31 sim_step=369 SAC_updates=14155 risk_updates=0 elapsed=1122s ETA~2580s
+[progress] 30400/100000 (30.4%) episode=31 sim_step=469 SAC_updates=14205 risk_updates=0 elapsed=1125s ETA~2576s
+[progress] 30500/100000 (30.5%) episode=31 sim_step=569 SAC_updates=14255 risk_updates=0 elapsed=1129s ETA~2573s
+[progress] 30600/100000 (30.6%) episode=31 sim_step=669 SAC_updates=14305 risk_updates=0 elapsed=1134s ETA~2571s
+[progress] 30700/100000 (30.7%) episode=31 sim_step=769 SAC_updates=14355 risk_updates=0 elapsed=1138s ETA~2569s
+[progress] 30800/100000 (30.8%) episode=31 sim_step=869 SAC_updates=14405 risk_updates=0 elapsed=1143s ETA~2567s
+[progress] 30900/100000 (30.9%) episode=31 sim_step=969 SAC_updates=14455 risk_updates=0 elapsed=1147s ETA~2566s
+[progress] 31000/100000 (31.0%) episode=31 sim_step=1069 SAC_updates=14505 risk_updates=0 elapsed=1153s ETA~2566s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024351028999064547 AWT=0.07894352198316183 CR(%)=0.036576444769568395 speed=7.831693009087877 arrived=988 collision_events_per_1000_departed=1.4513788098693758
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 31100/100000 (31.1%) episode=32 sim_step=161 SAC_updates=14555 risk_updates=0 elapsed=1155s ETA~2560s
+[progress] 31200/100000 (31.2%) episode=32 sim_step=265 SAC_updates=14605 risk_updates=0 elapsed=1158s ETA~2553s
+[progress] 31300/100000 (31.3%) episode=32 sim_step=370 SAC_updates=14655 risk_updates=0 elapsed=1161s ETA~2548s
+[progress] 31400/100000 (31.4%) episode=32 sim_step=470 SAC_updates=14705 risk_updates=0 elapsed=1164s ETA~2544s
+[progress] 31500/100000 (31.5%) episode=32 sim_step=570 SAC_updates=14755 risk_updates=0 elapsed=1168s ETA~2540s
+[progress] 31600/100000 (31.6%) episode=32 sim_step=670 SAC_updates=14805 risk_updates=0 elapsed=1172s ETA~2538s
+[progress] 31700/100000 (31.7%) episode=32 sim_step=770 SAC_updates=14855 risk_updates=0 elapsed=1177s ETA~2535s
+[progress] 31800/100000 (31.8%) episode=32 sim_step=870 SAC_updates=14905 risk_updates=0 elapsed=1181s ETA~2533s
+[progress] 31900/100000 (31.9%) episode=32 sim_step=970 SAC_updates=14955 risk_updates=0 elapsed=1186s ETA~2531s
+[progress] 32000/100000 (32.0%) episode=32 sim_step=1070 SAC_updates=15005 risk_updates=0 elapsed=1191s ETA~2530s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02570093457943925 AWT=0.09269859813084112 CR(%)=0.06735140596059942 speed=8.193900961065676 arrived=986 collision_events_per_1000_departed=2.898550724637681
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 32100/100000 (32.1%) episode=33 sim_step=160 SAC_updates=15055 risk_updates=0 elapsed=1193s ETA~2524s
+[progress] 32200/100000 (32.2%) episode=33 sim_step=267 SAC_updates=15105 risk_updates=0 elapsed=1196s ETA~2518s
+[progress] 32300/100000 (32.3%) episode=33 sim_step=372 SAC_updates=15155 risk_updates=0 elapsed=1199s ETA~2513s
+[progress] 32400/100000 (32.4%) episode=33 sim_step=474 SAC_updates=15205 risk_updates=0 elapsed=1202s ETA~2508s
+[progress] 32500/100000 (32.5%) episode=33 sim_step=574 SAC_updates=15255 risk_updates=0 elapsed=1206s ETA~2505s
+[progress] 32600/100000 (32.6%) episode=33 sim_step=674 SAC_updates=15305 risk_updates=0 elapsed=1210s ETA~2502s
+[progress] 32700/100000 (32.7%) episode=33 sim_step=774 SAC_updates=15355 risk_updates=0 elapsed=1215s ETA~2500s
+[progress] 32800/100000 (32.8%) episode=33 sim_step=874 SAC_updates=15405 risk_updates=0 elapsed=1219s ETA~2498s
+[progress] 32900/100000 (32.9%) episode=33 sim_step=974 SAC_updates=15455 risk_updates=0 elapsed=1224s ETA~2496s
+[progress] 33000/100000 (33.0%) episode=33 sim_step=1074 SAC_updates=15505 risk_updates=0 elapsed=1229s ETA~2495s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.027845670391061454 AWT=0.10621799348230912 CR(%)=0.03441748408191361 speed=8.05940689831017 arrived=989 collision_events_per_1000_departed=1.443001443001443
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 33100/100000 (33.1%) episode=34 sim_step=161 SAC_updates=15555 risk_updates=0 elapsed=1232s ETA~2489s
+[progress] 33200/100000 (33.2%) episode=34 sim_step=269 SAC_updates=15605 risk_updates=0 elapsed=1234s ETA~2483s
+[progress] 33300/100000 (33.3%) episode=34 sim_step=374 SAC_updates=15655 risk_updates=0 elapsed=1237s ETA~2478s
+[progress] 33400/100000 (33.4%) episode=34 sim_step=474 SAC_updates=15705 risk_updates=0 elapsed=1241s ETA~2474s
+[progress] 33500/100000 (33.5%) episode=34 sim_step=574 SAC_updates=15755 risk_updates=0 elapsed=1244s ETA~2470s
+[progress] 33600/100000 (33.6%) episode=34 sim_step=674 SAC_updates=15805 risk_updates=0 elapsed=1249s ETA~2468s
+[progress] 33700/100000 (33.7%) episode=34 sim_step=774 SAC_updates=15855 risk_updates=0 elapsed=1253s ETA~2465s
+[progress] 33800/100000 (33.8%) episode=34 sim_step=874 SAC_updates=15905 risk_updates=0 elapsed=1257s ETA~2463s
+[progress] 33900/100000 (33.9%) episode=34 sim_step=974 SAC_updates=15955 risk_updates=0 elapsed=1262s ETA~2461s
+[progress] 34000/100000 (34.0%) episode=34 sim_step=1074 SAC_updates=16005 risk_updates=0 elapsed=1267s ETA~2460s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02895135009310987 AWT=0.10614525139664804 CR(%)=0.06920415224913495 speed=8.144697333294744 arrived=998 collision_events_per_1000_departed=2.886002886002886
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 34100/100000 (34.1%) episode=35 sim_step=159 SAC_updates=16055 risk_updates=0 elapsed=1270s ETA~2455s
+[progress] 34200/100000 (34.2%) episode=35 sim_step=262 SAC_updates=16105 risk_updates=0 elapsed=1273s ETA~2448s
+[progress] 34300/100000 (34.3%) episode=35 sim_step=367 SAC_updates=16155 risk_updates=0 elapsed=1275s ETA~2443s
+[progress] 34400/100000 (34.4%) episode=35 sim_step=467 SAC_updates=16205 risk_updates=0 elapsed=1279s ETA~2439s
+[progress] 34500/100000 (34.5%) episode=35 sim_step=567 SAC_updates=16255 risk_updates=0 elapsed=1283s ETA~2435s
+[progress] 34600/100000 (34.6%) episode=35 sim_step=667 SAC_updates=16305 risk_updates=0 elapsed=1287s ETA~2433s
+[progress] 34700/100000 (34.7%) episode=35 sim_step=767 SAC_updates=16355 risk_updates=0 elapsed=1291s ETA~2430s
+[progress] 34800/100000 (34.8%) episode=35 sim_step=867 SAC_updates=16405 risk_updates=0 elapsed=1296s ETA~2428s
+[progress] 34900/100000 (34.9%) episode=35 sim_step=967 SAC_updates=16455 risk_updates=0 elapsed=1301s ETA~2427s
+[progress] 35000/100000 (35.0%) episode=35 sim_step=1067 SAC_updates=16505 risk_updates=0 elapsed=1306s ETA~2426s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02630037488284911 AWT=0.13508962043111528 CR(%)=0.1058014459530947 speed=7.931683608750952 arrived=982 collision_events_per_1000_departed=4.363636363636363
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 35100/100000 (35.1%) episode=36 sim_step=160 SAC_updates=16555 risk_updates=0 elapsed=1309s ETA~2420s
+[progress] 35200/100000 (35.2%) episode=36 sim_step=268 SAC_updates=16605 risk_updates=0 elapsed=1311s ETA~2414s
+[progress] 35300/100000 (35.3%) episode=36 sim_step=372 SAC_updates=16655 risk_updates=0 elapsed=1314s ETA~2409s
+[progress] 35400/100000 (35.4%) episode=36 sim_step=473 SAC_updates=16705 risk_updates=0 elapsed=1318s ETA~2405s
+[progress] 35500/100000 (35.5%) episode=36 sim_step=573 SAC_updates=16755 risk_updates=0 elapsed=1322s ETA~2401s
+[progress] 35600/100000 (35.6%) episode=36 sim_step=673 SAC_updates=16805 risk_updates=0 elapsed=1326s ETA~2399s
+[progress] 35700/100000 (35.7%) episode=36 sim_step=773 SAC_updates=16855 risk_updates=0 elapsed=1330s ETA~2396s
+[progress] 35800/100000 (35.8%) episode=36 sim_step=873 SAC_updates=16905 risk_updates=0 elapsed=1335s ETA~2393s
+[progress] 35900/100000 (35.9%) episode=36 sim_step=973 SAC_updates=16955 risk_updates=0 elapsed=1339s ETA~2391s
+[progress] 36000/100000 (36.0%) episode=36 sim_step=1073 SAC_updates=17005 risk_updates=0 elapsed=1344s ETA~2390s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.028337604846225536 AWT=0.08308577974526249 CR(%)=0.08586639189421261 speed=8.173229788085623 arrived=997 collision_events_per_1000_departed=3.6101083032490973
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 36100/100000 (36.1%) episode=37 sim_step=161 SAC_updates=17055 risk_updates=0 elapsed=1347s ETA~2385s
+[progress] 36200/100000 (36.2%) episode=37 sim_step=264 SAC_updates=17105 risk_updates=0 elapsed=1350s ETA~2379s
+[progress] 36300/100000 (36.3%) episode=37 sim_step=370 SAC_updates=17155 risk_updates=0 elapsed=1353s ETA~2374s
+[progress] 36400/100000 (36.4%) episode=37 sim_step=471 SAC_updates=17205 risk_updates=0 elapsed=1356s ETA~2369s
+[progress] 36500/100000 (36.5%) episode=37 sim_step=571 SAC_updates=17255 risk_updates=0 elapsed=1360s ETA~2366s
+[progress] 36600/100000 (36.6%) episode=37 sim_step=671 SAC_updates=17305 risk_updates=0 elapsed=1364s ETA~2363s
+[progress] 36700/100000 (36.7%) episode=37 sim_step=771 SAC_updates=17355 risk_updates=0 elapsed=1368s ETA~2360s
+[progress] 36800/100000 (36.8%) episode=37 sim_step=871 SAC_updates=17405 risk_updates=0 elapsed=1373s ETA~2357s
+[progress] 36900/100000 (36.9%) episode=37 sim_step=971 SAC_updates=17455 risk_updates=0 elapsed=1377s ETA~2355s
+[progress] 37000/100000 (37.0%) episode=37 sim_step=1071 SAC_updates=17505 risk_updates=0 elapsed=1382s ETA~2353s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02608543417366947 AWT=0.08474848272642391 CR(%)=0.05016722408026756 speed=8.20063587554222 arrived=993 collision_events_per_1000_departed=2.170767004341534
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 37100/100000 (37.1%) episode=38 sim_step=160 SAC_updates=17555 risk_updates=0 elapsed=1385s ETA~2348s
+[progress] 37200/100000 (37.2%) episode=38 sim_step=265 SAC_updates=17605 risk_updates=0 elapsed=1387s ETA~2342s
+[progress] 37300/100000 (37.3%) episode=38 sim_step=370 SAC_updates=17655 risk_updates=0 elapsed=1390s ETA~2337s
+[progress] 37400/100000 (37.4%) episode=38 sim_step=472 SAC_updates=17705 risk_updates=0 elapsed=1394s ETA~2333s
+[progress] 37500/100000 (37.5%) episode=38 sim_step=572 SAC_updates=17755 risk_updates=0 elapsed=1398s ETA~2330s
+[progress] 37600/100000 (37.6%) episode=38 sim_step=672 SAC_updates=17805 risk_updates=0 elapsed=1402s ETA~2327s
+[progress] 37700/100000 (37.7%) episode=38 sim_step=772 SAC_updates=17855 risk_updates=0 elapsed=1406s ETA~2324s
+[progress] 37800/100000 (37.8%) episode=38 sim_step=872 SAC_updates=17905 risk_updates=0 elapsed=1411s ETA~2322s
+[progress] 37900/100000 (37.9%) episode=38 sim_step=972 SAC_updates=17955 risk_updates=0 elapsed=1416s ETA~2320s
+[progress] 38000/100000 (38.0%) episode=38 sim_step=1072 SAC_updates=18005 risk_updates=0 elapsed=1421s ETA~2318s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024428638059701493 AWT=0.07430620335820895 CR(%)=0.07017543859649122 speed=8.003813487419976 arrived=981 collision_events_per_1000_departed=2.8901734104046244
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 38100/100000 (38.1%) episode=39 sim_step=160 SAC_updates=18055 risk_updates=0 elapsed=1424s ETA~2313s
+[progress] 38200/100000 (38.2%) episode=39 sim_step=269 SAC_updates=18105 risk_updates=0 elapsed=1426s ETA~2307s
+[progress] 38300/100000 (38.3%) episode=39 sim_step=372 SAC_updates=18155 risk_updates=0 elapsed=1429s ETA~2302s
+[progress] 38400/100000 (38.4%) episode=39 sim_step=474 SAC_updates=18205 risk_updates=0 elapsed=1433s ETA~2298s
+[progress] 38500/100000 (38.5%) episode=39 sim_step=574 SAC_updates=18255 risk_updates=0 elapsed=1437s ETA~2295s
+[progress] 38600/100000 (38.6%) episode=39 sim_step=674 SAC_updates=18305 risk_updates=0 elapsed=1441s ETA~2292s
+[progress] 38700/100000 (38.7%) episode=39 sim_step=774 SAC_updates=18355 risk_updates=0 elapsed=1446s ETA~2290s
+[progress] 38800/100000 (38.8%) episode=39 sim_step=874 SAC_updates=18405 risk_updates=0 elapsed=1450s ETA~2287s
+[progress] 38900/100000 (38.9%) episode=39 sim_step=974 SAC_updates=18455 risk_updates=0 elapsed=1455s ETA~2286s
+[progress] 39000/100000 (39.0%) episode=39 sim_step=1074 SAC_updates=18505 risk_updates=0 elapsed=1460s ETA~2284s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02397579143389199 AWT=0.13377269553072627 CR(%)=0.03692762186115214 speed=7.742101250856446 arrived=989 collision_events_per_1000_departed=1.443001443001443
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 39100/100000 (39.1%) episode=40 sim_step=160 SAC_updates=18555 risk_updates=0 elapsed=1463s ETA~2279s
+[progress] 39200/100000 (39.2%) episode=40 sim_step=271 SAC_updates=18605 risk_updates=0 elapsed=1466s ETA~2274s
+[progress] 39300/100000 (39.3%) episode=40 sim_step=375 SAC_updates=18655 risk_updates=0 elapsed=1469s ETA~2269s
+[progress] 39400/100000 (39.4%) episode=40 sim_step=475 SAC_updates=18705 risk_updates=0 elapsed=1472s ETA~2265s
+[progress] 39500/100000 (39.5%) episode=40 sim_step=575 SAC_updates=18755 risk_updates=0 elapsed=1476s ETA~2261s
+[progress] 39600/100000 (39.6%) episode=40 sim_step=675 SAC_updates=18805 risk_updates=0 elapsed=1481s ETA~2259s
+[progress] 39700/100000 (39.7%) episode=40 sim_step=775 SAC_updates=18855 risk_updates=0 elapsed=1485s ETA~2256s
+[progress] 39800/100000 (39.8%) episode=40 sim_step=875 SAC_updates=18905 risk_updates=0 elapsed=1490s ETA~2254s
+[progress] 39900/100000 (39.9%) episode=40 sim_step=975 SAC_updates=18955 risk_updates=0 elapsed=1495s ETA~2252s
+[progress] 40000/100000 (40.0%) episode=40 sim_step=1075 SAC_updates=19005 risk_updates=0 elapsed=1500s ETA~2250s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02421511627906977 AWT=0.10963662790697674 CR(%)=0.11210762331838565 speed=7.759228954167688 arrived=995 collision_events_per_1000_departed=5.05050505050505
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 40100/100000 (40.1%) episode=41 sim_step=159 SAC_updates=19055 risk_updates=0 elapsed=1503s ETA~2245s
+[progress] 40200/100000 (40.2%) episode=41 sim_step=264 SAC_updates=19105 risk_updates=0 elapsed=1505s ETA~2239s
+[progress] 40300/100000 (40.3%) episode=41 sim_step=373 SAC_updates=19155 risk_updates=0 elapsed=1508s ETA~2235s
+[progress] 40400/100000 (40.4%) episode=41 sim_step=473 SAC_updates=19205 risk_updates=0 elapsed=1512s ETA~2230s
+[progress] 40500/100000 (40.5%) episode=41 sim_step=573 SAC_updates=19255 risk_updates=0 elapsed=1516s ETA~2227s
+[progress] 40600/100000 (40.6%) episode=41 sim_step=673 SAC_updates=19305 risk_updates=0 elapsed=1520s ETA~2224s
+[progress] 40700/100000 (40.7%) episode=41 sim_step=773 SAC_updates=19355 risk_updates=0 elapsed=1524s ETA~2221s
+[progress] 40800/100000 (40.8%) episode=41 sim_step=873 SAC_updates=19405 risk_updates=0 elapsed=1529s ETA~2218s
+[progress] 40900/100000 (40.9%) episode=41 sim_step=973 SAC_updates=19455 risk_updates=0 elapsed=1534s ETA~2216s
+[progress] 41000/100000 (41.0%) episode=41 sim_step=1073 SAC_updates=19505 risk_updates=0 elapsed=1539s ETA~2214s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02903657968313141 AWT=0.07143619913016463 CR(%)=0.10420284821118445 speed=8.122141323674393 arrived=1002 collision_events_per_1000_departed=5.054151624548736
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 41100/100000 (41.1%) episode=42 sim_step=160 SAC_updates=19555 risk_updates=0 elapsed=1541s ETA~2209s
+[progress] 41200/100000 (41.2%) episode=42 sim_step=264 SAC_updates=19605 risk_updates=0 elapsed=1544s ETA~2203s
+[progress] 41300/100000 (41.3%) episode=42 sim_step=369 SAC_updates=19655 risk_updates=0 elapsed=1547s ETA~2199s
+[progress] 41400/100000 (41.4%) episode=42 sim_step=471 SAC_updates=19705 risk_updates=0 elapsed=1550s ETA~2195s
+[progress] 41500/100000 (41.5%) episode=42 sim_step=571 SAC_updates=19755 risk_updates=0 elapsed=1554s ETA~2191s
+[progress] 41600/100000 (41.6%) episode=42 sim_step=671 SAC_updates=19805 risk_updates=0 elapsed=1559s ETA~2188s
+[progress] 41700/100000 (41.7%) episode=42 sim_step=771 SAC_updates=19855 risk_updates=0 elapsed=1563s ETA~2185s
+[progress] 41800/100000 (41.8%) episode=42 sim_step=871 SAC_updates=19905 risk_updates=0 elapsed=1568s ETA~2183s
+[progress] 41900/100000 (41.9%) episode=42 sim_step=971 SAC_updates=19955 risk_updates=0 elapsed=1573s ETA~2181s
+[progress] 42000/100000 (42.0%) episode=42 sim_step=1071 SAC_updates=20005 risk_updates=0 elapsed=1578s ETA~2180s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024130485527544352 AWT=0.07001342203548086 CR(%)=0.14732965009208104 speed=7.774090515003949 arrived=977 collision_events_per_1000_departed=5.788712011577424
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 42100/100000 (42.1%) episode=43 sim_step=159 SAC_updates=20055 risk_updates=0 elapsed=1581s ETA~2175s
+[progress] 42200/100000 (42.2%) episode=43 sim_step=263 SAC_updates=20105 risk_updates=0 elapsed=1584s ETA~2169s
+[progress] 42300/100000 (42.3%) episode=43 sim_step=368 SAC_updates=20155 risk_updates=0 elapsed=1587s ETA~2164s
+[progress] 42400/100000 (42.4%) episode=43 sim_step=470 SAC_updates=20205 risk_updates=0 elapsed=1590s ETA~2160s
+[progress] 42500/100000 (42.5%) episode=43 sim_step=570 SAC_updates=20255 risk_updates=0 elapsed=1594s ETA~2156s
+[progress] 42600/100000 (42.6%) episode=43 sim_step=670 SAC_updates=20305 risk_updates=0 elapsed=1598s ETA~2153s
+[progress] 42700/100000 (42.7%) episode=43 sim_step=770 SAC_updates=20355 risk_updates=0 elapsed=1602s ETA~2150s
+[progress] 42800/100000 (42.8%) episode=43 sim_step=870 SAC_updates=20405 risk_updates=0 elapsed=1607s ETA~2147s
+[progress] 42900/100000 (42.9%) episode=43 sim_step=970 SAC_updates=20455 risk_updates=0 elapsed=1611s ETA~2145s
+[progress] 43000/100000 (43.0%) episode=43 sim_step=1070 SAC_updates=20505 risk_updates=0 elapsed=1617s ETA~2143s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.029147196261682242 AWT=0.05481892523364486 CR(%)=0.08501955449753443 speed=8.151680713377775 arrived=989 collision_events_per_1000_departed=3.6231884057971016
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 43100/100000 (43.1%) episode=44 sim_step=160 SAC_updates=20555 risk_updates=0 elapsed=1619s ETA~2138s
+[progress] 43200/100000 (43.2%) episode=44 sim_step=268 SAC_updates=20605 risk_updates=0 elapsed=1622s ETA~2133s
+[progress] 43300/100000 (43.3%) episode=44 sim_step=375 SAC_updates=20655 risk_updates=0 elapsed=1625s ETA~2128s
+[progress] 43400/100000 (43.4%) episode=44 sim_step=475 SAC_updates=20705 risk_updates=0 elapsed=1629s ETA~2124s
+[progress] 43500/100000 (43.5%) episode=44 sim_step=575 SAC_updates=20755 risk_updates=0 elapsed=1632s ETA~2120s
+[progress] 43600/100000 (43.6%) episode=44 sim_step=675 SAC_updates=20805 risk_updates=0 elapsed=1637s ETA~2117s
+[progress] 43700/100000 (43.7%) episode=44 sim_step=775 SAC_updates=20855 risk_updates=0 elapsed=1641s ETA~2114s
+[progress] 43800/100000 (43.8%) episode=44 sim_step=875 SAC_updates=20905 risk_updates=0 elapsed=1646s ETA~2111s
+[progress] 43900/100000 (43.9%) episode=44 sim_step=975 SAC_updates=20955 risk_updates=0 elapsed=1651s ETA~2109s
+[progress] 44000/100000 (44.0%) episode=44 sim_step=1075 SAC_updates=21005 risk_updates=0 elapsed=1656s ETA~2107s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02703488372093023 AWT=0.10864341085271317 CR(%)=0.08904719501335707 speed=7.95173175526406 arrived=988 collision_events_per_1000_departed=3.6075036075036073
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 44100/100000 (44.1%) episode=45 sim_step=160 SAC_updates=21055 risk_updates=0 elapsed=1659s ETA~2102s
+[progress] 44200/100000 (44.2%) episode=45 sim_step=268 SAC_updates=21105 risk_updates=0 elapsed=1661s ETA~2097s
+[progress] 44300/100000 (44.3%) episode=45 sim_step=371 SAC_updates=21155 risk_updates=0 elapsed=1664s ETA~2092s
+[progress] 44400/100000 (44.4%) episode=45 sim_step=471 SAC_updates=21205 risk_updates=0 elapsed=1668s ETA~2088s
+[progress] 44500/100000 (44.5%) episode=45 sim_step=571 SAC_updates=21255 risk_updates=0 elapsed=1672s ETA~2085s
+[progress] 44600/100000 (44.6%) episode=45 sim_step=671 SAC_updates=21305 risk_updates=0 elapsed=1676s ETA~2082s
+[progress] 44700/100000 (44.7%) episode=45 sim_step=771 SAC_updates=21355 risk_updates=0 elapsed=1680s ETA~2079s
+[progress] 44800/100000 (44.8%) episode=45 sim_step=871 SAC_updates=21405 risk_updates=0 elapsed=1685s ETA~2076s
+[progress] 44900/100000 (44.9%) episode=45 sim_step=971 SAC_updates=21455 risk_updates=0 elapsed=1690s ETA~2074s
+[progress] 45000/100000 (45.0%) episode=45 sim_step=1071 SAC_updates=21505 risk_updates=0 elapsed=1695s ETA~2072s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02742763772175537 AWT=0.09830182072829131 CR(%)=0.1404494382022472 speed=7.931352120947329 arrived=981 collision_events_per_1000_departed=5.788712011577424
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 45100/100000 (45.1%) episode=46 sim_step=159 SAC_updates=21555 risk_updates=0 elapsed=1698s ETA~2067s
+[progress] 45200/100000 (45.2%) episode=46 sim_step=270 SAC_updates=21605 risk_updates=0 elapsed=1700s ETA~2062s
+[progress] 45300/100000 (45.3%) episode=46 sim_step=373 SAC_updates=21655 risk_updates=0 elapsed=1703s ETA~2057s
+[progress] 45400/100000 (45.4%) episode=46 sim_step=473 SAC_updates=21705 risk_updates=0 elapsed=1707s ETA~2053s
+[progress] 45500/100000 (45.5%) episode=46 sim_step=573 SAC_updates=21755 risk_updates=0 elapsed=1711s ETA~2050s
+[progress] 45600/100000 (45.6%) episode=46 sim_step=673 SAC_updates=21805 risk_updates=0 elapsed=1716s ETA~2047s
+[progress] 45700/100000 (45.7%) episode=46 sim_step=773 SAC_updates=21855 risk_updates=0 elapsed=1721s ETA~2045s
+[progress] 45800/100000 (45.8%) episode=46 sim_step=873 SAC_updates=21905 risk_updates=0 elapsed=1726s ETA~2042s
+[progress] 45900/100000 (45.9%) episode=46 sim_step=973 SAC_updates=21955 risk_updates=0 elapsed=1731s ETA~2040s
+[progress] 46000/100000 (46.0%) episode=46 sim_step=1073 SAC_updates=22005 risk_updates=0 elapsed=1736s ETA~2038s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025570829450139793 AWT=0.17049161230195714 CR(%)=0.03897116134060795 speed=7.374084971573344 arrived=970 collision_events_per_1000_departed=1.444043321299639
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 46100/100000 (46.1%) episode=47 sim_step=160 SAC_updates=22055 risk_updates=0 elapsed=1739s ETA~2033s
+[progress] 46200/100000 (46.2%) episode=47 sim_step=265 SAC_updates=22105 risk_updates=0 elapsed=1742s ETA~2028s
+[progress] 46300/100000 (46.3%) episode=47 sim_step=372 SAC_updates=22155 risk_updates=0 elapsed=1745s ETA~2023s
+[progress] 46400/100000 (46.4%) episode=47 sim_step=472 SAC_updates=22205 risk_updates=0 elapsed=1748s ETA~2019s
+[progress] 46500/100000 (46.5%) episode=47 sim_step=572 SAC_updates=22255 risk_updates=0 elapsed=1752s ETA~2016s
+[progress] 46600/100000 (46.6%) episode=47 sim_step=672 SAC_updates=22305 risk_updates=0 elapsed=1757s ETA~2013s
+[progress] 46700/100000 (46.7%) episode=47 sim_step=772 SAC_updates=22355 risk_updates=0 elapsed=1761s ETA~2010s
+[progress] 46800/100000 (46.8%) episode=47 sim_step=872 SAC_updates=22405 risk_updates=0 elapsed=1766s ETA~2008s
+[progress] 46900/100000 (46.9%) episode=47 sim_step=972 SAC_updates=22455 risk_updates=0 elapsed=1771s ETA~2005s
+[progress] 47000/100000 (47.0%) episode=47 sim_step=1072 SAC_updates=22505 risk_updates=0 elapsed=1777s ETA~2003s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024428638059701493 AWT=0.09662138526119403 CR(%)=0.057892705519104595 speed=7.611928666404168 arrived=978 collision_events_per_1000_departed=2.167630057803468
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 47100/100000 (47.1%) episode=48 sim_step=158 SAC_updates=22555 risk_updates=0 elapsed=1779s ETA~1998s
+[progress] 47200/100000 (47.2%) episode=48 sim_step=262 SAC_updates=22605 risk_updates=0 elapsed=1782s ETA~1993s
+[progress] 47300/100000 (47.3%) episode=48 sim_step=368 SAC_updates=22655 risk_updates=0 elapsed=1785s ETA~1988s
+[progress] 47400/100000 (47.4%) episode=48 sim_step=468 SAC_updates=22705 risk_updates=0 elapsed=1788s ETA~1984s
+[progress] 47500/100000 (47.5%) episode=48 sim_step=568 SAC_updates=22755 risk_updates=0 elapsed=1792s ETA~1981s
+[progress] 47600/100000 (47.6%) episode=48 sim_step=668 SAC_updates=22805 risk_updates=0 elapsed=1796s ETA~1978s
+[progress] 47700/100000 (47.7%) episode=48 sim_step=768 SAC_updates=22855 risk_updates=0 elapsed=1801s ETA~1975s
+[progress] 47800/100000 (47.8%) episode=48 sim_step=868 SAC_updates=22905 risk_updates=0 elapsed=1806s ETA~1972s
+[progress] 47900/100000 (47.9%) episode=48 sim_step=968 SAC_updates=22955 risk_updates=0 elapsed=1811s ETA~1970s
+[progress] 48000/100000 (48.0%) episode=48 sim_step=1068 SAC_updates=23005 risk_updates=0 elapsed=1816s ETA~1968s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024695692883895132 AWT=0.053487827715355804 CR(%)=0.09439305267132339 speed=7.683191574917975 arrived=966 collision_events_per_1000_departed=3.6310820624546114
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 48100/100000 (48.1%) episode=49 sim_step=159 SAC_updates=23055 risk_updates=0 elapsed=1819s ETA~1963s
+[progress] 48200/100000 (48.2%) episode=49 sim_step=263 SAC_updates=23105 risk_updates=0 elapsed=1822s ETA~1958s
+[progress] 48300/100000 (48.3%) episode=49 sim_step=368 SAC_updates=23155 risk_updates=0 elapsed=1825s ETA~1953s
+[progress] 48400/100000 (48.4%) episode=49 sim_step=468 SAC_updates=23205 risk_updates=0 elapsed=1828s ETA~1949s
+[progress] 48500/100000 (48.5%) episode=49 sim_step=568 SAC_updates=23255 risk_updates=0 elapsed=1832s ETA~1945s
+[progress] 48600/100000 (48.6%) episode=49 sim_step=668 SAC_updates=23305 risk_updates=0 elapsed=1837s ETA~1942s
+[progress] 48700/100000 (48.7%) episode=49 sim_step=768 SAC_updates=23355 risk_updates=0 elapsed=1841s ETA~1939s
+[progress] 48800/100000 (48.8%) episode=49 sim_step=868 SAC_updates=23405 risk_updates=0 elapsed=1846s ETA~1937s
+[progress] 48900/100000 (48.9%) episode=49 sim_step=968 SAC_updates=23455 risk_updates=0 elapsed=1851s ETA~1934s
+[progress] 49000/100000 (49.0%) episode=49 sim_step=1068 SAC_updates=23505 risk_updates=0 elapsed=1856s ETA~1932s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.027212078651685394 AWT=0.11181823501872659 CR(%)=0.12910365178900773 speed=7.672591248634381 arrived=976 collision_events_per_1000_departed=5.083514887436456
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 49100/100000 (49.1%) episode=50 sim_step=160 SAC_updates=23555 risk_updates=0 elapsed=1859s ETA~1927s
+[progress] 49200/100000 (49.2%) episode=50 sim_step=270 SAC_updates=23605 risk_updates=0 elapsed=1862s ETA~1922s
+[progress] 49300/100000 (49.3%) episode=50 sim_step=374 SAC_updates=23655 risk_updates=0 elapsed=1865s ETA~1918s
+[progress] 49400/100000 (49.4%) episode=50 sim_step=474 SAC_updates=23705 risk_updates=0 elapsed=1868s ETA~1914s
+[progress] 49500/100000 (49.5%) episode=50 sim_step=574 SAC_updates=23755 risk_updates=0 elapsed=1872s ETA~1910s
+[progress] 49600/100000 (49.6%) episode=50 sim_step=674 SAC_updates=23805 risk_updates=0 elapsed=1877s ETA~1907s
+[progress] 49700/100000 (49.7%) episode=50 sim_step=774 SAC_updates=23855 risk_updates=0 elapsed=1882s ETA~1904s
+[progress] 49800/100000 (49.8%) episode=50 sim_step=874 SAC_updates=23905 risk_updates=0 elapsed=1886s ETA~1902s
+[progress] 49900/100000 (49.9%) episode=50 sim_step=974 SAC_updates=23955 risk_updates=0 elapsed=1891s ETA~1899s
+[progress] 50000/100000 (50.0%) episode=50 sim_step=1074 SAC_updates=24005 risk_updates=0 elapsed=1897s ETA~1897s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.023772113594040967 AWT=0.10844390130353818 CR(%)=0.05850234009360374 speed=7.567365571429299 arrived=978 collision_events_per_1000_departed=2.1645021645021645
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 50100/100000 (50.1%) episode=51 sim_step=162 SAC_updates=24055 risk_updates=0 elapsed=1900s ETA~1892s
+[progress] 50200/100000 (50.2%) episode=51 sim_step=270 SAC_updates=24105 risk_updates=0 elapsed=1902s ETA~1887s
+[progress] 50300/100000 (50.3%) episode=51 sim_step=374 SAC_updates=24155 risk_updates=0 elapsed=1905s ETA~1882s
+[progress] 50400/100000 (50.4%) episode=51 sim_step=474 SAC_updates=24205 risk_updates=0 elapsed=1909s ETA~1878s
+[progress] 50500/100000 (50.5%) episode=51 sim_step=574 SAC_updates=24255 risk_updates=0 elapsed=1913s ETA~1875s
+[progress] 50600/100000 (50.6%) episode=51 sim_step=674 SAC_updates=24305 risk_updates=0 elapsed=1917s ETA~1872s
+[progress] 50700/100000 (50.7%) episode=51 sim_step=774 SAC_updates=24355 risk_updates=0 elapsed=1922s ETA~1869s
+[progress] 50800/100000 (50.8%) episode=51 sim_step=874 SAC_updates=24405 risk_updates=0 elapsed=1927s ETA~1866s
+[progress] 50900/100000 (50.9%) episode=51 sim_step=974 SAC_updates=24455 risk_updates=0 elapsed=1932s ETA~1864s
+[progress] 51000/100000 (51.0%) episode=51 sim_step=1074 SAC_updates=24505 risk_updates=0 elapsed=1937s ETA~1861s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02455772811918063 AWT=0.12809881284916202 CR(%)=0.09652509652509653 speed=7.528487240187947 arrived=976 collision_events_per_1000_departed=3.6075036075036073
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 51100/100000 (51.1%) episode=52 sim_step=160 SAC_updates=24555 risk_updates=0 elapsed=1940s ETA~1857s
+[progress] 51200/100000 (51.2%) episode=52 sim_step=267 SAC_updates=24605 risk_updates=0 elapsed=1943s ETA~1852s
+[progress] 51300/100000 (51.3%) episode=52 sim_step=371 SAC_updates=24655 risk_updates=0 elapsed=1946s ETA~1847s
+[progress] 51400/100000 (51.4%) episode=52 sim_step=471 SAC_updates=24705 risk_updates=0 elapsed=1949s ETA~1843s
+[progress] 51500/100000 (51.5%) episode=52 sim_step=571 SAC_updates=24755 risk_updates=0 elapsed=1953s ETA~1839s
+[progress] 51600/100000 (51.6%) episode=52 sim_step=671 SAC_updates=24805 risk_updates=0 elapsed=1957s ETA~1836s
+[progress] 51700/100000 (51.7%) episode=52 sim_step=771 SAC_updates=24855 risk_updates=0 elapsed=1962s ETA~1833s
+[progress] 51800/100000 (51.8%) episode=52 sim_step=871 SAC_updates=24905 risk_updates=0 elapsed=1966s ETA~1830s
+[progress] 51900/100000 (51.9%) episode=52 sim_step=971 SAC_updates=24955 risk_updates=0 elapsed=1971s ETA~1827s
+[progress] 52000/100000 (52.0%) episode=52 sim_step=1071 SAC_updates=25005 risk_updates=0 elapsed=1977s ETA~1825s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02459733893557423 AWT=0.0705969887955182 CR(%)=0.13152950018789927 speed=7.769490964178219 arrived=979 collision_events_per_1000_departed=5.065123010130246
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 52100/100000 (52.1%) episode=53 sim_step=161 SAC_updates=25055 risk_updates=0 elapsed=1979s ETA~1820s
+[progress] 52200/100000 (52.2%) episode=53 sim_step=267 SAC_updates=25105 risk_updates=0 elapsed=1982s ETA~1815s
+[progress] 52300/100000 (52.3%) episode=53 sim_step=367 SAC_updates=25155 risk_updates=0 elapsed=1985s ETA~1810s
+[progress] 52400/100000 (52.4%) episode=53 sim_step=467 SAC_updates=25205 risk_updates=0 elapsed=1988s ETA~1806s
+[progress] 52500/100000 (52.5%) episode=53 sim_step=567 SAC_updates=25255 risk_updates=0 elapsed=1992s ETA~1803s
+[progress] 52600/100000 (52.6%) episode=53 sim_step=667 SAC_updates=25305 risk_updates=0 elapsed=1997s ETA~1799s
+[progress] 52700/100000 (52.7%) episode=53 sim_step=767 SAC_updates=25355 risk_updates=0 elapsed=2002s ETA~1796s
+[progress] 52800/100000 (52.8%) episode=53 sim_step=867 SAC_updates=25405 risk_updates=0 elapsed=2006s ETA~1794s
+[progress] 52900/100000 (52.9%) episode=53 sim_step=967 SAC_updates=25455 risk_updates=0 elapsed=2011s ETA~1791s
+[progress] 53000/100000 (53.0%) episode=53 sim_step=1067 SAC_updates=25505 risk_updates=0 elapsed=2017s ETA~1789s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02577319587628866 AWT=0.09115803655107779 CR(%)=0.059976009596161534 speed=7.540270507604239 arrived=969 collision_events_per_1000_departed=2.1818181818181817
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 53100/100000 (53.1%) episode=54 sim_step=161 SAC_updates=25555 risk_updates=0 elapsed=2020s ETA~1784s
+[progress] 53200/100000 (53.2%) episode=54 sim_step=269 SAC_updates=25605 risk_updates=0 elapsed=2022s ETA~1779s
+[progress] 53300/100000 (53.3%) episode=54 sim_step=374 SAC_updates=25655 risk_updates=0 elapsed=2025s ETA~1774s
+[progress] 53400/100000 (53.4%) episode=54 sim_step=474 SAC_updates=25705 risk_updates=0 elapsed=2029s ETA~1770s
+[progress] 53500/100000 (53.5%) episode=54 sim_step=574 SAC_updates=25755 risk_updates=0 elapsed=2033s ETA~1767s
+[progress] 53600/100000 (53.6%) episode=54 sim_step=674 SAC_updates=25805 risk_updates=0 elapsed=2037s ETA~1764s
+[progress] 53700/100000 (53.7%) episode=54 sim_step=774 SAC_updates=25855 risk_updates=0 elapsed=2042s ETA~1761s
+[progress] 53800/100000 (53.8%) episode=54 sim_step=874 SAC_updates=25905 risk_updates=0 elapsed=2047s ETA~1758s
+[progress] 53900/100000 (53.9%) episode=54 sim_step=974 SAC_updates=25955 risk_updates=0 elapsed=2052s ETA~1755s
+[progress] 54000/100000 (54.0%) episode=54 sim_step=1074 SAC_updates=26005 risk_updates=0 elapsed=2057s ETA~1752s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02479050279329609 AWT=0.055574953445065176 CR(%)=0.039177277179236046 speed=7.56572187413387 arrived=981 collision_events_per_1000_departed=1.443001443001443
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 54100/100000 (54.1%) episode=55 sim_step=161 SAC_updates=26055 risk_updates=0 elapsed=2060s ETA~1748s
+[progress] 54200/100000 (54.2%) episode=55 sim_step=271 SAC_updates=26105 risk_updates=0 elapsed=2062s ETA~1743s
+[progress] 54300/100000 (54.3%) episode=55 sim_step=375 SAC_updates=26155 risk_updates=0 elapsed=2065s ETA~1738s
+[progress] 54400/100000 (54.4%) episode=55 sim_step=475 SAC_updates=26205 risk_updates=0 elapsed=2069s ETA~1734s
+[progress] 54500/100000 (54.5%) episode=55 sim_step=575 SAC_updates=26255 risk_updates=0 elapsed=2073s ETA~1731s
+[progress] 54600/100000 (54.6%) episode=55 sim_step=675 SAC_updates=26305 risk_updates=0 elapsed=2077s ETA~1727s
+[progress] 54700/100000 (54.7%) episode=55 sim_step=775 SAC_updates=26355 risk_updates=0 elapsed=2082s ETA~1724s
+[progress] 54800/100000 (54.8%) episode=55 sim_step=875 SAC_updates=26405 risk_updates=0 elapsed=2087s ETA~1721s
+[progress] 54900/100000 (54.9%) episode=55 sim_step=975 SAC_updates=26455 risk_updates=0 elapsed=2092s ETA~1719s
+[progress] 55000/100000 (55.0%) episode=55 sim_step=1075 SAC_updates=26505 risk_updates=0 elapsed=2098s ETA~1716s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025116279069767444 AWT=0.09344476744186046 CR(%)=0.05955926146515783 speed=7.448210382195661 arrived=974 collision_events_per_1000_departed=2.1645021645021645
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 55100/100000 (55.1%) episode=56 sim_step=161 SAC_updates=26555 risk_updates=0 elapsed=2100s ETA~1712s
+[progress] 55200/100000 (55.2%) episode=56 sim_step=268 SAC_updates=26605 risk_updates=0 elapsed=2103s ETA~1707s
+[progress] 55300/100000 (55.3%) episode=56 sim_step=373 SAC_updates=26655 risk_updates=0 elapsed=2106s ETA~1702s
+[progress] 55400/100000 (55.4%) episode=56 sim_step=474 SAC_updates=26705 risk_updates=0 elapsed=2110s ETA~1698s
+[progress] 55500/100000 (55.5%) episode=56 sim_step=574 SAC_updates=26755 risk_updates=0 elapsed=2114s ETA~1695s
+[progress] 55600/100000 (55.6%) episode=56 sim_step=674 SAC_updates=26805 risk_updates=0 elapsed=2118s ETA~1691s
+[progress] 55700/100000 (55.7%) episode=56 sim_step=774 SAC_updates=26855 risk_updates=0 elapsed=2123s ETA~1688s
+[progress] 55800/100000 (55.8%) episode=56 sim_step=874 SAC_updates=26905 risk_updates=0 elapsed=2128s ETA~1685s
+[progress] 55900/100000 (55.9%) episode=56 sim_step=974 SAC_updates=26955 risk_updates=0 elapsed=2133s ETA~1682s
+[progress] 56000/100000 (56.0%) episode=56 sim_step=1074 SAC_updates=27005 risk_updates=0 elapsed=2138s ETA~1680s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025779795158286777 AWT=0.08836708566108008 CR(%)=0.057164634146341466 speed=7.5710087503507815 arrived=978 collision_events_per_1000_departed=2.1645021645021645
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 56100/100000 (56.1%) episode=57 sim_step=159 SAC_updates=27055 risk_updates=0 elapsed=2141s ETA~1675s
+[progress] 56200/100000 (56.2%) episode=57 sim_step=265 SAC_updates=27105 risk_updates=0 elapsed=2143s ETA~1670s
+[progress] 56300/100000 (56.3%) episode=57 sim_step=368 SAC_updates=27155 risk_updates=0 elapsed=2146s ETA~1666s
+[progress] 56400/100000 (56.4%) episode=57 sim_step=469 SAC_updates=27205 risk_updates=0 elapsed=2150s ETA~1662s
+[progress] 56500/100000 (56.5%) episode=57 sim_step=569 SAC_updates=27255 risk_updates=0 elapsed=2154s ETA~1658s
+[progress] 56600/100000 (56.6%) episode=57 sim_step=669 SAC_updates=27305 risk_updates=0 elapsed=2158s ETA~1655s
+[progress] 56700/100000 (56.7%) episode=57 sim_step=769 SAC_updates=27355 risk_updates=0 elapsed=2163s ETA~1652s
+[progress] 56800/100000 (56.8%) episode=57 sim_step=869 SAC_updates=27405 risk_updates=0 elapsed=2167s ETA~1649s
+[progress] 56900/100000 (56.9%) episode=57 sim_step=969 SAC_updates=27455 risk_updates=0 elapsed=2173s ETA~1646s
+[progress] 57000/100000 (57.0%) episode=57 sim_step=1069 SAC_updates=27505 risk_updates=0 elapsed=2178s ETA~1643s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026835827876520113 AWT=0.12118510289990646 CR(%)=0.05741626794258373 speed=7.629056911237275 arrived=971 collision_events_per_1000_departed=2.1770682148040637
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 57100/100000 (57.1%) episode=58 sim_step=159 SAC_updates=27555 risk_updates=0 elapsed=2181s ETA~1638s
+[progress] 57200/100000 (57.2%) episode=58 sim_step=264 SAC_updates=27605 risk_updates=0 elapsed=2183s ETA~1633s
+[progress] 57300/100000 (57.3%) episode=58 sim_step=370 SAC_updates=27655 risk_updates=0 elapsed=2186s ETA~1629s
+[progress] 57400/100000 (57.4%) episode=58 sim_step=470 SAC_updates=27705 risk_updates=0 elapsed=2190s ETA~1625s
+[progress] 57500/100000 (57.5%) episode=58 sim_step=570 SAC_updates=27755 risk_updates=0 elapsed=2194s ETA~1621s
+[progress] 57600/100000 (57.6%) episode=58 sim_step=670 SAC_updates=27805 risk_updates=0 elapsed=2198s ETA~1618s
+[progress] 57700/100000 (57.7%) episode=58 sim_step=770 SAC_updates=27855 risk_updates=0 elapsed=2203s ETA~1615s
+[progress] 57800/100000 (57.8%) episode=58 sim_step=870 SAC_updates=27905 risk_updates=0 elapsed=2208s ETA~1612s
+[progress] 57900/100000 (57.9%) episode=58 sim_step=970 SAC_updates=27955 risk_updates=0 elapsed=2212s ETA~1609s
+[progress] 58000/100000 (58.0%) episode=58 sim_step=1070 SAC_updates=28005 risk_updates=0 elapsed=2218s ETA~1606s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026839953271028037 AWT=0.09526869158878505 CR(%)=0.07878668505022651 speed=7.600686255095168 arrived=976 collision_events_per_1000_departed=2.9006526468455403
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 58100/100000 (58.1%) episode=59 sim_step=160 SAC_updates=28055 risk_updates=0 elapsed=2221s ETA~1601s
+[progress] 58200/100000 (58.2%) episode=59 sim_step=268 SAC_updates=28105 risk_updates=0 elapsed=2223s ETA~1597s
+[progress] 58300/100000 (58.3%) episode=59 sim_step=374 SAC_updates=28155 risk_updates=0 elapsed=2226s ETA~1592s
+[progress] 58400/100000 (58.4%) episode=59 sim_step=474 SAC_updates=28205 risk_updates=0 elapsed=2230s ETA~1588s
+[progress] 58500/100000 (58.5%) episode=59 sim_step=574 SAC_updates=28255 risk_updates=0 elapsed=2234s ETA~1585s
+[progress] 58600/100000 (58.6%) episode=59 sim_step=674 SAC_updates=28305 risk_updates=0 elapsed=2238s ETA~1581s
+[progress] 58700/100000 (58.7%) episode=59 sim_step=774 SAC_updates=28355 risk_updates=0 elapsed=2243s ETA~1578s
+[progress] 58800/100000 (58.8%) episode=59 sim_step=874 SAC_updates=28405 risk_updates=0 elapsed=2248s ETA~1575s
+[progress] 58900/100000 (58.9%) episode=59 sim_step=974 SAC_updates=28455 risk_updates=0 elapsed=2253s ETA~1572s
+[progress] 59000/100000 (59.0%) episode=59 sim_step=1074 SAC_updates=28505 risk_updates=0 elapsed=2258s ETA~1569s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.023597532588454376 AWT=0.08250407355679702 CR(%)=0.07908264136022143 speed=7.541324813448757 arrived=978 collision_events_per_1000_departed=2.886002886002886
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 59100/100000 (59.1%) episode=60 sim_step=161 SAC_updates=28555 risk_updates=0 elapsed=2261s ETA~1565s
+[progress] 59200/100000 (59.2%) episode=60 sim_step=270 SAC_updates=28605 risk_updates=0 elapsed=2263s ETA~1560s
+[progress] 59300/100000 (59.3%) episode=60 sim_step=375 SAC_updates=28655 risk_updates=0 elapsed=2267s ETA~1556s
+[progress] 59400/100000 (59.4%) episode=60 sim_step=475 SAC_updates=28705 risk_updates=0 elapsed=2270s ETA~1552s
+[progress] 59500/100000 (59.5%) episode=60 sim_step=575 SAC_updates=28755 risk_updates=0 elapsed=2274s ETA~1548s
+[progress] 59600/100000 (59.6%) episode=60 sim_step=675 SAC_updates=28805 risk_updates=0 elapsed=2279s ETA~1545s
+[progress] 59700/100000 (59.7%) episode=60 sim_step=775 SAC_updates=28855 risk_updates=0 elapsed=2284s ETA~1541s
+[progress] 59800/100000 (59.8%) episode=60 sim_step=875 SAC_updates=28905 risk_updates=0 elapsed=2288s ETA~1538s
+[progress] 59900/100000 (59.9%) episode=60 sim_step=975 SAC_updates=28955 risk_updates=0 elapsed=2294s ETA~1535s
+[progress] 60000/100000 (60.0%) episode=60 sim_step=1075 SAC_updates=29005 risk_updates=0 elapsed=2299s ETA~1533s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024709302325581394 AWT=0.05707848837209303 CR(%)=0.0785237534354142 speed=7.397046306820246 arrived=972 collision_events_per_1000_departed=2.886002886002886
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60100/100000 (60.1%) episode=61 sim_step=160 SAC_updates=29055 risk_updates=0 elapsed=2302s ETA~1528s
+[progress] 60200/100000 (60.2%) episode=61 sim_step=265 SAC_updates=29105 risk_updates=0 elapsed=2304s ETA~1523s
+[progress] 60300/100000 (60.3%) episode=61 sim_step=372 SAC_updates=29155 risk_updates=0 elapsed=2307s ETA~1519s
+[progress] 60400/100000 (60.4%) episode=61 sim_step=476 SAC_updates=29205 risk_updates=0 elapsed=2311s ETA~1515s
+[progress] 60500/100000 (60.5%) episode=61 sim_step=576 SAC_updates=29255 risk_updates=0 elapsed=2315s ETA~1511s
+[progress] 60600/100000 (60.6%) episode=61 sim_step=676 SAC_updates=29305 risk_updates=0 elapsed=2320s ETA~1508s
+[progress] 60700/100000 (60.7%) episode=61 sim_step=776 SAC_updates=29355 risk_updates=0 elapsed=2324s ETA~1505s
+[progress] 60800/100000 (60.8%) episode=61 sim_step=876 SAC_updates=29405 risk_updates=0 elapsed=2329s ETA~1502s
+[progress] 60900/100000 (60.9%) episode=61 sim_step=976 SAC_updates=29455 risk_updates=0 elapsed=2334s ETA~1499s
+[progress] 61000/100000 (61.0%) episode=61 sim_step=1076 SAC_updates=29505 risk_updates=0 elapsed=2339s ETA~1496s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025731877323420076 AWT=0.06909270446096655 CR(%)=0.09654373431164318 speed=7.527913749679479 arrived=978 collision_events_per_1000_departed=3.6075036075036073
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 61100/100000 (61.1%) episode=62 sim_step=159 SAC_updates=29555 risk_updates=0 elapsed=2342s ETA~1491s
+[progress] 61200/100000 (61.2%) episode=62 sim_step=263 SAC_updates=29605 risk_updates=0 elapsed=2345s ETA~1487s
+[progress] 61300/100000 (61.3%) episode=62 sim_step=371 SAC_updates=29655 risk_updates=0 elapsed=2348s ETA~1482s
+[progress] 61400/100000 (61.4%) episode=62 sim_step=471 SAC_updates=29705 risk_updates=0 elapsed=2352s ETA~1478s
+[progress] 61500/100000 (61.5%) episode=62 sim_step=571 SAC_updates=29755 risk_updates=0 elapsed=2356s ETA~1475s
+[progress] 61600/100000 (61.6%) episode=62 sim_step=671 SAC_updates=29805 risk_updates=0 elapsed=2361s ETA~1472s
+[progress] 61700/100000 (61.7%) episode=62 sim_step=771 SAC_updates=29855 risk_updates=0 elapsed=2365s ETA~1468s
+[progress] 61800/100000 (61.8%) episode=62 sim_step=871 SAC_updates=29905 risk_updates=0 elapsed=2370s ETA~1465s
+[progress] 61900/100000 (61.9%) episode=62 sim_step=971 SAC_updates=29955 risk_updates=0 elapsed=2376s ETA~1462s
+[progress] 62000/100000 (62.0%) episode=62 sim_step=1071 SAC_updates=30005 risk_updates=0 elapsed=2381s ETA~1459s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025297619047619048 AWT=0.1401532835356365 CR(%)=0.1218769043266301 speed=7.268722447426407 arrived=962 collision_events_per_1000_departed=4.341534008683068
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 62100/100000 (62.1%) episode=63 sim_step=161 SAC_updates=30055 risk_updates=0 elapsed=2384s ETA~1455s
+[progress] 62200/100000 (62.2%) episode=63 sim_step=270 SAC_updates=30105 risk_updates=0 elapsed=2386s ETA~1450s
+[progress] 62300/100000 (62.3%) episode=63 sim_step=373 SAC_updates=30155 risk_updates=0 elapsed=2389s ETA~1446s
+[progress] 62400/100000 (62.4%) episode=63 sim_step=473 SAC_updates=30205 risk_updates=0 elapsed=2393s ETA~1442s
+[progress] 62500/100000 (62.5%) episode=63 sim_step=573 SAC_updates=30255 risk_updates=0 elapsed=2397s ETA~1438s
+[progress] 62600/100000 (62.6%) episode=63 sim_step=673 SAC_updates=30305 risk_updates=0 elapsed=2401s ETA~1434s
+[progress] 62700/100000 (62.7%) episode=63 sim_step=773 SAC_updates=30355 risk_updates=0 elapsed=2405s ETA~1431s
+[progress] 62800/100000 (62.8%) episode=63 sim_step=873 SAC_updates=30405 risk_updates=0 elapsed=2410s ETA~1428s
+[progress] 62900/100000 (62.9%) episode=63 sim_step=973 SAC_updates=30455 risk_updates=0 elapsed=2415s ETA~1425s
+[progress] 63000/100000 (63.0%) episode=63 sim_step=1073 SAC_updates=30505 risk_updates=0 elapsed=2421s ETA~1422s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02327003727865797 AWT=0.07179054054054054 CR(%)=0.037257824143070044 speed=7.764833417236809 arrived=975 collision_events_per_1000_departed=1.444043321299639
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 63100/100000 (63.1%) episode=64 sim_step=159 SAC_updates=30555 risk_updates=0 elapsed=2423s ETA~1417s
+[progress] 63200/100000 (63.2%) episode=64 sim_step=263 SAC_updates=30605 risk_updates=0 elapsed=2426s ETA~1412s
+[progress] 63300/100000 (63.3%) episode=64 sim_step=368 SAC_updates=30655 risk_updates=0 elapsed=2429s ETA~1408s
+[progress] 63400/100000 (63.4%) episode=64 sim_step=468 SAC_updates=30705 risk_updates=0 elapsed=2432s ETA~1404s
+[progress] 63500/100000 (63.5%) episode=64 sim_step=568 SAC_updates=30755 risk_updates=0 elapsed=2437s ETA~1401s
+[progress] 63600/100000 (63.6%) episode=64 sim_step=668 SAC_updates=30805 risk_updates=0 elapsed=2441s ETA~1397s
+[progress] 63700/100000 (63.7%) episode=64 sim_step=768 SAC_updates=30855 risk_updates=0 elapsed=2446s ETA~1394s
+[progress] 63800/100000 (63.8%) episode=64 sim_step=868 SAC_updates=30905 risk_updates=0 elapsed=2451s ETA~1391s
+[progress] 63900/100000 (63.9%) episode=64 sim_step=968 SAC_updates=30955 risk_updates=0 elapsed=2456s ETA~1388s
+[progress] 64000/100000 (64.0%) episode=64 sim_step=1068 SAC_updates=31005 risk_updates=0 elapsed=2462s ETA~1385s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025602762172284643 AWT=0.109375 CR(%)=0.08240626287597858 speed=7.352300229716002 arrived=960 collision_events_per_1000_departed=2.904865649963689
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 64100/100000 (64.1%) episode=65 sim_step=160 SAC_updates=31055 risk_updates=0 elapsed=2465s ETA~1380s
+[progress] 64200/100000 (64.2%) episode=65 sim_step=263 SAC_updates=31105 risk_updates=0 elapsed=2467s ETA~1376s
+[progress] 64300/100000 (64.3%) episode=65 sim_step=370 SAC_updates=31155 risk_updates=0 elapsed=2470s ETA~1371s
+[progress] 64400/100000 (64.4%) episode=65 sim_step=470 SAC_updates=31205 risk_updates=0 elapsed=2474s ETA~1367s
+[progress] 64500/100000 (64.5%) episode=65 sim_step=570 SAC_updates=31255 risk_updates=0 elapsed=2478s ETA~1364s
+[progress] 64600/100000 (64.6%) episode=65 sim_step=670 SAC_updates=31305 risk_updates=0 elapsed=2482s ETA~1360s
+[progress] 64700/100000 (64.7%) episode=65 sim_step=770 SAC_updates=31355 risk_updates=0 elapsed=2487s ETA~1357s
+[progress] 64800/100000 (64.8%) episode=65 sim_step=870 SAC_updates=31405 risk_updates=0 elapsed=2491s ETA~1353s
+[progress] 64900/100000 (64.9%) episode=65 sim_step=970 SAC_updates=31455 risk_updates=0 elapsed=2496s ETA~1350s
+[progress] 65000/100000 (65.0%) episode=65 sim_step=1070 SAC_updates=31505 risk_updates=0 elapsed=2502s ETA~1347s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02526285046728972 AWT=0.0863463785046729 CR(%)=0.07704160246533127 speed=7.563481426805826 arrived=970 collision_events_per_1000_departed=2.898550724637681
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 65100/100000 (65.1%) episode=66 sim_step=159 SAC_updates=31555 risk_updates=0 elapsed=2505s ETA~1343s
+[progress] 65200/100000 (65.2%) episode=66 sim_step=262 SAC_updates=31605 risk_updates=0 elapsed=2507s ETA~1338s
+[progress] 65300/100000 (65.3%) episode=66 sim_step=369 SAC_updates=31655 risk_updates=0 elapsed=2510s ETA~1334s
+[progress] 65400/100000 (65.4%) episode=66 sim_step=469 SAC_updates=31705 risk_updates=0 elapsed=2514s ETA~1330s
+[progress] 65500/100000 (65.5%) episode=66 sim_step=569 SAC_updates=31755 risk_updates=0 elapsed=2518s ETA~1326s
+[progress] 65600/100000 (65.6%) episode=66 sim_step=669 SAC_updates=31805 risk_updates=0 elapsed=2522s ETA~1323s
+[progress] 65700/100000 (65.7%) episode=66 sim_step=769 SAC_updates=31855 risk_updates=0 elapsed=2527s ETA~1319s
+[progress] 65800/100000 (65.8%) episode=66 sim_step=869 SAC_updates=31905 risk_updates=0 elapsed=2532s ETA~1316s
+[progress] 65900/100000 (65.9%) episode=66 sim_step=969 SAC_updates=31955 risk_updates=0 elapsed=2537s ETA~1313s
+[progress] 66000/100000 (66.0%) episode=66 sim_step=1069 SAC_updates=32005 risk_updates=0 elapsed=2542s ETA~1310s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026163470533208607 AWT=0.06459989865918303 CR(%)=0.04006410256410257 speed=7.537684290371278 arrived=966 collision_events_per_1000_departed=1.4513788098693758
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 66100/100000 (66.1%) episode=67 sim_step=159 SAC_updates=32055 risk_updates=0 elapsed=2545s ETA~1305s
+[progress] 66200/100000 (66.2%) episode=67 sim_step=265 SAC_updates=32105 risk_updates=0 elapsed=2547s ETA~1301s
+[progress] 66300/100000 (66.3%) episode=67 sim_step=368 SAC_updates=32155 risk_updates=0 elapsed=2550s ETA~1296s
+[progress] 66400/100000 (66.4%) episode=67 sim_step=468 SAC_updates=32205 risk_updates=0 elapsed=2554s ETA~1292s
+[progress] 66500/100000 (66.5%) episode=67 sim_step=568 SAC_updates=32255 risk_updates=0 elapsed=2558s ETA~1288s
+[progress] 66600/100000 (66.6%) episode=67 sim_step=668 SAC_updates=32305 risk_updates=0 elapsed=2562s ETA~1285s
+[progress] 66700/100000 (66.7%) episode=67 sim_step=768 SAC_updates=32355 risk_updates=0 elapsed=2567s ETA~1282s
+[progress] 66800/100000 (66.8%) episode=67 sim_step=868 SAC_updates=32405 risk_updates=0 elapsed=2572s ETA~1278s
+[progress] 66900/100000 (66.9%) episode=67 sim_step=968 SAC_updates=32455 risk_updates=0 elapsed=2577s ETA~1275s
+[progress] 67000/100000 (67.0%) episode=67 sim_step=1068 SAC_updates=32505 risk_updates=0 elapsed=2582s ETA~1272s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02566128277153558 AWT=0.05407303370786517 CR(%)=0.07791195948578107 speed=7.666451001509442 arrived=973 collision_events_per_1000_departed=2.904865649963689
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 67100/100000 (67.1%) episode=68 sim_step=162 SAC_updates=32555 risk_updates=0 elapsed=2585s ETA~1267s
+[progress] 67200/100000 (67.2%) episode=68 sim_step=266 SAC_updates=32605 risk_updates=0 elapsed=2587s ETA~1263s
+[progress] 67300/100000 (67.3%) episode=68 sim_step=366 SAC_updates=32655 risk_updates=0 elapsed=2590s ETA~1259s
+[progress] 67400/100000 (67.4%) episode=68 sim_step=466 SAC_updates=32705 risk_updates=0 elapsed=2594s ETA~1255s
+[progress] 67500/100000 (67.5%) episode=68 sim_step=566 SAC_updates=32755 risk_updates=0 elapsed=2598s ETA~1251s
+[progress] 67600/100000 (67.6%) episode=68 sim_step=666 SAC_updates=32805 risk_updates=0 elapsed=2603s ETA~1247s
+[progress] 67700/100000 (67.7%) episode=68 sim_step=766 SAC_updates=32855 risk_updates=0 elapsed=2607s ETA~1244s
+[progress] 67800/100000 (67.8%) episode=68 sim_step=866 SAC_updates=32905 risk_updates=0 elapsed=2612s ETA~1241s
+[progress] 67900/100000 (67.9%) episode=68 sim_step=966 SAC_updates=32955 risk_updates=0 elapsed=2618s ETA~1238s
+[progress] 68000/100000 (68.0%) episode=68 sim_step=1066 SAC_updates=33005 risk_updates=0 elapsed=2623s ETA~1235s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.029520403377110694 AWT=0.19833196529080677 CR(%)=0.040217172732756885 speed=7.413328752757667 arrived=960 collision_events_per_1000_departed=1.4566642388929352
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 68100/100000 (68.1%) episode=69 sim_step=161 SAC_updates=33055 risk_updates=0 elapsed=2626s ETA~1230s
+[progress] 68200/100000 (68.2%) episode=69 sim_step=270 SAC_updates=33105 risk_updates=0 elapsed=2629s ETA~1226s
+[progress] 68300/100000 (68.3%) episode=69 sim_step=374 SAC_updates=33155 risk_updates=0 elapsed=2632s ETA~1222s
+[progress] 68400/100000 (68.4%) episode=69 sim_step=474 SAC_updates=33205 risk_updates=0 elapsed=2636s ETA~1218s
+[progress] 68500/100000 (68.5%) episode=69 sim_step=574 SAC_updates=33255 risk_updates=0 elapsed=2640s ETA~1214s
+[progress] 68600/100000 (68.6%) episode=69 sim_step=674 SAC_updates=33305 risk_updates=0 elapsed=2644s ETA~1210s
+[progress] 68700/100000 (68.7%) episode=69 sim_step=774 SAC_updates=33355 risk_updates=0 elapsed=2649s ETA~1207s
+[progress] 68800/100000 (68.8%) episode=69 sim_step=874 SAC_updates=33405 risk_updates=0 elapsed=2654s ETA~1204s
+[progress] 68900/100000 (68.9%) episode=69 sim_step=974 SAC_updates=33455 risk_updates=0 elapsed=2659s ETA~1200s
+[progress] 69000/100000 (69.0%) episode=69 sim_step=1074 SAC_updates=33505 risk_updates=0 elapsed=2665s ETA~1197s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.023888500931098698 AWT=0.10518505586592179 CR(%)=0.06180469715698393 speed=7.32897901305078 arrived=966 collision_events_per_1000_departed=2.1645021645021645
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 69100/100000 (69.1%) episode=70 sim_step=159 SAC_updates=33555 risk_updates=0 elapsed=2667s ETA~1193s
+[progress] 69200/100000 (69.2%) episode=70 sim_step=264 SAC_updates=33605 risk_updates=0 elapsed=2670s ETA~1188s
+[progress] 69300/100000 (69.3%) episode=70 sim_step=370 SAC_updates=33655 risk_updates=0 elapsed=2673s ETA~1184s
+[progress] 69400/100000 (69.4%) episode=70 sim_step=470 SAC_updates=33705 risk_updates=0 elapsed=2677s ETA~1180s
+[progress] 69500/100000 (69.5%) episode=70 sim_step=570 SAC_updates=33755 risk_updates=0 elapsed=2681s ETA~1176s
+[progress] 69600/100000 (69.6%) episode=70 sim_step=670 SAC_updates=33805 risk_updates=0 elapsed=2685s ETA~1173s
+[progress] 69700/100000 (69.7%) episode=70 sim_step=770 SAC_updates=33855 risk_updates=0 elapsed=2690s ETA~1169s
+[progress] 69800/100000 (69.8%) episode=70 sim_step=870 SAC_updates=33905 risk_updates=0 elapsed=2695s ETA~1166s
+[progress] 69900/100000 (69.9%) episode=70 sim_step=970 SAC_updates=33955 risk_updates=0 elapsed=2701s ETA~1163s
+[progress] 70000/100000 (70.0%) episode=70 sim_step=1070 SAC_updates=34005 risk_updates=0 elapsed=2707s ETA~1160s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02727803738317757 AWT=0.15381133177570094 CR(%)=0.0814663951120163 speed=7.1619509808098085 arrived=928 collision_events_per_1000_departed=2.896451846488052
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 70100/100000 (70.1%) episode=71 sim_step=156 SAC_updates=34055 risk_updates=0 elapsed=2710s ETA~1156s
+[progress] 70200/100000 (70.2%) episode=71 sim_step=259 SAC_updates=34105 risk_updates=0 elapsed=2712s ETA~1151s
+[progress] 70300/100000 (70.3%) episode=71 sim_step=366 SAC_updates=34155 risk_updates=0 elapsed=2715s ETA~1147s
+[progress] 70400/100000 (70.4%) episode=71 sim_step=466 SAC_updates=34205 risk_updates=0 elapsed=2719s ETA~1143s
+[progress] 70500/100000 (70.5%) episode=71 sim_step=566 SAC_updates=34255 risk_updates=0 elapsed=2723s ETA~1139s
+[progress] 70600/100000 (70.6%) episode=71 sim_step=666 SAC_updates=34305 risk_updates=0 elapsed=2728s ETA~1136s
+[progress] 70700/100000 (70.7%) episode=71 sim_step=766 SAC_updates=34355 risk_updates=0 elapsed=2732s ETA~1132s
+[progress] 70800/100000 (70.8%) episode=71 sim_step=866 SAC_updates=34405 risk_updates=0 elapsed=2737s ETA~1129s
+[progress] 70900/100000 (70.9%) episode=71 sim_step=966 SAC_updates=34455 risk_updates=0 elapsed=2742s ETA~1126s
+[progress] 71000/100000 (71.0%) episode=71 sim_step=1066 SAC_updates=34505 risk_updates=0 elapsed=2748s ETA~1122s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026325046904315197 AWT=0.11377227954971858 CR(%)=0.06061830672863205 speed=7.447972731183609 arrived=965 collision_events_per_1000_departed=2.184996358339403
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 71100/100000 (71.1%) episode=72 sim_step=159 SAC_updates=34555 risk_updates=0 elapsed=2750s ETA~1118s
+[progress] 71200/100000 (71.2%) episode=72 sim_step=261 SAC_updates=34605 risk_updates=0 elapsed=2753s ETA~1113s
+[progress] 71300/100000 (71.3%) episode=72 sim_step=366 SAC_updates=34655 risk_updates=0 elapsed=2756s ETA~1109s
+[progress] 71400/100000 (71.4%) episode=72 sim_step=466 SAC_updates=34705 risk_updates=0 elapsed=2759s ETA~1105s
+[progress] 71500/100000 (71.5%) episode=72 sim_step=566 SAC_updates=34755 risk_updates=0 elapsed=2763s ETA~1101s
+[progress] 71600/100000 (71.6%) episode=72 sim_step=666 SAC_updates=34805 risk_updates=0 elapsed=2768s ETA~1098s
+[progress] 71700/100000 (71.7%) episode=72 sim_step=766 SAC_updates=34855 risk_updates=0 elapsed=2772s ETA~1094s
+[progress] 71800/100000 (71.8%) episode=72 sim_step=866 SAC_updates=34905 risk_updates=0 elapsed=2777s ETA~1091s
+[progress] 71900/100000 (71.9%) episode=72 sim_step=966 SAC_updates=34955 risk_updates=0 elapsed=2782s ETA~1087s
+[progress] 72000/100000 (72.0%) episode=72 sim_step=1066 SAC_updates=35005 risk_updates=0 elapsed=2788s ETA~1084s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.023569418386491556 AWT=0.08829737335834897 CR(%)=0.02030456852791878 speed=7.474127556659724 arrived=964 collision_events_per_1000_departed=0.7283321194464676
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 72100/100000 (72.1%) episode=73 sim_step=160 SAC_updates=35055 risk_updates=0 elapsed=2791s ETA~1080s
+[progress] 72200/100000 (72.2%) episode=73 sim_step=268 SAC_updates=35105 risk_updates=0 elapsed=2793s ETA~1075s
+[progress] 72300/100000 (72.3%) episode=73 sim_step=370 SAC_updates=35155 risk_updates=0 elapsed=2796s ETA~1071s
+[progress] 72400/100000 (72.4%) episode=73 sim_step=470 SAC_updates=35205 risk_updates=0 elapsed=2800s ETA~1067s
+[progress] 72500/100000 (72.5%) episode=73 sim_step=570 SAC_updates=35255 risk_updates=0 elapsed=2804s ETA~1064s
+[progress] 72600/100000 (72.6%) episode=73 sim_step=670 SAC_updates=35305 risk_updates=0 elapsed=2809s ETA~1060s
+[progress] 72700/100000 (72.7%) episode=73 sim_step=770 SAC_updates=35355 risk_updates=0 elapsed=2814s ETA~1057s
+[progress] 72800/100000 (72.8%) episode=73 sim_step=870 SAC_updates=35405 risk_updates=0 elapsed=2819s ETA~1053s
+[progress] 72900/100000 (72.9%) episode=73 sim_step=970 SAC_updates=35455 risk_updates=0 elapsed=2824s ETA~1050s
+[progress] 73000/100000 (73.0%) episode=73 sim_step=1070 SAC_updates=35505 risk_updates=0 elapsed=2829s ETA~1046s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.04424649532710281 AWT=0.21084988317757006 CR(%)=0.0968054211035818 speed=7.48103425879521 arrived=972 collision_events_per_1000_departed=3.6231884057971016
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 73100/100000 (73.1%) episode=74 sim_step=161 SAC_updates=35555 risk_updates=0 elapsed=2832s ETA~1042s
+[progress] 73200/100000 (73.2%) episode=74 sim_step=266 SAC_updates=35605 risk_updates=0 elapsed=2834s ETA~1038s
+[progress] 73300/100000 (73.3%) episode=74 sim_step=366 SAC_updates=35655 risk_updates=0 elapsed=2837s ETA~1033s
+[progress] 73400/100000 (73.4%) episode=74 sim_step=466 SAC_updates=35705 risk_updates=0 elapsed=2841s ETA~1029s
+[progress] 73500/100000 (73.5%) episode=74 sim_step=566 SAC_updates=35755 risk_updates=0 elapsed=2845s ETA~1026s
+[progress] 73600/100000 (73.6%) episode=74 sim_step=666 SAC_updates=35805 risk_updates=0 elapsed=2850s ETA~1022s
+[progress] 73700/100000 (73.7%) episode=74 sim_step=766 SAC_updates=35855 risk_updates=0 elapsed=2854s ETA~1019s
+[progress] 73800/100000 (73.8%) episode=74 sim_step=866 SAC_updates=35905 risk_updates=0 elapsed=2859s ETA~1015s
+[progress] 73900/100000 (73.9%) episode=74 sim_step=966 SAC_updates=35955 risk_updates=0 elapsed=2864s ETA~1012s
+[progress] 74000/100000 (74.0%) episode=74 sim_step=1066 SAC_updates=36005 risk_updates=0 elapsed=2870s ETA~1008s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.027057926829268292 AWT=0.1265683630393996 CR(%)=0.06042296072507553 speed=7.42268221423705 arrived=963 collision_events_per_1000_departed=2.184996358339403
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 74100/100000 (74.1%) episode=75 sim_step=160 SAC_updates=36055 risk_updates=0 elapsed=2872s ETA~1004s
+[progress] 74200/100000 (74.2%) episode=75 sim_step=261 SAC_updates=36105 risk_updates=0 elapsed=2875s ETA~1000s
+[progress] 74300/100000 (74.3%) episode=75 sim_step=361 SAC_updates=36155 risk_updates=0 elapsed=2878s ETA~995s
+[progress] 74400/100000 (74.4%) episode=75 sim_step=461 SAC_updates=36205 risk_updates=0 elapsed=2881s ETA~991s
+[progress] 74500/100000 (74.5%) episode=75 sim_step=561 SAC_updates=36255 risk_updates=0 elapsed=2885s ETA~988s
+[progress] 74600/100000 (74.6%) episode=75 sim_step=661 SAC_updates=36305 risk_updates=0 elapsed=2890s ETA~984s
+[progress] 74700/100000 (74.7%) episode=75 sim_step=761 SAC_updates=36355 risk_updates=0 elapsed=2894s ETA~980s
+[progress] 74800/100000 (74.8%) episode=75 sim_step=861 SAC_updates=36405 risk_updates=0 elapsed=2899s ETA~977s
+[progress] 74900/100000 (74.9%) episode=75 sim_step=961 SAC_updates=36455 risk_updates=0 elapsed=2904s ETA~973s
+[progress] 75000/100000 (75.0%) episode=75 sim_step=1061 SAC_updates=36505 risk_updates=0 elapsed=2909s ETA~970s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02424010367577757 AWT=0.05852379830348728 CR(%)=0.09742790335151988 speed=7.650508565603446 arrived=973 collision_events_per_1000_departed=3.6576444769568397
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 75100/100000 (75.1%) episode=76 sim_step=161 SAC_updates=36555 risk_updates=0 elapsed=2912s ETA~965s
+[progress] 75200/100000 (75.2%) episode=76 sim_step=268 SAC_updates=36605 risk_updates=0 elapsed=2914s ETA~961s
+[progress] 75300/100000 (75.3%) episode=76 sim_step=368 SAC_updates=36655 risk_updates=0 elapsed=2917s ETA~957s
+[progress] 75400/100000 (75.4%) episode=76 sim_step=468 SAC_updates=36705 risk_updates=0 elapsed=2921s ETA~953s
+[progress] 75500/100000 (75.5%) episode=76 sim_step=568 SAC_updates=36755 risk_updates=0 elapsed=2925s ETA~949s
+[progress] 75600/100000 (75.6%) episode=76 sim_step=668 SAC_updates=36805 risk_updates=0 elapsed=2929s ETA~945s
+[progress] 75700/100000 (75.7%) episode=76 sim_step=768 SAC_updates=36855 risk_updates=0 elapsed=2934s ETA~942s
+[progress] 75800/100000 (75.8%) episode=76 sim_step=868 SAC_updates=36905 risk_updates=0 elapsed=2939s ETA~938s
+[progress] 75900/100000 (75.9%) episode=76 sim_step=968 SAC_updates=36955 risk_updates=0 elapsed=2944s ETA~935s
+[progress] 76000/100000 (76.0%) episode=76 sim_step=1068 SAC_updates=37005 risk_updates=0 elapsed=2950s ETA~932s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024929775280898875 AWT=0.13393902153558052 CR(%)=0.09861932938856016 speed=7.482676569962507 arrived=957 collision_events_per_1000_departed=3.633720930232558
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 76100/100000 (76.1%) episode=77 sim_step=160 SAC_updates=37055 risk_updates=0 elapsed=2953s ETA~927s
+[progress] 76200/100000 (76.2%) episode=77 sim_step=264 SAC_updates=37105 risk_updates=0 elapsed=2955s ETA~923s
+[progress] 76300/100000 (76.3%) episode=77 sim_step=364 SAC_updates=37155 risk_updates=0 elapsed=2958s ETA~919s
+[progress] 76400/100000 (76.4%) episode=77 sim_step=464 SAC_updates=37205 risk_updates=0 elapsed=2962s ETA~915s
+[progress] 76500/100000 (76.5%) episode=77 sim_step=564 SAC_updates=37255 risk_updates=0 elapsed=2966s ETA~911s
+[progress] 76600/100000 (76.6%) episode=77 sim_step=664 SAC_updates=37305 risk_updates=0 elapsed=2970s ETA~907s
+[progress] 76700/100000 (76.7%) episode=77 sim_step=764 SAC_updates=37355 risk_updates=0 elapsed=2975s ETA~904s
+[progress] 76800/100000 (76.8%) episode=77 sim_step=864 SAC_updates=37405 risk_updates=0 elapsed=2980s ETA~900s
+[progress] 76900/100000 (76.9%) episode=77 sim_step=964 SAC_updates=37455 risk_updates=0 elapsed=2985s ETA~897s
+[progress] 77000/100000 (77.0%) episode=77 sim_step=1064 SAC_updates=37505 risk_updates=0 elapsed=2990s ETA~893s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.03204299812030075 AWT=0.12079025689223055 CR(%)=0.05985634477254589 speed=7.498923844365961 arrived=963 collision_events_per_1000_departed=2.18978102189781
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 77100/100000 (77.1%) episode=78 sim_step=161 SAC_updates=37555 risk_updates=0 elapsed=2993s ETA~889s
+[progress] 77200/100000 (77.2%) episode=78 sim_step=268 SAC_updates=37605 risk_updates=0 elapsed=2996s ETA~885s
+[progress] 77300/100000 (77.3%) episode=78 sim_step=373 SAC_updates=37655 risk_updates=0 elapsed=2999s ETA~881s
+[progress] 77400/100000 (77.4%) episode=78 sim_step=473 SAC_updates=37705 risk_updates=0 elapsed=3002s ETA~877s
+[progress] 77500/100000 (77.5%) episode=78 sim_step=573 SAC_updates=37755 risk_updates=0 elapsed=3007s ETA~873s
+[progress] 77600/100000 (77.6%) episode=78 sim_step=673 SAC_updates=37805 risk_updates=0 elapsed=3012s ETA~869s
+[progress] 77700/100000 (77.7%) episode=78 sim_step=773 SAC_updates=37855 risk_updates=0 elapsed=3017s ETA~866s
+[progress] 77800/100000 (77.8%) episode=78 sim_step=873 SAC_updates=37905 risk_updates=0 elapsed=3022s ETA~862s
+[progress] 77900/100000 (77.9%) episode=78 sim_step=973 SAC_updates=37955 risk_updates=0 elapsed=3028s ETA~859s
+[progress] 78000/100000 (78.0%) episode=78 sim_step=1073 SAC_updates=38005 risk_updates=0 elapsed=3034s ETA~856s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02586206896551724 AWT=0.20214934762348555 CR(%)=0.020794343938448742 speed=7.019795082232871 arrived=931 collision_events_per_1000_departed=0.7220216606498195
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 78100/100000 (78.1%) episode=79 sim_step=160 SAC_updates=38055 risk_updates=0 elapsed=3037s ETA~851s
+[progress] 78200/100000 (78.2%) episode=79 sim_step=268 SAC_updates=38105 risk_updates=0 elapsed=3039s ETA~847s
+[progress] 78300/100000 (78.3%) episode=79 sim_step=368 SAC_updates=38155 risk_updates=0 elapsed=3042s ETA~843s
+[progress] 78400/100000 (78.4%) episode=79 sim_step=468 SAC_updates=38205 risk_updates=0 elapsed=3045s ETA~839s
+[progress] 78500/100000 (78.5%) episode=79 sim_step=568 SAC_updates=38255 risk_updates=0 elapsed=3049s ETA~835s
+[progress] 78600/100000 (78.6%) episode=79 sim_step=668 SAC_updates=38305 risk_updates=0 elapsed=3054s ETA~831s
+[progress] 78700/100000 (78.7%) episode=79 sim_step=768 SAC_updates=38355 risk_updates=0 elapsed=3058s ETA~828s
+[progress] 78800/100000 (78.8%) episode=79 sim_step=868 SAC_updates=38405 risk_updates=0 elapsed=3063s ETA~824s
+[progress] 78900/100000 (78.9%) episode=79 sim_step=968 SAC_updates=38455 risk_updates=0 elapsed=3068s ETA~821s
+[progress] 79000/100000 (79.0%) episode=79 sim_step=1068 SAC_updates=38505 risk_updates=0 elapsed=3074s ETA~817s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02308637640449438 AWT=0.06903967696629214 CR(%)=0.039510075069142635 speed=7.578771622598508 arrived=968 collision_events_per_1000_departed=2.178649237472767
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 79100/100000 (79.1%) episode=80 sim_step=159 SAC_updates=38555 risk_updates=0 elapsed=3077s ETA~813s
+[progress] 79200/100000 (79.2%) episode=80 sim_step=262 SAC_updates=38605 risk_updates=0 elapsed=3079s ETA~809s
+[progress] 79300/100000 (79.3%) episode=80 sim_step=364 SAC_updates=38655 risk_updates=0 elapsed=3082s ETA~804s
+[progress] 79400/100000 (79.4%) episode=80 sim_step=464 SAC_updates=38705 risk_updates=0 elapsed=3086s ETA~801s
+[progress] 79500/100000 (79.5%) episode=80 sim_step=564 SAC_updates=38755 risk_updates=0 elapsed=3090s ETA~797s
+[progress] 79600/100000 (79.6%) episode=80 sim_step=664 SAC_updates=38805 risk_updates=0 elapsed=3094s ETA~793s
+[progress] 79700/100000 (79.7%) episode=80 sim_step=764 SAC_updates=38855 risk_updates=0 elapsed=3099s ETA~789s
+[progress] 79800/100000 (79.8%) episode=80 sim_step=864 SAC_updates=38905 risk_updates=0 elapsed=3104s ETA~786s
+[progress] 79900/100000 (79.9%) episode=80 sim_step=964 SAC_updates=38955 risk_updates=0 elapsed=3109s ETA~782s
+[progress] 80000/100000 (80.0%) episode=80 sim_step=1064 SAC_updates=39005 risk_updates=0 elapsed=3114s ETA~778s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026198308270676693 AWT=0.0844983552631579 CR(%)=0.06105006105006105 speed=7.485457494407253 arrived=965 collision_events_per_1000_departed=2.18978102189781
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 80100/100000 (80.1%) episode=81 sim_step=159 SAC_updates=39055 risk_updates=0 elapsed=3117s ETA~774s
+[progress] 80200/100000 (80.2%) episode=81 sim_step=262 SAC_updates=39105 risk_updates=0 elapsed=3119s ETA~770s
+[progress] 80300/100000 (80.3%) episode=81 sim_step=368 SAC_updates=39155 risk_updates=0 elapsed=3122s ETA~766s
+[progress] 80400/100000 (80.4%) episode=81 sim_step=468 SAC_updates=39205 risk_updates=0 elapsed=3126s ETA~762s
+[progress] 80500/100000 (80.5%) episode=81 sim_step=568 SAC_updates=39255 risk_updates=0 elapsed=3130s ETA~758s
+[progress] 80600/100000 (80.6%) episode=81 sim_step=668 SAC_updates=39305 risk_updates=0 elapsed=3134s ETA~754s
+[progress] 80700/100000 (80.7%) episode=81 sim_step=768 SAC_updates=39355 risk_updates=0 elapsed=3139s ETA~751s
+[progress] 80800/100000 (80.8%) episode=81 sim_step=868 SAC_updates=39405 risk_updates=0 elapsed=3143s ETA~747s
+[progress] 80900/100000 (80.9%) episode=81 sim_step=968 SAC_updates=39455 risk_updates=0 elapsed=3148s ETA~743s
+[progress] 81000/100000 (81.0%) episode=81 sim_step=1068 SAC_updates=39505 risk_updates=0 elapsed=3153s ETA~740s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024286048689138577 AWT=0.075374531835206 CR(%)=0.11507479861910241 speed=7.772096351862177 arrived=987 collision_events_per_1000_departed=4.357298474945534
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 81100/100000 (81.1%) episode=82 sim_step=160 SAC_updates=39555 risk_updates=0 elapsed=3156s ETA~735s
+[progress] 81200/100000 (81.2%) episode=82 sim_step=266 SAC_updates=39605 risk_updates=0 elapsed=3158s ETA~731s
+[progress] 81300/100000 (81.3%) episode=82 sim_step=366 SAC_updates=39655 risk_updates=0 elapsed=3161s ETA~727s
+[progress] 81400/100000 (81.4%) episode=82 sim_step=466 SAC_updates=39705 risk_updates=0 elapsed=3165s ETA~723s
+[progress] 81500/100000 (81.5%) episode=82 sim_step=566 SAC_updates=39755 risk_updates=0 elapsed=3169s ETA~719s
+[progress] 81600/100000 (81.6%) episode=82 sim_step=666 SAC_updates=39805 risk_updates=0 elapsed=3173s ETA~715s
+[progress] 81700/100000 (81.7%) episode=82 sim_step=766 SAC_updates=39855 risk_updates=0 elapsed=3178s ETA~712s
+[progress] 81800/100000 (81.8%) episode=82 sim_step=866 SAC_updates=39905 risk_updates=0 elapsed=3182s ETA~708s
+[progress] 81900/100000 (81.9%) episode=82 sim_step=966 SAC_updates=39955 risk_updates=0 elapsed=3187s ETA~704s
+[progress] 82000/100000 (82.0%) episode=82 sim_step=1066 SAC_updates=40005 risk_updates=0 elapsed=3193s ETA~701s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.025943949343339587 AWT=0.05855710600375234 CR(%)=0.07830853563038372 speed=7.634649638904994 arrived=968 collision_events_per_1000_departed=2.9133284777858703
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 82100/100000 (82.1%) episode=83 sim_step=160 SAC_updates=40055 risk_updates=0 elapsed=3196s ETA~697s
+[progress] 82200/100000 (82.2%) episode=83 sim_step=264 SAC_updates=40105 risk_updates=0 elapsed=3198s ETA~693s
+[progress] 82300/100000 (82.3%) episode=83 sim_step=372 SAC_updates=40155 risk_updates=0 elapsed=3201s ETA~688s
+[progress] 82400/100000 (82.4%) episode=83 sim_step=472 SAC_updates=40205 risk_updates=0 elapsed=3205s ETA~685s
+[progress] 82500/100000 (82.5%) episode=83 sim_step=572 SAC_updates=40255 risk_updates=0 elapsed=3209s ETA~681s
+[progress] 82600/100000 (82.6%) episode=83 sim_step=672 SAC_updates=40305 risk_updates=0 elapsed=3213s ETA~677s
+[progress] 82700/100000 (82.7%) episode=83 sim_step=772 SAC_updates=40355 risk_updates=0 elapsed=3218s ETA~673s
+[progress] 82800/100000 (82.8%) episode=83 sim_step=872 SAC_updates=40405 risk_updates=0 elapsed=3223s ETA~670s
+[progress] 82900/100000 (82.9%) episode=83 sim_step=972 SAC_updates=40455 risk_updates=0 elapsed=3228s ETA~666s
+[progress] 83000/100000 (83.0%) episode=83 sim_step=1072 SAC_updates=40505 risk_updates=0 elapsed=3234s ETA~662s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024836753731343284 AWT=0.07633220615671642 CR(%)=0.05937067088858104 speed=7.499329301710326 arrived=970 collision_events_per_1000_departed=2.167630057803468
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 83100/100000 (83.1%) episode=84 sim_step=160 SAC_updates=40555 risk_updates=0 elapsed=3236s ETA~658s
+[progress] 83200/100000 (83.2%) episode=84 sim_step=268 SAC_updates=40605 risk_updates=0 elapsed=3239s ETA~654s
+[progress] 83300/100000 (83.3%) episode=84 sim_step=372 SAC_updates=40655 risk_updates=0 elapsed=3242s ETA~650s
+[progress] 83400/100000 (83.4%) episode=84 sim_step=472 SAC_updates=40705 risk_updates=0 elapsed=3246s ETA~646s
+[progress] 83500/100000 (83.5%) episode=84 sim_step=572 SAC_updates=40755 risk_updates=0 elapsed=3250s ETA~642s
+[progress] 83600/100000 (83.6%) episode=84 sim_step=672 SAC_updates=40805 risk_updates=0 elapsed=3254s ETA~638s
+[progress] 83700/100000 (83.7%) episode=84 sim_step=772 SAC_updates=40855 risk_updates=0 elapsed=3259s ETA~635s
+[progress] 83800/100000 (83.8%) episode=84 sim_step=872 SAC_updates=40905 risk_updates=0 elapsed=3264s ETA~631s
+[progress] 83900/100000 (83.9%) episode=84 sim_step=972 SAC_updates=40955 risk_updates=0 elapsed=3269s ETA~627s
+[progress] 84000/100000 (84.0%) episode=84 sim_step=1072 SAC_updates=41005 risk_updates=0 elapsed=3274s ETA~624s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024399486940298507 AWT=0.08851737406716417 CR(%)=0.06061830672863205 speed=7.479514563363618 arrived=977 collision_events_per_1000_departed=2.167630057803468
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 84100/100000 (84.1%) episode=85 sim_step=163 SAC_updates=41055 risk_updates=0 elapsed=3277s ETA~620s
+[progress] 84200/100000 (84.2%) episode=85 sim_step=272 SAC_updates=41105 risk_updates=0 elapsed=3280s ETA~615s
+[progress] 84300/100000 (84.3%) episode=85 sim_step=376 SAC_updates=41155 risk_updates=0 elapsed=3283s ETA~611s
+[progress] 84400/100000 (84.4%) episode=85 sim_step=478 SAC_updates=41205 risk_updates=0 elapsed=3286s ETA~607s
+[progress] 84500/100000 (84.5%) episode=85 sim_step=578 SAC_updates=41255 risk_updates=0 elapsed=3290s ETA~604s
+[progress] 84600/100000 (84.6%) episode=85 sim_step=678 SAC_updates=41305 risk_updates=0 elapsed=3295s ETA~600s
+[progress] 84700/100000 (84.7%) episode=85 sim_step=778 SAC_updates=41355 risk_updates=0 elapsed=3300s ETA~596s
+[progress] 84800/100000 (84.8%) episode=85 sim_step=878 SAC_updates=41405 risk_updates=0 elapsed=3305s ETA~592s
+[progress] 84900/100000 (84.9%) episode=85 sim_step=978 SAC_updates=41455 risk_updates=0 elapsed=3310s ETA~589s
+[progress] 85000/100000 (85.0%) episode=85 sim_step=1078 SAC_updates=41505 risk_updates=0 elapsed=3316s ETA~585s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02707560296846011 AWT=0.12639146567717996 CR(%)=0.09606147934678194 speed=7.584401321023958 arrived=977 collision_events_per_1000_departed=3.597122302158273
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 85100/100000 (85.1%) episode=86 sim_step=163 SAC_updates=41555 risk_updates=0 elapsed=3318s ETA~581s
+[progress] 85200/100000 (85.2%) episode=86 sim_step=268 SAC_updates=41605 risk_updates=0 elapsed=3321s ETA~577s
+[progress] 85300/100000 (85.3%) episode=86 sim_step=368 SAC_updates=41655 risk_updates=0 elapsed=3324s ETA~573s
+[progress] 85400/100000 (85.4%) episode=86 sim_step=469 SAC_updates=41705 risk_updates=0 elapsed=3327s ETA~569s
+[progress] 85500/100000 (85.5%) episode=86 sim_step=569 SAC_updates=41755 risk_updates=0 elapsed=3331s ETA~565s
+[progress] 85600/100000 (85.6%) episode=86 sim_step=669 SAC_updates=41805 risk_updates=0 elapsed=3336s ETA~561s
+[progress] 85700/100000 (85.7%) episode=86 sim_step=769 SAC_updates=41855 risk_updates=0 elapsed=3340s ETA~557s
+[progress] 85800/100000 (85.8%) episode=86 sim_step=869 SAC_updates=41905 risk_updates=0 elapsed=3345s ETA~554s
+[progress] 85900/100000 (85.9%) episode=86 sim_step=969 SAC_updates=41955 risk_updates=0 elapsed=3350s ETA~550s
+[progress] 86000/100000 (86.0%) episode=86 sim_step=1069 SAC_updates=42005 risk_updates=0 elapsed=3356s ETA~546s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024555659494855005 AWT=0.07789113657623947 CR(%)=0.03943217665615142 speed=7.564238486894444 arrived=960 collision_events_per_1000_departed=1.4513788098693758
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 86100/100000 (86.1%) episode=87 sim_step=162 SAC_updates=42055 risk_updates=0 elapsed=3359s ETA~542s
+[progress] 86200/100000 (86.2%) episode=87 sim_step=265 SAC_updates=42105 risk_updates=0 elapsed=3361s ETA~538s
+[progress] 86300/100000 (86.3%) episode=87 sim_step=373 SAC_updates=42155 risk_updates=0 elapsed=3364s ETA~534s
+[progress] 86400/100000 (86.4%) episode=87 sim_step=475 SAC_updates=42205 risk_updates=0 elapsed=3368s ETA~530s
+[progress] 86500/100000 (86.5%) episode=87 sim_step=575 SAC_updates=42255 risk_updates=0 elapsed=3372s ETA~526s
+[progress] 86600/100000 (86.6%) episode=87 sim_step=675 SAC_updates=42305 risk_updates=0 elapsed=3377s ETA~522s
+[progress] 86700/100000 (86.7%) episode=87 sim_step=775 SAC_updates=42355 risk_updates=0 elapsed=3381s ETA~519s
+[progress] 86800/100000 (86.8%) episode=87 sim_step=875 SAC_updates=42405 risk_updates=0 elapsed=3386s ETA~515s
+[progress] 86900/100000 (86.9%) episode=87 sim_step=975 SAC_updates=42455 risk_updates=0 elapsed=3392s ETA~511s
+[progress] 87000/100000 (87.0%) episode=87 sim_step=1075 SAC_updates=42505 risk_updates=0 elapsed=3397s ETA~508s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026133720930232557 AWT=0.10515503875968993 CR(%)=0.0974089226573154 speed=7.554719324583062 arrived=974 collision_events_per_1000_departed=4.329004329004329
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 87100/100000 (87.1%) episode=88 sim_step=162 SAC_updates=42555 risk_updates=0 elapsed=3400s ETA~504s
+[progress] 87200/100000 (87.2%) episode=88 sim_step=265 SAC_updates=42605 risk_updates=0 elapsed=3402s ETA~499s
+[progress] 87300/100000 (87.3%) episode=88 sim_step=365 SAC_updates=42655 risk_updates=0 elapsed=3405s ETA~495s
+[progress] 87400/100000 (87.4%) episode=88 sim_step=465 SAC_updates=42705 risk_updates=0 elapsed=3409s ETA~491s
+[progress] 87500/100000 (87.5%) episode=88 sim_step=565 SAC_updates=42755 risk_updates=0 elapsed=3413s ETA~488s
+[progress] 87600/100000 (87.6%) episode=88 sim_step=665 SAC_updates=42805 risk_updates=0 elapsed=3418s ETA~484s
+[progress] 87700/100000 (87.7%) episode=88 sim_step=765 SAC_updates=42855 risk_updates=0 elapsed=3423s ETA~480s
+[progress] 87800/100000 (87.8%) episode=88 sim_step=865 SAC_updates=42905 risk_updates=0 elapsed=3428s ETA~476s
+[progress] 87900/100000 (87.9%) episode=88 sim_step=965 SAC_updates=42955 risk_updates=0 elapsed=3433s ETA~473s
+[progress] 88000/100000 (88.0%) episode=88 sim_step=1065 SAC_updates=43005 risk_updates=0 elapsed=3439s ETA~469s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026026995305164318 AWT=0.11549295774647887 CR(%)=0.08075913587724612 speed=7.324655404159177 arrived=946 collision_events_per_1000_departed=2.9133284777858703
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 88100/100000 (88.1%) episode=89 sim_step=161 SAC_updates=43055 risk_updates=0 elapsed=3442s ETA~465s
+[progress] 88200/100000 (88.2%) episode=89 sim_step=263 SAC_updates=43105 risk_updates=0 elapsed=3444s ETA~461s
+[progress] 88300/100000 (88.3%) episode=89 sim_step=369 SAC_updates=43155 risk_updates=0 elapsed=3447s ETA~457s
+[progress] 88400/100000 (88.4%) episode=89 sim_step=469 SAC_updates=43205 risk_updates=0 elapsed=3450s ETA~453s
+[progress] 88500/100000 (88.5%) episode=89 sim_step=569 SAC_updates=43255 risk_updates=0 elapsed=3454s ETA~449s
+[progress] 88600/100000 (88.6%) episode=89 sim_step=669 SAC_updates=43305 risk_updates=0 elapsed=3459s ETA~445s
+[progress] 88700/100000 (88.7%) episode=89 sim_step=769 SAC_updates=43355 risk_updates=0 elapsed=3464s ETA~441s
+[progress] 88800/100000 (88.8%) episode=89 sim_step=869 SAC_updates=43405 risk_updates=0 elapsed=3469s ETA~438s
+[progress] 88900/100000 (88.9%) episode=89 sim_step=969 SAC_updates=43455 risk_updates=0 elapsed=3474s ETA~434s
+[progress] 89000/100000 (89.0%) episode=89 sim_step=1069 SAC_updates=43505 risk_updates=0 elapsed=3480s ETA~430s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.028940598690364826 AWT=0.16037184284377923 CR(%)=0.037023324694557574 speed=7.513068164757983 arrived=954 collision_events_per_1000_departed=1.4513788098693758
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 89100/100000 (89.1%) episode=90 sim_step=163 SAC_updates=43555 risk_updates=0 elapsed=3483s ETA~426s
+[progress] 89200/100000 (89.2%) episode=90 sim_step=269 SAC_updates=43605 risk_updates=0 elapsed=3486s ETA~422s
+[progress] 89300/100000 (89.3%) episode=90 sim_step=369 SAC_updates=43655 risk_updates=0 elapsed=3489s ETA~418s
+[progress] 89400/100000 (89.4%) episode=90 sim_step=469 SAC_updates=43705 risk_updates=0 elapsed=3492s ETA~414s
+[progress] 89500/100000 (89.5%) episode=90 sim_step=569 SAC_updates=43755 risk_updates=0 elapsed=3496s ETA~410s
+[progress] 89600/100000 (89.6%) episode=90 sim_step=669 SAC_updates=43805 risk_updates=0 elapsed=3501s ETA~406s
+[progress] 89700/100000 (89.7%) episode=90 sim_step=769 SAC_updates=43855 risk_updates=0 elapsed=3505s ETA~403s
+[progress] 89800/100000 (89.8%) episode=90 sim_step=869 SAC_updates=43905 risk_updates=0 elapsed=3511s ETA~399s
+[progress] 89900/100000 (89.9%) episode=90 sim_step=969 SAC_updates=43955 risk_updates=0 elapsed=3516s ETA~395s
+[progress] 90000/100000 (90.0%) episode=90 sim_step=1069 SAC_updates=44005 risk_updates=0 elapsed=3522s ETA~391s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024877221702525727 AWT=0.12722170252572498 CR(%)=0.08072653884964683 speed=7.355702653498598 arrived=943 collision_events_per_1000_departed=2.9027576197387517
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 90100/100000 (90.1%) episode=91 sim_step=161 SAC_updates=44055 risk_updates=0 elapsed=3525s ETA~387s
+[progress] 90200/100000 (90.2%) episode=91 sim_step=263 SAC_updates=44105 risk_updates=0 elapsed=3527s ETA~383s
+[progress] 90300/100000 (90.3%) episode=91 sim_step=363 SAC_updates=44155 risk_updates=0 elapsed=3530s ETA~379s
+[progress] 90400/100000 (90.4%) episode=91 sim_step=463 SAC_updates=44205 risk_updates=0 elapsed=3534s ETA~375s
+[progress] 90500/100000 (90.5%) episode=91 sim_step=563 SAC_updates=44255 risk_updates=0 elapsed=3538s ETA~371s
+[progress] 90600/100000 (90.6%) episode=91 sim_step=663 SAC_updates=44305 risk_updates=0 elapsed=3543s ETA~368s
+[progress] 90700/100000 (90.7%) episode=91 sim_step=763 SAC_updates=44355 risk_updates=0 elapsed=3547s ETA~364s
+[progress] 90800/100000 (90.8%) episode=91 sim_step=863 SAC_updates=44405 risk_updates=0 elapsed=3552s ETA~360s
+[progress] 90900/100000 (90.9%) episode=91 sim_step=963 SAC_updates=44455 risk_updates=0 elapsed=3557s ETA~356s
+[progress] 91000/100000 (91.0%) episode=91 sim_step=1063 SAC_updates=44505 risk_updates=0 elapsed=3563s ETA~352s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026546331138287863 AWT=0.06771568281592975 CR(%)=0.040807998367680065 speed=7.400865079580708 arrived=960 collision_events_per_1000_departed=2.191380569758948
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 91100/100000 (91.1%) episode=92 sim_step=161 SAC_updates=44555 risk_updates=0 elapsed=3565s ETA~348s
+[progress] 91200/100000 (91.2%) episode=92 sim_step=266 SAC_updates=44605 risk_updates=0 elapsed=3568s ETA~344s
+[progress] 91300/100000 (91.3%) episode=92 sim_step=366 SAC_updates=44655 risk_updates=0 elapsed=3571s ETA~340s
+[progress] 91400/100000 (91.4%) episode=92 sim_step=466 SAC_updates=44705 risk_updates=0 elapsed=3575s ETA~336s
+[progress] 91500/100000 (91.5%) episode=92 sim_step=566 SAC_updates=44755 risk_updates=0 elapsed=3579s ETA~332s
+[progress] 91600/100000 (91.6%) episode=92 sim_step=666 SAC_updates=44805 risk_updates=0 elapsed=3584s ETA~329s
+[progress] 91700/100000 (91.7%) episode=92 sim_step=766 SAC_updates=44855 risk_updates=0 elapsed=3588s ETA~325s
+[progress] 91800/100000 (91.8%) episode=92 sim_step=866 SAC_updates=44905 risk_updates=0 elapsed=3593s ETA~321s
+[progress] 91900/100000 (91.9%) episode=92 sim_step=966 SAC_updates=44955 risk_updates=0 elapsed=3599s ETA~317s
+[progress] 92000/100000 (92.0%) episode=92 sim_step=1066 SAC_updates=45005 risk_updates=0 elapsed=3604s ETA~313s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.027761491557223263 AWT=0.09348127736085053 CR(%)=0.10262725779967159 speed=7.192111322307124 arrived=943 collision_events_per_1000_departed=3.641660597232338
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 92100/100000 (92.1%) episode=93 sim_step=165 SAC_updates=45055 risk_updates=0 elapsed=3607s ETA~309s
+[progress] 92200/100000 (92.2%) episode=93 sim_step=271 SAC_updates=45105 risk_updates=0 elapsed=3610s ETA~305s
+[progress] 92300/100000 (92.3%) episode=93 sim_step=371 SAC_updates=45155 risk_updates=0 elapsed=3613s ETA~301s
+[progress] 92400/100000 (92.4%) episode=93 sim_step=471 SAC_updates=45205 risk_updates=0 elapsed=3617s ETA~297s
+[progress] 92500/100000 (92.5%) episode=93 sim_step=571 SAC_updates=45255 risk_updates=0 elapsed=3621s ETA~294s
+[progress] 92600/100000 (92.6%) episode=93 sim_step=671 SAC_updates=45305 risk_updates=0 elapsed=3626s ETA~290s
+[progress] 92700/100000 (92.7%) episode=93 sim_step=771 SAC_updates=45355 risk_updates=0 elapsed=3630s ETA~286s
+[progress] 92800/100000 (92.8%) episode=93 sim_step=871 SAC_updates=45405 risk_updates=0 elapsed=3635s ETA~282s
+[progress] 92900/100000 (92.9%) episode=93 sim_step=971 SAC_updates=45455 risk_updates=0 elapsed=3641s ETA~278s
+[progress] 93000/100000 (93.0%) episode=93 sim_step=1071 SAC_updates=45505 risk_updates=0 elapsed=3646s ETA~274s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024772408963585433 AWT=0.1568189775910364 CR(%)=0.06231823847112588 speed=7.303745858190049 arrived=961 collision_events_per_1000_departed=2.170767004341534
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 93100/100000 (93.1%) episode=94 sim_step=162 SAC_updates=45555 risk_updates=0 elapsed=3649s ETA~270s
+[progress] 93200/100000 (93.2%) episode=94 sim_step=268 SAC_updates=45605 risk_updates=0 elapsed=3651s ETA~266s
+[progress] 93300/100000 (93.3%) episode=94 sim_step=374 SAC_updates=45655 risk_updates=0 elapsed=3655s ETA~262s
+[progress] 93400/100000 (93.4%) episode=94 sim_step=474 SAC_updates=45705 risk_updates=0 elapsed=3658s ETA~259s
+[progress] 93500/100000 (93.5%) episode=94 sim_step=574 SAC_updates=45755 risk_updates=0 elapsed=3663s ETA~255s
+[progress] 93600/100000 (93.6%) episode=94 sim_step=674 SAC_updates=45805 risk_updates=0 elapsed=3667s ETA~251s
+[progress] 93700/100000 (93.7%) episode=94 sim_step=774 SAC_updates=45855 risk_updates=0 elapsed=3672s ETA~247s
+[progress] 93800/100000 (93.8%) episode=94 sim_step=874 SAC_updates=45905 risk_updates=0 elapsed=3677s ETA~243s
+[progress] 93900/100000 (93.9%) episode=94 sim_step=974 SAC_updates=45955 risk_updates=0 elapsed=3683s ETA~239s
+[progress] 94000/100000 (94.0%) episode=94 sim_step=1074 SAC_updates=46005 risk_updates=0 elapsed=3688s ETA~235s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024412243947858472 AWT=0.1328125 CR(%)=0.06274837900020916 speed=7.155692227590776 arrived=950 collision_events_per_1000_departed=2.1645021645021645
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 94100/100000 (94.1%) episode=95 sim_step=162 SAC_updates=46055 risk_updates=0 elapsed=3691s ETA~231s
+[progress] 94200/100000 (94.2%) episode=95 sim_step=268 SAC_updates=46105 risk_updates=0 elapsed=3694s ETA~227s
+[progress] 94300/100000 (94.3%) episode=95 sim_step=368 SAC_updates=46155 risk_updates=0 elapsed=3697s ETA~223s
+[progress] 94400/100000 (94.4%) episode=95 sim_step=468 SAC_updates=46205 risk_updates=0 elapsed=3700s ETA~220s
+[progress] 94500/100000 (94.5%) episode=95 sim_step=568 SAC_updates=46255 risk_updates=0 elapsed=3705s ETA~216s
+[progress] 94600/100000 (94.6%) episode=95 sim_step=668 SAC_updates=46305 risk_updates=0 elapsed=3709s ETA~212s
+[progress] 94700/100000 (94.7%) episode=95 sim_step=768 SAC_updates=46355 risk_updates=0 elapsed=3714s ETA~208s
+[progress] 94800/100000 (94.8%) episode=95 sim_step=868 SAC_updates=46405 risk_updates=0 elapsed=3719s ETA~204s
+[progress] 94900/100000 (94.9%) episode=95 sim_step=968 SAC_updates=46455 risk_updates=0 elapsed=3725s ETA~200s
+[progress] 95000/100000 (95.0%) episode=95 sim_step=1068 SAC_updates=46505 risk_updates=0 elapsed=3731s ETA~196s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.024783473782771535 AWT=0.15020774812734083 CR(%)=0.04176237210273544 speed=7.161409267534212 arrived=939 collision_events_per_1000_departed=1.4524328249818446
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 95100/100000 (95.1%) episode=96 sim_step=160 SAC_updates=46555 risk_updates=0 elapsed=3734s ETA~192s
+[progress] 95200/100000 (95.2%) episode=96 sim_step=264 SAC_updates=46605 risk_updates=0 elapsed=3736s ETA~188s
+[progress] 95300/100000 (95.3%) episode=96 sim_step=364 SAC_updates=46655 risk_updates=0 elapsed=3739s ETA~184s
+[progress] 95400/100000 (95.4%) episode=96 sim_step=464 SAC_updates=46705 risk_updates=0 elapsed=3742s ETA~180s
+[progress] 95500/100000 (95.5%) episode=96 sim_step=564 SAC_updates=46755 risk_updates=0 elapsed=3746s ETA~177s
+[progress] 95600/100000 (95.6%) episode=96 sim_step=664 SAC_updates=46805 risk_updates=0 elapsed=3751s ETA~173s
+[progress] 95700/100000 (95.7%) episode=96 sim_step=764 SAC_updates=46855 risk_updates=0 elapsed=3755s ETA~169s
+[progress] 95800/100000 (95.8%) episode=96 sim_step=864 SAC_updates=46905 risk_updates=0 elapsed=3760s ETA~165s
+[progress] 95900/100000 (95.9%) episode=96 sim_step=964 SAC_updates=46955 risk_updates=0 elapsed=3765s ETA~161s
+[progress] 96000/100000 (96.0%) episode=96 sim_step=1064 SAC_updates=47005 risk_updates=0 elapsed=3770s ETA~157s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026198308270676693 AWT=0.09260455827067669 CR(%)=0.03869220352099052 speed=7.732107455505503 arrived=976 collision_events_per_1000_departed=1.4598540145985401
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 96100/100000 (96.1%) episode=97 sim_step=161 SAC_updates=47055 risk_updates=0 elapsed=3773s ETA~153s
+[progress] 96200/100000 (96.2%) episode=97 sim_step=267 SAC_updates=47105 risk_updates=0 elapsed=3776s ETA~149s
+[progress] 96300/100000 (96.3%) episode=97 sim_step=367 SAC_updates=47155 risk_updates=0 elapsed=3778s ETA~145s
+[progress] 96400/100000 (96.4%) episode=97 sim_step=467 SAC_updates=47205 risk_updates=0 elapsed=3782s ETA~141s
+[progress] 96500/100000 (96.5%) episode=97 sim_step=567 SAC_updates=47255 risk_updates=0 elapsed=3786s ETA~137s
+[progress] 96600/100000 (96.6%) episode=97 sim_step=667 SAC_updates=47305 risk_updates=0 elapsed=3791s ETA~133s
+[progress] 96700/100000 (96.7%) episode=97 sim_step=767 SAC_updates=47355 risk_updates=0 elapsed=3795s ETA~130s
+[progress] 96800/100000 (96.8%) episode=97 sim_step=867 SAC_updates=47405 risk_updates=0 elapsed=3800s ETA~126s
+[progress] 96900/100000 (96.9%) episode=97 sim_step=967 SAC_updates=47455 risk_updates=0 elapsed=3806s ETA~122s
+[progress] 97000/100000 (97.0%) episode=97 sim_step=1067 SAC_updates=47505 risk_updates=0 elapsed=3811s ETA~118s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026768978444236178 AWT=0.17727858481724462 CR(%)=0.059796691249750844 speed=7.418419467968187 arrived=953 collision_events_per_1000_departed=2.909090909090909
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 97100/100000 (97.1%) episode=98 sim_step=160 SAC_updates=47555 risk_updates=0 elapsed=3814s ETA~114s
+[progress] 97200/100000 (97.2%) episode=98 sim_step=265 SAC_updates=47605 risk_updates=0 elapsed=3816s ETA~110s
+[progress] 97300/100000 (97.3%) episode=98 sim_step=371 SAC_updates=47655 risk_updates=0 elapsed=3820s ETA~106s
+[progress] 97400/100000 (97.4%) episode=98 sim_step=471 SAC_updates=47705 risk_updates=0 elapsed=3823s ETA~102s
+[progress] 97500/100000 (97.5%) episode=98 sim_step=571 SAC_updates=47755 risk_updates=0 elapsed=3827s ETA~98s
+[progress] 97600/100000 (97.6%) episode=98 sim_step=671 SAC_updates=47805 risk_updates=0 elapsed=3832s ETA~94s
+[progress] 97700/100000 (97.7%) episode=98 sim_step=771 SAC_updates=47855 risk_updates=0 elapsed=3836s ETA~90s
+[progress] 97800/100000 (97.8%) episode=98 sim_step=871 SAC_updates=47905 risk_updates=0 elapsed=3841s ETA~86s
+[progress] 97900/100000 (97.9%) episode=98 sim_step=971 SAC_updates=47955 risk_updates=0 elapsed=3846s ETA~83s
+[progress] 98000/100000 (98.0%) episode=98 sim_step=1071 SAC_updates=48005 risk_updates=0 elapsed=3852s ETA~79s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.026143790849673203 AWT=0.08817693744164333 CR(%)=0.039603960396039604 speed=7.5092170293802045 arrived=964 collision_events_per_1000_departed=1.447178002894356
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 98100/100000 (98.1%) episode=99 sim_step=160 SAC_updates=48055 risk_updates=0 elapsed=3855s ETA~75s
+[progress] 98200/100000 (98.2%) episode=99 sim_step=266 SAC_updates=48105 risk_updates=0 elapsed=3857s ETA~71s
+[progress] 98300/100000 (98.3%) episode=99 sim_step=368 SAC_updates=48155 risk_updates=0 elapsed=3860s ETA~67s
+[progress] 98400/100000 (98.4%) episode=99 sim_step=468 SAC_updates=48205 risk_updates=0 elapsed=3864s ETA~63s
+[progress] 98500/100000 (98.5%) episode=99 sim_step=568 SAC_updates=48255 risk_updates=0 elapsed=3868s ETA~59s
+[progress] 98600/100000 (98.6%) episode=99 sim_step=668 SAC_updates=48305 risk_updates=0 elapsed=3873s ETA~55s
+[progress] 98700/100000 (98.7%) episode=99 sim_step=768 SAC_updates=48355 risk_updates=0 elapsed=3878s ETA~51s
+[progress] 98800/100000 (98.8%) episode=99 sim_step=868 SAC_updates=48405 risk_updates=0 elapsed=3883s ETA~47s
+[progress] 98900/100000 (98.9%) episode=99 sim_step=968 SAC_updates=48455 risk_updates=0 elapsed=3888s ETA~43s
+[progress] 99000/100000 (99.0%) episode=99 sim_step=1068 SAC_updates=48505 risk_updates=0 elapsed=3894s ETA~39s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02785580524344569 AWT=0.21121547284644196 CR(%)=0.0 speed=7.119112684085888 arrived=940 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 99100/100000 (99.1%) episode=100 sim_step=161 SAC_updates=48555 risk_updates=0 elapsed=3897s ETA~35s
+[progress] 99200/100000 (99.2%) episode=100 sim_step=268 SAC_updates=48605 risk_updates=0 elapsed=3900s ETA~31s
+[progress] 99300/100000 (99.3%) episode=100 sim_step=368 SAC_updates=48655 risk_updates=0 elapsed=3903s ETA~28s
+[progress] 99400/100000 (99.4%) episode=100 sim_step=468 SAC_updates=48705 risk_updates=0 elapsed=3906s ETA~24s
+[progress] 99500/100000 (99.5%) episode=100 sim_step=568 SAC_updates=48755 risk_updates=0 elapsed=3910s ETA~20s
+[progress] 99600/100000 (99.6%) episode=100 sim_step=668 SAC_updates=48805 risk_updates=0 elapsed=3915s ETA~16s
+[progress] 99700/100000 (99.7%) episode=100 sim_step=768 SAC_updates=48855 risk_updates=0 elapsed=3920s ETA~12s
+[progress] 99800/100000 (99.8%) episode=100 sim_step=868 SAC_updates=48905 risk_updates=0 elapsed=3925s ETA~8s
+[progress] 99900/100000 (99.9%) episode=100 sim_step=968 SAC_updates=48955 risk_updates=0 elapsed=3931s ETA~4s
+[progress] 100000/100000 (100.0%) episode=100 sim_step=1068 SAC_updates=49005 risk_updates=0 elapsed=3937s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=0.02457865168539326 AWT=0.12394662921348315 CR(%)=0.06266973052015877 speed=7.1257612111425495 arrived=938 collision_events_per_1000_departed=2.178649237472767
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved

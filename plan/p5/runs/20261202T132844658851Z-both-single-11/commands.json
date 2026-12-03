@@ -20,6 +20,83 @@
       "--tensorboard-root",
       "/home/lab2439/Work/LXM/SAC-STGR/tensorboard_logs/p5"
     ],
-    "exitcode": 0
+    "exitcode": 0,
+    "reused": true
+  },
+  {
+    "name": "evaluate-m1",
+    "argv": [
+      "/home/lab2439/anaconda3/envs/SAC_RWB/bin/python",
+      "-u",
+      "-B",
+      "/home/lab2439/Work/LXM/SAC-STGR/scripts/p5_worker.py",
+      "evaluate",
+      "--plan",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/plan.json",
+      "--seed",
+      "11",
+      "--device",
+      "cuda",
+      "--variant",
+      "m1",
+      "--output",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/closed-loop/m1/11/nominal/11",
+      "--density",
+      "nominal",
+      "--model-dir",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/online/m1/11"
+    ],
+    "exitcode": 0,
+    "reused": true
+  },
+  {
+    "name": "train-s0",
+    "argv": [
+      "/home/lab2439/anaconda3/envs/SAC_RWB/bin/python",
+      "-u",
+      "-B",
+      "/home/lab2439/Work/LXM/SAC-STGR/scripts/p5_worker.py",
+      "train",
+      "--plan",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/plan-resume-20261203T033045741876Z.json",
+      "--seed",
+      "11",
+      "--device",
+      "cuda",
+      "--variant",
+      "s0",
+      "--output",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/online/s0/11",
+      "--tensorboard-root",
+      "/home/lab2439/Work/LXM/SAC-STGR/tensorboard_logs/p5"
+    ],
+    "exitcode": 0,
+    "reused": false
+  },
+  {
+    "name": "evaluate-s0",
+    "argv": [
+      "/home/lab2439/anaconda3/envs/SAC_RWB/bin/python",
+      "-u",
+      "-B",
+      "/home/lab2439/Work/LXM/SAC-STGR/scripts/p5_worker.py",
+      "evaluate",
+      "--plan",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/plan-resume-20261203T033045741876Z.json",
+      "--seed",
+      "11",
+      "--device",
+      "cuda",
+      "--variant",
+      "s0",
+      "--output",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/closed-loop/s0/11/nominal/11",
+      "--density",
+      "nominal",
+      "--model-dir",
+      "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/20261202T132844658851Z-both-single-11/online/s0/11"
+    ],
+    "exitcode": 0,
+    "reused": false
   }
 ]
