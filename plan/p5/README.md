@@ -33,3 +33,14 @@ tensorboard --logdir "$PWD/tensorboard_logs/p5" --host 127.0.0.1 --port 6006
 原`protocol.json`和`run_experiments.py`保留多种子研究用途，不用于本次单种子/1,000步测试。源码必须与训练时冻结快照一致；中途不要修改源码或协议。
 
 旧P5运行、对应TensorBoard和results/m1_s0_analysis已按本次请求清理，P0–P4与参考文献保留。清理记录：`../review/p5-cleanup-executed-20261202.json`。三份含旧结果的核查/诊断报告经用户补充明确授权已删除，其余审计记录保留。本次未启动真实训练或测试。
+
+
+## 已完成任务后的续跑（2026-12-03）
+
+早期入口第二次写commands.json使用排他创建，会在M1测试完成后报FileExistsError；现已仅将这个可变索引改为原子更新，共用write_json仍保持排他创建。若已有run遇到该错误，只同步修复后的scripts/run_m1_s0.py，再在同一服务器环境运行：
+
+```bash
+python -u -B scripts/run_m1_s0.py --resume "$PWD/plan/p5/runs/20261202T132844658851Z-both-single-11"
+```
+
+入口审计已有退出码、结果、模型/协议/物理日志哈希；已完成M1训练与测试不会重跑，缺失的测试曲线CSV会补导出，然后执行S0训练与测试。原plan.json、jobs.json、权重和物理日志保留；原commands.json备份为commands-before-resume-*.json。生成plan-resume-*.json记录本次仅允许入口脚本改变的前后指纹，算法、奖励、指标、worker、协议和场景仍需严格匹配原快照；任何其他源码差异立即拒绝续跑。不要为绕过检查重算所有源码哈希，也不要对已有目录使用清理命令。未完成且已有输出的任务会拒绝覆盖，需另行检查。

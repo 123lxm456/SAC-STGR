@@ -1,0 +1,27 @@
+[job] train-m1
+[job] evaluate-m1
+[job] train-s0
+[job] evaluate-s0
+test_all_four_successful_jobs_update_commands_and_finish_summary (test_m1_s0_single.SingleRunTests.test_all_four_successful_jobs_update_commands_and_finish_summary) ... ok
+test_command_index_can_be_updated_atomically_more_than_once (test_m1_s0_single.SingleRunTests.test_command_index_can_be_updated_atomically_more_than_once) ... ok
+test_continuation_records_runner_change_but_rejects_other_source_changes (test_m1_s0_single.SingleRunTests.test_continuation_records_runner_change_but_rejects_other_source_changes) ... ok
+[job] train-m1
+test_failed_training_never_starts_its_test (test_m1_s0_single.SingleRunTests.test_failed_training_never_starts_its_test) ... ok
+test_jobs_train_then_load_their_own_model_and_log_tensorboard (test_m1_s0_single.SingleRunTests.test_jobs_train_then_load_their_own_model_and_log_tensorboard) ... ok
+Run directory: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\tmpkv5n31fo\20261203T032145184656Z-both-single-11
+Training: 100 episodes x 1000 decisions = 100000; test: 1000 simulation steps; seed: 11
+TensorBoard logdir: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\tensorboard_logs\p5
+test_prepare_only_freezes_valid_plan_without_starting_workers (test_m1_s0_single.SingleRunTests.test_prepare_only_freezes_valid_plan_without_starting_workers) ... ok
+test_profile_has_exact_requested_budget_and_one_common_seed (test_m1_s0_single.SingleRunTests.test_profile_has_exact_requested_budget_and_one_common_seed) ... ok
+[job] train-m1
+[reuse] Auditing completed train-m1; worker not started
+[job] evaluate-m1
+[reuse] Auditing completed evaluate-m1; worker not started
+[job] train-s0
+[job] evaluate-s0
+test_resume_reuses_completed_m1_and_only_runs_s0 (test_m1_s0_single.SingleRunTests.test_resume_reuses_completed_m1_and_only_runs_s0) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 58.241s
+
+OK
