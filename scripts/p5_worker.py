@@ -25,6 +25,9 @@ from algos.main_risk import NaturalWindowBuffer, prior_weighted_update, risk_wei
 from training_progress import TrainingProgress
 from algos.journal_io import journal_digest_size, journal_path
 from reward_logging import RewardRecorder, reward_components
+from algos.risk_optimization import (REVISION as RISK_REVISION, MODE as RISK_MODE,
+                                     RetainedRiskBuffer, centered_risk_signal,
+                                     isolated_balanced_update)
 
 
 def env_config(scene, seed, predictor, collector=None, observer=None, horizon=1000):
@@ -48,16 +51,18 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     seed_all(seed)
     predictor = create_p5_predictor(variant, protocol_version=protocol.get('version')).to(device)
     hp = protocol['online']
+    optimized = protocol.get('implementation_revision') == RISK_REVISION
     original = protocol.get('version') == 'original-v1'
     modern = protocol.get('version') in ('main-v3', 'original-v1')
     storage = dict(journal_compression='gzip', replay_storage='memmap') if modern else {}
     storage.update(protocol.get('storage', {}) if modern else {})
     compression = storage.get('journal_compression')
-    buffer_class = NaturalWindowBuffer if modern else HorizonRiskBuffer
+    buffer_class = RetainedRiskBuffer if optimized else NaturalWindowBuffer if modern else HorizonRiskBuffer
     collector = buffer_class(output / 'online-data', dict(
         split='train', scenario_id=scene['scenario_id'], seed=seed, run_id=str(output),
         behavior='online shared SAC; from scratch', frozen_risk_model=False,
-        allowed_route_hashes=scene['route_hashes']), max_size=10000, compression=compression) if not (original and variant == 's0') else None
+        allowed_route_hashes=scene['route_hashes']), max_size=10000, compression=compression,
+        **({'sampling_seed': seed + 104729} if optimized else {})) if not (original and variant == 's0') else None
     if collector is not None:
         predictor.buffer = collector
     runtime = OnlineRiskRuntime(predictor, device) if collector is not None else None
@@ -102,6 +107,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
         episode = 0
         while steps < hp['decision_steps']:
             reward_start = reward_log.summary()
+            epoch_risk_losses = []
             if collector is not None:
                 collector.start_episode(episode)
             if modern:
@@ -112,6 +118,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
             state, _ = env.reset()
             for _ in range(min(hp['episode_decisions'], hp['decision_steps'] - steps)):
                 state = wait_for_observation(env, state)
+                reward_risk_updates = risk_updates
                 normalized = agent.select_action(list(state.values()), deterministic=False).reshape(-1)
                 actions = dict(zip(state, normalized * env.max_acc))
                 normalized = dict(zip(state, normalized))
@@ -124,8 +131,10 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                         risk_score_high += sum(value >= 0.5 for value in scores.values())
                     prior = max(collector.prevalence, hp.get('risk_positive_prior_floor', 0.0)) \
                         if collector is not None else 0.0
-                    scores = {key: weight * risk_reward_signal(value, prior)
+                    scores = {key: weight * (centered_risk_signal(value) if optimized else
+                                            risk_reward_signal(value, prior))
                               for key, value in scores.items()}
+                score_mean = float(np.mean(list(scores.values()))) if scores and collector is not None else None
                 next_state, rewards, dones, _, _, replay_next = env.step(actions, scores)
                 reward_log.record(rewards, steps + 1, episode + 1, reward_components(env, rewards))
                 for vehicle, reward in rewards.items():
@@ -141,23 +150,40 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                     losses = agent.train()
                     sac_updates += losses['updates']
                     risk_loss = None
+                    risk_diagnostics = None
+                    risk_status = collector.sampling_status(128) if optimized and collector is not None else None
                     if variant != 's0':
                         for _ in range(hp['risk_updates_per_trigger']):
                             risk_attempts += 1
                             s, a, mask, y = collector.sample(128)
                             if s is not None:
-                                if modern:
+                                if optimized:
+                                    risk_diagnostics = isolated_balanced_update(
+                                        predictor, (s, a, mask, y), device,
+                                        seed=seed + 1000003 + risk_updates)
+                                    risk_loss = risk_diagnostics['loss']
+                                elif modern:
                                     risk_loss = prior_weighted_update(
                                         predictor, (s, a, mask, y), collector.prevalence, device,
                                         hp.get('risk_positive_prior_floor', 0.0))
                                 else:
                                     balanced_update(predictor, (s, a, mask, y), device)
                                 risk_updates += 1
+                                if risk_loss is not None:
+                                    epoch_risk_losses.append(risk_loss)
                     if telemetry is not None:
-                        row = dict(decision_steps=steps, sac_updates=sac_updates,
+                        row = dict(decision_steps=steps, epoch=episode + 1,
+                            epoch_fraction=steps / hp['episode_decisions'], sac_updates=sac_updates,
                             risk_updates=risk_updates, risk_prevalence=collector.prevalence if collector is not None else None,
                             risk_weight=risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates']),
                             risk_loss=risk_loss, losses=losses)
+                        if optimized:
+                            row.update(risk_training_mode=RISK_MODE,
+                                risk_update_status=risk_status,
+                                risk_batch_diagnostics=risk_diagnostics,
+                                risk_reward_input_mean=score_mean,
+                                reward_risk_weight=weight if collector is not None else None,
+                                reward_risk_model_updates=reward_risk_updates if collector is not None else None)
                         telemetry.write(json.dumps(row) + '\n')
                         telemetry.flush()
                         if writer is not None:
@@ -180,7 +206,9 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                     metrics['aql'], metrics['awt'], metrics.get('reference_cr_percent'), metrics['mean_speed'], metrics['arrived'],
                     metrics['collision_events_per_1000_departed']), flush=True)
                 if writer is not None:
-                    log_episode(writer, metrics, episode + 1)
+                    log_episode(writer, dict(metrics,
+                        risk_loss_mean=float(np.mean(epoch_risk_losses)) if epoch_risk_losses else None,
+                        risk_loss_count=len(epoch_risk_losses)), episode + 1)
                     writer.flush()
                 observer.close()
                 observer = None
@@ -224,6 +252,13 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                       risk_score_fraction_above_half=(risk_score_high / risk_score_count if risk_score_count else None),
                       risk_positive_prior_floor=hp.get('risk_positive_prior_floor', 0.0),
                       online_hyperparameters=hp)
+        if optimized:
+            report.pop('risk_positive_prior_floor', None)
+            report.update(risk_training_mode=RISK_MODE,
+                risk_score_interpretation='50:50 discriminative score, not a natural collision probability',
+                risk_reward_mapping='gate * max(0, 2*score-1); common coefficient -3 in Env',
+                risk_sampling=collector.sampling_status(128) if collector is not None else None,
+                risk_random_stream='private Python sampler; isolated per-update torch seed')
         report['storage_configuration'] = storage
         if tensorboard_dir is not None:
             report['tensorboard_logdir'] = str(tensorboard_dir.resolve())
@@ -370,7 +405,11 @@ def main():
             raise ValueError('Frozen policy evaluation requires --model-dir')
         if args.variant in ('ppo', 'fcfs', 'mixed'):
             from original_worker import run_system
-            return run_system(args, plan)
+            result = run_system(args, plan)
+            if args.mode == 'evaluate' and protocol.get('metric_schema'):
+                from export_test_curves import export
+                export(args.output, args.output / 'test-curves.csv')
+            return result
     if args.mode == 'offline':
         if corpus_fingerprint(plan['common_corpus']) != plan['common_corpus_sha256']:
             raise ValueError('Common corpus changed after protocol preparation')
@@ -388,6 +427,9 @@ def main():
     else:
         evaluate(protocol, plan['scenarios']['test-' + args.density], args.variant, args.seed,
                  args.model_dir, args.output, args.device)
+        if protocol.get('metric_schema'):
+            from export_test_curves import export
+            export(args.output, args.output / 'test-curves.csv')
 
 
 if __name__ == '__main__':

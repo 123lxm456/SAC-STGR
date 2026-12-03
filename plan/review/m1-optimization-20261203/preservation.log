@@ -1,0 +1,31 @@
+{
+  "preserved_files_rechecked": 723,
+  "references_and_existing_logs_unchanged": true,
+  "checkpoint_hashes_rechecked": 5,
+  "python37_syntax_files": 98,
+  "frozen_plans": [
+    {
+      "path": "plan\\review\\m1-optimization-20261203\\preflight-single\\20261203T082337420814Z-both-single-11\\plan.json",
+      "source_hashes": 68,
+      "protocol_sha256": "b5e41783b8822ad0b4f2f9d95e5ef8e35ebe7edd6e072fbb798c9c1a90c91d27",
+      "train_jobs": 2,
+      "test_jobs": 2,
+      "workers_started": false
+    },
+    {
+      "path": "plan\\review\\m1-optimization-20261203\\preflight-four\\20261203T082345155894Z-risk-balanced-20261203\\plan.json",
+      "source_hashes": 68,
+      "protocol_sha256": "2b76f9752acdf5c42495a0c9d5bec065263b6a4b0ed64ac65b66cf8d26d48012",
+      "train_jobs": 12,
+      "test_jobs": 36,
+      "workers_started": false
+    }
+  ],
+  "new_simulation_training_or_evaluation": false,
+  "bash_syntax_check": {
+    "command": "Git Bash -n scripts/run_optimized_experiments.sh",
+    "exitcode": 0,
+    "execution": "read-only syntax check outside sandbox; script not executed"
+  },
+  "independent_source_and_report_review": "passed; PDF test-switch attribution corrected"
+}

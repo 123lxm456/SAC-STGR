@@ -13,20 +13,28 @@ def validate_protocol(protocol):
         raise ValueError('The current entry requires original-v1')
     if protocol.get('main_variant') != 'm1':
         raise ValueError('The complete model must be m1')
+    if (protocol.get('implementation_revision') == 'risk-balanced-20261203' and
+            protocol.get('metric_schema') != 'reference-cr-v1'):
+        raise ValueError('Optimized runs require the unchanged reference-cr-v1 metric schema')
     single = protocol.get('profile') == 'm1-s0-single-v1'
-    if protocol.get('profile') not in (None, 'm1-s0-single-v1'):
+    paired = protocol.get('profile') == 'm1-s0-paired-v1'
+    limited = single or paired
+    if protocol.get('profile') not in (None, 'm1-s0-single-v1', 'm1-s0-paired-v1'):
         raise ValueError('Unknown execution profile')
     if single and protocol.get('research_run') is not False:
         raise ValueError('A single seed is a descriptive run, not multi-seed research acceptance')
-    for key, expected in (('risk_variants', ('m1',) if single else RISK_VARIANTS),
-                          ('policy_variants', ('m1', 's0') if single else LEARNING_VARIANTS),
-                          ('system_references_required', () if single else SYSTEM_VARIANTS),
-                          ('experiments', ('m1', 's0') if single else ALL_VARIANTS)):
+    if paired and protocol.get('research_run') is not True:
+        raise ValueError('The paired profile requires three-seed research_run=True')
+    for key, expected in (('risk_variants', ('m1',) if limited else RISK_VARIANTS),
+                          ('policy_variants', ('m1', 's0') if limited else LEARNING_VARIANTS),
+                          ('system_references_required', () if limited else SYSTEM_VARIANTS),
+                          ('experiments', ('m1', 's0') if limited else ALL_VARIANTS)):
         values = protocol.get(key, [])
         if len(values) != len(expected) or set(values) != set(expected):
             raise ValueError('Unexpected or missing experiments in ' + key)
-    if protocol.get('online', {}).get('decision_steps') != 100000:
-        raise ValueError('Exactly 100,000 decision steps are required')
+    budget = 300000 if paired else 100000
+    if protocol.get('online', {}).get('decision_steps') != budget:
+        raise ValueError('Exactly {:,} decision steps are required'.format(budget))
     evaluation = protocol.get('evaluation', {})
     if evaluation.get('densities') != {'nominal': 1.0}:
         raise ValueError('Only the common nominal test flow is in scope')
@@ -38,14 +46,22 @@ def validate_protocol(protocol):
         if (protocol['online'].get('episode_decisions') != 1000
                 or protocol['online'].get('episodes') != 100):
             raise ValueError('The single profile requires exactly 100 episodes of 1,000 decisions')
+    elif paired:
+        if (len(seeds) != 3 or len(set(seeds)) != 3 or test != seeds
+                or any(type(s) is not int or s < 0 for s in seeds)):
+            raise ValueError('Three unique common training/test seeds in matching order are required')
+        if (protocol['online'].get('episode_decisions') != 1000
+                or protocol['online'].get('episodes') != 300):
+            raise ValueError('The paired profile requires 300 episodes of 1,000 decisions')
     elif (len(seeds) < 3 or len(set(seeds)) != len(seeds)
             or len(test) < 3 or len(set(test)) != len(test)
             or any(type(s) is not int or s < 0 for s in seeds + test)
             or set(seeds) & set(test)):
         raise ValueError('Three distinct paired training/test seeds, disjoint across splits, are required')
-    if evaluation.get('simulation_steps') != (1000 if single else 3600):
+    horizon = 1500 if paired else 1000 if single else 3600
+    if evaluation.get('simulation_steps') != horizon:
         raise ValueError('The common evaluation horizon must be {} simulation steps'.format(
-            '1,000' if single else '3,600'))
+            format(horizon, ',')))
     if protocol.get('label_protocol') != 'p4-h10-v1':
         raise ValueError('All risk groups must use the same H=10 label protocol')
     if protocol.get('reward_version') not in ('physical-progress-v3', 'source-reward-v1'):
@@ -55,8 +71,16 @@ def validate_protocol(protocol):
             raise ValueError('Unknown metric schema')
         if protocol.get('reward_version') != 'source-reward-v1':
             raise ValueError('The source-aligned revision requires the common source reward')
-        if protocol.get('implementation_revision') != 'source-aligned-20261202':
+        revision = protocol.get('implementation_revision')
+        if revision not in ('source-aligned-20261202', 'risk-balanced-20261203'):
             raise ValueError('Missing source-aligned implementation revision')
+        if revision == 'risk-balanced-20261203':
+            if protocol.get('risk_training_mode') != 'balanced-retained-v1':
+                raise ValueError('Optimized revision requires balanced-retained-v1')
+            if 'risk_positive_prior_floor' in protocol.get('online', {}):
+                raise ValueError('Balanced scores must not use a natural-prior loss floor')
+        elif protocol.get('risk_training_mode') is not None:
+            raise ValueError('A new risk training objective requires a new implementation revision')
     floor = protocol.get('online', {}).get('risk_positive_prior_floor', 0.0)
     if not isinstance(floor, (int, float)) or isinstance(floor, bool) or not 0 <= floor < 0.5:
         raise ValueError('risk_positive_prior_floor must lie in [0, 0.5)')

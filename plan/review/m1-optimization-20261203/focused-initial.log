@@ -1,0 +1,12 @@
+test_insufficient_real_support_does_not_create_labels_or_fake_loss (test_risk_optimization.RiskOptimizationTests.test_insufficient_real_support_does_not_create_labels_or_fake_loss) ... ok
+test_neutral_balanced_classifier_zero_gradient_and_rng_isolation (test_risk_optimization.RiskOptimizationTests.test_neutral_balanced_classifier_zero_gradient_and_rng_isolation) ... ok
+test_optimized_worker_logs_actual_epoch_skip_status_and_frozen_test (test_risk_optimization.RiskOptimizationTests.test_optimized_worker_logs_actual_epoch_skip_status_and_frozen_test) ... D:\Anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:433: UserWarning: Support for mismatched src_key_padding_mask and mask is deprecated. Use same type for both instead.
+  src_key_padding_mask = F._canonical_mask(
+ok
+test_retains_real_positive_labels_after_recent_prior_becomes_zero (test_risk_optimization.RiskOptimizationTests.test_retains_real_positive_labels_after_recent_prior_becomes_zero) ... ok
+test_revision_hash_isolation_and_common_hyperparameters_unchanged (test_risk_optimization.RiskOptimizationTests.test_revision_hash_isolation_and_common_hyperparameters_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 17.831s
+
+OK

@@ -1,0 +1,5 @@
+Run directory: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\plan\review\m1-optimization-20261203\preflight-single\20261203T081508005541Z-both-single-11
+Training: 100 episodes x 1000 decisions = 100000; test: 1000 simulation steps; seed: 11
+TensorBoard logdir: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\tensorboard_logs\p5
+Prepared selected methods, 12 training jobs and 36 frozen evaluations: \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\plan\review\m1-optimization-20261203\preflight-four\20261203T081515045084Z-risk-balanced-20261203
+Full seven-method execution remains blocked; an explicit ready subset can run: mixed requires a reviewed Wang et al. author Rainbow DQN adapter; status=requires_author_adapter, no substitute policy is run

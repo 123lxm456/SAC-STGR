@@ -2,6 +2,8 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import math
+from numbers import Real
 from pathlib import Path
 import time
 
@@ -33,6 +35,17 @@ def log_training(writer, row):
     for key, value in row.get('losses', {}).items():
         if key != 'updates' and value is not None:
             writer.add_scalar('loss/' + key, value, step)
+    # These are training-batch / sampler diagnostics, not held-out validation
+    # scores or calibrated collision probabilities. Missing S0 fields stay absent.
+    for group, field in (('training_batch', 'risk_batch_diagnostics'),
+                         ('sampling', 'risk_update_status')):
+        for key, value in (row.get(field) or {}).items():
+            if isinstance(value, Real) and math.isfinite(value):
+                writer.add_scalar('risk_diagnostics/' + group + '/' + key, value, step)
+    for key in ('risk_reward_input_mean', 'reward_risk_weight'):
+        value = row.get(key)
+        if isinstance(value, Real) and math.isfinite(value):
+            writer.add_scalar('risk_diagnostics/' + key, value, step)
 
 
 def log_episode(writer, row, episode):
@@ -40,6 +53,9 @@ def log_episode(writer, row, episode):
                 'arrived', 'collision_pair_events', 'departed', 'simulation_steps'):
         if row.get(key) is not None:
             writer.add_scalar('episode/' + key, row[key], episode)
+    if row.get('risk_loss_count', 0) > 0 and row.get('risk_loss_mean') is not None:
+        writer.add_scalar('episode/risk_loss_mean', row['risk_loss_mean'], episode)
+        writer.add_scalar('episode/risk_loss_count', row['risk_loss_count'], episode)
 
 
 def log_reward(writer, row):
@@ -58,8 +74,11 @@ class LogMirror:
         self.offset = 0
         self.episodes = set()
         self.reward_episodes = set()
+        self.risk_rows = []
+        self.reward_boundaries = {}
+        self.risk_epochs = set()
 
-    def poll(self):
+    def _read_training(self):
         path = self.model_dir / 'training.jsonl'
         if path.exists():
             with path.open('rb') as stream:
@@ -71,7 +90,12 @@ class LogMirror:
                         break
                     row = json.loads(line.decode('utf-8'))
                     log_training(self.writer, row)
+                    if row.get('risk_loss') is not None:
+                        self.risk_rows.append((row['decision_steps'], row['risk_loss']))
                     self.offset = stream.tell()
+
+    def poll(self):
+        self._read_training()
         # Each file covers one reset segment. Use episode index, not an invented
         # global simulation-step axis or an average over repeated vehicle IDs.
         for path in sorted(self.model_dir.glob('metrics-episode-*.json')):
@@ -92,7 +116,27 @@ class LogMirror:
             except json.JSONDecodeError:
                 continue
             log_reward(self.writer, row)
+            self.reward_boundaries[row['episode']] = row['decision_steps']
             self.reward_episodes.add(path.name)
+        # The worker flushes telemetry before writing the completed reward
+        # summary. A summary may appear after our first telemetry read in this
+        # same poll, so drain again before marking its epoch permanently done.
+        self._read_training()
+        # Complete reward summaries establish actual variable-length epoch
+        # boundaries, including for historical telemetry without epoch fields.
+        # Do not emit any loss when no actual update was measured.
+        start = 0
+        for epoch in sorted(self.reward_boundaries):
+            if epoch > 1 and epoch - 1 not in self.reward_boundaries:
+                break
+            end = self.reward_boundaries[epoch]
+            if epoch not in self.risk_epochs:
+                values = [value for step, value in self.risk_rows if start < step <= end]
+                if values:
+                    self.writer.add_scalar('episode/risk_loss_mean', sum(values) / len(values), epoch)
+                    self.writer.add_scalar('episode/risk_loss_count', len(values), epoch)
+                self.risk_epochs.add(epoch)
+            start = end
         self.writer.flush()
 
 
@@ -117,7 +161,8 @@ def main():
     writer = ScalarWriter(events)
     mirror = LogMirror(model_dir, writer)
     print('TensorBoard logdir: {}'.format(run / 'tensorboard'), flush=True)
-    print('Loss x-axis: decision steps; episode metrics x-axis: reset segment index.', flush=True)
+    print('Raw loss x-axis: decision steps; episode/risk_loss_mean and episode metrics: Epoch. '
+          'Epoch means use measured losses and actual reward-summary boundaries.', flush=True)
     try:
         while True:
             mirror.poll()

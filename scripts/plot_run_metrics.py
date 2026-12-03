@@ -3,7 +3,9 @@
 No smoothing affects exported values; missing risk losses remain missing.
 """
 import argparse
+from bisect import bisect_left
 import csv
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -48,23 +50,79 @@ def training(directory):
     return episodes, losses
 
 
+def risk_loss_epochs(episodes, losses):
+    """Map measured updates to actual episode endpoints, not a guessed budget.
+
+    Each episode is an Epoch. Missing updates remain None and create a visual
+    gap, including epochs with no update triggers at all. The returned update
+    rows retain each measured loss for audit, while the curve uses epoch means.
+    """
+    endpoints = [row['decision_steps'] for row in episodes]
+    if [row['episode'] for row in episodes] != list(range(1, len(episodes) + 1)):
+        raise ValueError('Contiguous recorded epochs from 1 are required; missing episodes cannot be inferred')
+    if any(type(step) is not int for step in endpoints):
+        raise ValueError('Integer recorded decision endpoints required')
+    if not endpoints or any(b <= a for a, b in zip([0] + endpoints[:-1], endpoints)):
+        raise ValueError('Strictly increasing recorded episode decision endpoints required')
+    buckets = [[] for _ in episodes]
+    measured = []
+    previous = 0
+    for row in losses:
+        step = row['decision_steps']
+        if type(step) is not int or step <= previous or step > endpoints[-1]:
+            raise ValueError('Training updates must have unique increasing recorded decision steps')
+        previous = step
+        index = bisect_left(endpoints, step)
+        epoch = episodes[index]['episode']
+        if row.get('epoch') is not None and row['epoch'] != epoch:
+            raise ValueError('Recorded epoch disagrees with episode decision boundaries')
+        value = row.get('risk_loss')
+        if value is not None:
+            if not np.isfinite(value):
+                raise ValueError('Non-finite measured risk loss')
+            buckets[index].append(value)
+            measured.append(dict(epoch=epoch, decision_steps=step, risk_loss=value))
+    curve = [dict(epoch=row['episode'], risk_loss=float(np.mean(values)) if values else None,
+                  risk_loss_count=len(values)) for row, values in zip(episodes, buckets)]
+    return curve, measured
+
+
+def series_color(label):
+    """Keep a method's color across panels, subsets, input order and processes."""
+    key = label.strip().upper().replace('_', '-')
+    known = {'M1': '#0077BB', 'S0': '#EE7733', 'B0': '#009988', 'A-B': '#CC3311'}
+    if key in known:
+        return known[key]
+    # Python's hash() is randomized between processes. Use a content digest
+    # for custom labels so omitting an unrelated series cannot shift colors.
+    palette = ('#33BBEE', '#AA4499', '#882255', '#44AA99', '#999933')
+    return palette[int(hashlib.sha256(key.encode('utf-8')).hexdigest(), 16) % len(palette)]
+
+
 def render(series, fields, xkey, output, title):
     import matplotlib
     matplotlib.use('Agg')
     from matplotlib import pyplot as plt
-    colors = ['#0077BB', '#EE7733', '#009988', '#CC3311', '#33BBEE']
+    plt.rcParams.update({'font.family': 'DejaVu Serif', 'font.size': 9,
+                         'axes.spines.top': False, 'axes.spines.right': False,
+                         'svg.fonttype': 'none'})
     fig, axes = plt.subplots(len(fields), 1, figsize=(7, 2.25 * len(fields)), squeeze=False)
     for axis, (field, label) in zip(axes[:, 0], fields):
-        for i, (name, rows) in enumerate(series):
+        for name, rows in series:
             measured = [r for r in rows if r.get(field) is not None]
             if measured:
-                axis.plot([r[xkey] for r in measured], [r[field] for r in measured],
-                          color=colors[i % len(colors)], label=name, linewidth=1.15)
+                # Keep absent observations as gaps rather than joining across
+                # an epoch with no actual model update or undefined CR.
+                axis.plot([r[xkey] for r in rows],
+                          [r[field] if r.get(field) is not None else np.nan for r in rows],
+                          color=series_color(name), linestyle='--' if name.strip().upper() == 'S0' else '-',
+                          label=name, linewidth=1.15)
         axis.set_ylabel(label)
         axis.grid(alpha=.2)
         if axis.lines:
             axis.legend(frameon=False)
-    axes[-1, 0].set_xlabel(xkey.replace('_', ' '))
+    axes[-1, 0].set_xlabel({'episode': 'Epoch', 'epoch': 'Epoch',
+                                'simulation_steps': 'Simulation Steps'}.get(xkey, xkey.replace('_', ' ')))
     fig.suptitle(title)
     fig.tight_layout()
     for suffix in ('png', 'svg'):
@@ -75,7 +133,7 @@ def render(series, fields, xkey, output, title):
 def plot(model_dirs, test_dirs, output):
     # Reserve a fresh directory; never overwrite a historical figure or CSV.
     output.mkdir(parents=True, exist_ok=False)
-    manifest = dict(definition='reference-cr-v1; raw unsmoothed episode and cumulative test values',
+    manifest = dict(definition='reference-cr-v1; raw episode and cumulative test values; risk loss uses measured epoch means',
                     aggregation='Individual runs only; use summarize_experiments.py for paired seed means/std', sources=[])
     train_series, loss_series, test_series = [], [], []
     identities = set()
@@ -100,12 +158,12 @@ def plot(model_dirs, test_dirs, output):
             if mode == 'training':
                 episodes, losses = training(directory)
                 write_csv(prefix.with_name(prefix.name + '-episodes.csv'), episodes)
-                measured = [dict(decision_steps=r['decision_steps'], risk_loss=r['risk_loss'])
-                            for r in losses if r.get('risk_loss') is not None]
+                curve, measured = risk_loss_epochs(episodes, losses)
                 if measured:
-                    write_csv(prefix.with_name(prefix.name + '-risk-loss.csv'), measured)
+                    write_csv(prefix.with_name(prefix.name + '-risk-updates.csv'), measured)
+                    write_csv(prefix.with_name(prefix.name + '-risk-loss.csv'), curve)
+                    loss_series.append((label, curve))
                 train_series.append((label, episodes))
-                loss_series.append((label, measured))
             else:
                 path = prefix.with_suffix('.csv')
                 export(directory, path)
@@ -119,8 +177,8 @@ def plot(model_dirs, test_dirs, output):
                ('efficiency_reward_sum', 'Efficiency Reward (sum)')], 'episode',
                output / 'training' / 'metrics', 'Training diagnostics (raw episodes)')
     if any(rows for _, rows in loss_series):
-        render(loss_series, [('risk_loss', 'Risk Model Loss')], 'decision_steps',
-               output / 'training' / 'risk-loss', 'Measured risk updates only')
+        render(loss_series, [('risk_loss', 'Risk Model Loss')], 'epoch',
+               output / 'training' / 'risk-loss', 'Measured risk loss (epoch means; gaps remain missing)')
     if test_series:
         render(test_series, fields, 'simulation_steps', output / 'test' / 'metrics',
                'Frozen evaluation (cumulative, full horizon)')

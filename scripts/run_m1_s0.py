@@ -155,7 +155,8 @@ def main():
     parser.add_argument('--variant', choices=('both', 'm1', 's0'), default='both')
     parser.add_argument('--seed', type=int, default=11)
     parser.add_argument('--device', default='cuda', choices=('cuda', 'cpu'))
-    parser.add_argument('--protocol', type=Path, default=ROOT / 'plan/p5/m1_s0_single.json')
+    parser.add_argument('--protocol', type=Path, default=ROOT / 'plan/p5/m1_s0_optimized.json',
+                        help='Versioned optimized profile; pass m1_s0_single.json for historical behavior')
     parser.add_argument('--output-root', type=Path, default=ROOT / 'plan/p5/runs')
     parser.add_argument('--tensorboard-root', type=Path, default=ROOT / 'tensorboard_logs/p5')
     parser.add_argument('--prepare-only', action='store_true')

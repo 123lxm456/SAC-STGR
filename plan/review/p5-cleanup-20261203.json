@@ -1,0 +1,99 @@
+{
+  "deleted": [
+    {
+      "path": "plan/p5/runs",
+      "files": 653,
+      "bytes": 792172287.0,
+      "absent": true
+    },
+    {
+      "path": "tensorboard_logs/p5",
+      "files": 2,
+      "bytes": 8047764.0,
+      "absent": true
+    },
+    {
+      "path": "results/m1_s0_analysis",
+      "files": 53,
+      "bytes": 7769888.0,
+      "absent": true
+    }
+  ],
+  "obsolete_status_removed": true,
+  "protected_paths_present": true,
+  "python37_syntax": true,
+  "training_started": false,
+  "testing_started": false,
+  "approval_blocked": [],
+  "explicitly_approved_analysis_files_deleted": [
+    "plan/review/m1-optimization-20261203.md",
+    "plan/review/m1-optimization-20261203/observed-evidence.json"
+  ],
+  "user_confirmation": "Delete both files explicitly confirmed in this chat",
+  "temporary_logs_deleted": [
+    {
+      "path": "tmp/m1-s0-paired-final.log",
+      "bytes": 1730
+    },
+    {
+      "path": "tmp/m1-s0-paired-validation.log",
+      "bytes": 5116
+    },
+    {
+      "path": "tmp/m1-s0-resume-confirmed-20261203.log",
+      "bytes": 1959
+    },
+    {
+      "path": "tmp/m1-s0-resume-tests-20261203.log",
+      "bytes": 3809
+    },
+    {
+      "path": "tmp/m1-s0-resume-tests-final-20261203.log",
+      "bytes": 3477
+    },
+    {
+      "path": "tmp/m1-s0-resume-verified-20261203.log",
+      "bytes": 3510
+    },
+    {
+      "path": "tmp/m1-s0-single-final-check.log",
+      "bytes": 1360
+    },
+    {
+      "path": "tmp/m1-s0-single-tests-final.log",
+      "bytes": 1036
+    },
+    {
+      "path": "tmp/m1-s0-single-tests.log",
+      "bytes": 578
+    },
+    {
+      "path": "tmp/source-focused-plot.log",
+      "bytes": 1517
+    },
+    {
+      "path": "tmp/source-focused.log",
+      "bytes": 1307
+    },
+    {
+      "path": "tmp/source-preflight-final.log",
+      "bytes": 404
+    },
+    {
+      "path": "tmp/source-preflight.log",
+      "bytes": 398
+    },
+    {
+      "path": "tmp/source-unit-final.log",
+      "bytes": 58620
+    },
+    {
+      "path": "tmp/source-unit-initial.log",
+      "bytes": 31798
+    },
+    {
+      "path": "tmp/source-unit-verified.log",
+      "bytes": 52669
+    }
+  ]
+}

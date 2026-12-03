@@ -14,6 +14,8 @@ from run_candidate import load_protocol, run_logged
 
 
 def jobs_for(run, protocol, executable=None):
+    if protocol.get('profile') == 'm1-s0-paired-v1':
+        raise ValueError('Use run_m1_s0_paired.py for one-to-one paired tests, not a cross-product matrix')
     jobs = []
     worker = [executable or sys.executable, '-u', '-B', str(ROOT / 'scripts/p5_worker.py')]
     base = ['--plan', str(run / 'plan.json'), '--device', 'cuda']
@@ -61,12 +63,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-root', type=Path, default=ROOT / 'plan/p5/runs')
     parser.add_argument('--execute', action='store_true')
+    parser.add_argument('--protocol', type=Path, default=ROOT / 'plan/p5/protocol_optimized.json',
+                        help='Explicit versioned protocol; historical defaults remain available')
+    parser.add_argument('--tensorboard-root', type=Path,
+                        help='Shared external TensorBoard root for training jobs')
     parser.add_argument('--variants', nargs='+', choices=ALL_VARIANTS,
                         help='Explicit subset; its report is never marked as a complete seven-method matrix')
     args = parser.parse_args()
     if args.variants and len(set(args.variants)) != len(args.variants):
         parser.error('Duplicate experiment names')
-    protocol = load_protocol(ROOT / 'plan/p5/protocol.json', 'm1')
+    protocol = load_protocol(args.protocol, 'm1')
+    if protocol.get('profile') == 'm1-s0-paired-v1':
+        parser.error('Use scripts/run_m1_s0_paired.py for the six paired training/test tasks')
     readiness = dict(experiments=list(ALL_VARIANTS), mixed=mixed_readiness(protocol),
                      target_execution_completed=False)
     readiness['all_methods_ready'] = readiness['mixed']['ready']
@@ -77,12 +85,17 @@ def main():
         if platform.system() != 'Linux' or not torch.cuda.is_available() or '4090' not in torch.cuda.get_device_name(0):
             parser.error('Execution requires the target Linux/CUDA/RTX4090 environment')
     from algos.p5_experiment import make_directory, write_json
-    run = args.output_root.resolve() / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-original-v1')
+    run = args.output_root.resolve() / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+                                      + '-' + protocol.get('implementation_revision', protocol['version']))
     make_directory(run, new=True)
     plan = build_plan(run, protocol)
     jobs = jobs_for(run, protocol)
     if args.variants is not None:
         jobs = [job for job in jobs if job['variant'] in args.variants]
+    if args.tensorboard_root is not None:
+        for job in jobs:
+            if job['mode'] == 'train':
+                job['argv'] += ['--tensorboard-root', str(args.tensorboard_root.resolve())]
     write_json(run / 'selection.json', dict(variants=args.variants or list(ALL_VARIANTS),
                                            complete_matrix=set(args.variants or ALL_VARIANTS) == set(ALL_VARIANTS)))
     write_json(run / 'plan.json', plan)

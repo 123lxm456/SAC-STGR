@@ -1,0 +1,16 @@
+{
+  "tests_run": 215,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 5,
+  "skip_reasons": [
+    "CUDA is unavailable",
+    "CUDA is unavailable",
+    "CUDA is unavailable",
+    "CUDA is unavailable",
+    "CUDA is unavailable"
+  ],
+  "environment": "Windows CPU; MKL_THREADING_LAYER=SEQUENTIAL; only compatible pure-Python TensorBoard selected; existing tmp/validation-deps appended",
+  "evidence": "functional/synthetic only; no new SUMO training or evaluation"
+}

@@ -1,0 +1,18 @@
+test_incremental_logs_partial_writes_nulls_and_episode_axes (test_tensorboard_live.TensorBoardTests.test_incremental_logs_partial_writes_nulls_and_episode_axes) ... ok
+test_all_eight_groups_appear_once_on_both_road_types (test_p1.P1Tests.test_all_eight_groups_appear_once_on_both_road_types) ... ok
+test_buffer_uses_same_masked_padding_and_no_fake_safe_sample (test_p1.P1Tests.test_buffer_uses_same_masked_padding_and_no_fake_safe_sample) ... ok
+test_default_b0_cuda_optimizer_and_padding (test_p1.P1Tests.test_default_b0_cuda_optimizer_and_padding) ... skipped 'CUDA is unavailable'
+test_mask_excludes_padded_values_from_last_step_score (test_p1.P1Tests.test_mask_excludes_padded_values_from_last_step_score) ... \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\src\sac_rwb\algos\transformer_risk_model.py:171: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
+D:\Anaconda3\Lib\site-packages\torch\nn\modules\transformer.py:433: UserWarning: Support for mismatched src_key_padding_mask and mask is deprecated. Use same type for both instead.
+  src_key_padding_mask = F._canonical_mask(
+ok
+test_risk_update_requires_both_classes_and_keeps_optimizer (test_p1.P1Tests.test_risk_update_requires_both_classes_and_keeps_optimizer) ... \\wsl.localhost\Ubuntu\home\lxm\codes\SAC-STGR\src\sac_rwb\algos\transformer_risk_model.py:171: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+  self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
+ok
+test_sac_completes_five_optimizer_steps (test_p1.P1Tests.test_sac_completes_five_optimizer_steps) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 14.836s
+
+OK (skipped=1)

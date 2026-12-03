@@ -1,0 +1,13 @@
+test_actual_nonuniform_boundaries_and_absent_epoch (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_actual_nonuniform_boundaries_and_absent_epoch) ... ok
+test_method_colors_do_not_shift_when_s0_is_absent_from_loss_panel (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_method_colors_do_not_shift_when_s0_is_absent_from_loss_panel) ... ok
+test_mirror_backfills_historical_epoch_means_from_real_reward_endpoints (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_mirror_backfills_historical_epoch_means_from_real_reward_endpoints) ... ok
+test_render_keeps_epoch_gaps_in_the_plotted_line (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_render_keeps_epoch_gaps_in_the_plotted_line) ... ok
+test_risk_diagnostics_are_training_tags_and_s0_missing_values_stay_absent (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_risk_diagnostics_are_training_tags_and_s0_missing_values_stay_absent) ... ok
+test_s0_remains_missing_and_risk_scalar_requires_positive_count (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_s0_remains_missing_and_risk_scalar_requires_positive_count) ... ok
+test_same_poll_summary_race_reads_final_telemetry_before_epoch_completion (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_same_poll_summary_race_reads_final_telemetry_before_epoch_completion) ... ok
+test_wrong_epoch_and_uncovered_update_are_rejected (test_metric_epoch_alignment.MetricEpochAlignmentTests.test_wrong_epoch_and_uncovered_update_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.077s
+
+OK

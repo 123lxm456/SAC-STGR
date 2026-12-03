@@ -1,0 +1,57 @@
+{
+  "version": "original-v1",
+  "implementation_revision": "risk-balanced-20261203",
+  "metric_schema": "reference-cr-v1",
+  "research_run": true,
+  "main_variant": "m1",
+  "risk_variants": [
+    "m1"
+  ],
+  "policy_variants": [
+    "m1",
+    "s0"
+  ],
+  "training_seeds": [
+    11,
+    23,
+    37
+  ],
+  "online": {
+    "decision_steps": 300000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 1e-05,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500,
+    "episodes": 300
+  },
+  "evaluation": {
+    "simulation_steps": 1500,
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "densities": {
+      "nominal": 1.0
+    }
+  },
+  "label_protocol": "p4-h10-v1",
+  "reward_version": "source-reward-v1",
+  "risk_training": "50:50 unweighted BCE on retained real positive/negative H10 labels; independent RNG; centered bounded excess score; natural window diagnostic only",
+  "checkpoint_selection": "fixed final budget; no test selection",
+  "acceptance": "Only M1 and S0; three paired training/test RNG seeds; one evaluation per trained model; sample standard deviation across three seeds",
+  "storage": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "system_references_required": [],
+  "experiments": [
+    "m1",
+    "s0"
+  ],
+  "profile": "m1-s0-paired-v1",
+  "risk_training_mode": "balanced-retained-v1"
+}
