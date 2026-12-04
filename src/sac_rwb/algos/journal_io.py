@@ -7,6 +7,21 @@ import os
 from pathlib import Path
 
 
+def is_lfs_pointer(path):
+    """Recognize an unmaterialized Git LFS file without reading bulk data."""
+    path = Path(path)
+    if not path.is_file() or path.stat().st_size > 1024:
+        return False
+    with path.open('rb') as stream:
+        return stream.read(64).startswith(b'version https://git-lfs.github.com/spec/v1')
+
+
+def unmaterialized_journals(directory):
+    """List pointer stubs before a long validation pass, without downloading."""
+    return [p for p in sorted(Path(directory).rglob('*'))
+            if p.suffix in ('.gz', '.xz', '.jsonl', '.pth', '.pt') and is_lfs_pointer(p)]
+
+
 def journal_path(path):
     path = Path(path)
     if str(path).endswith(('.gz', '.xz')):
@@ -21,6 +36,9 @@ def journal_path(path):
 @contextmanager
 def open_journal(path, text=False):
     actual = journal_path(path)
+    if is_lfs_pointer(actual):
+        raise ValueError('Git LFS pointer is not materialized experiment data: {}. '
+                         'Run git lfs pull for this experiment before reading it.'.format(actual))
     if str(actual).endswith(('.gz', '.xz')):
         opener = lzma.open if str(actual).endswith('.xz') else gzip.open
         stream = opener(str(actual), 'rt' if text else 'rb', **({'encoding': 'utf-8'} if text else {}))

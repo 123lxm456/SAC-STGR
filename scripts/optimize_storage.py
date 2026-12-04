@@ -15,6 +15,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
+from algos.journal_io import is_lfs_pointer
 BLOCK = 1024 * 1024
 
 
@@ -143,9 +144,13 @@ def optimize(run, apply=False):
             metadata = json.loads(storage.read_text(encoding='utf-8'))
             for name in ('samples', 'events'):
                 base = job / 'online-data' / (name + '.jsonl')
-                if name in metadata and not any(Path(str(base) + ext).is_file() for ext in ('', '.gz', '.xz')):
-                    unavailable.append(str(base))
-    report = dict(run=str(run), applied=apply, completed_jobs=len(jobs), unavailable=unavailable,
+                if name in metadata:
+                    present = [Path(str(base) + ext) for ext in ('', '.gz', '.xz')
+                               if Path(str(base) + ext).is_file()]
+                    if not present:
+                        unavailable.append(str(base))
+                    unavailable.extend(str(p) for p in present if is_lfs_pointer(p))
+    report = dict(run=str(run), applied=apply, completed_jobs=len(jobs), unavailable=sorted(set(unavailable)),
                   candidate_bytes=sum(p.stat().st_size for p, _ in candidates), files=[], saved_bytes=0)
     if not apply:
         report['files'] = [dict(source=str(p), codec=c) for p, c in candidates]

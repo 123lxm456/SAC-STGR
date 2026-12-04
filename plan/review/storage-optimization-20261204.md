@@ -58,6 +58,7 @@ cd /home/lab2439/Work/LXM/SAC-STGR
 PY=/home/lab2439/anaconda3/envs/SAC_RWB/bin/python
 RUN="$PWD/plan/p5/runs/m1-s0-300ep-20261203T090407826661977"
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+git lfs pull --include="plan/p5/runs/m1-s0-300ep-20261203T090407826661977/**" --exclude="" origin
 "$PY" scripts/audit_storage.py --root "$RUN" > "plan/review/storage-server-before-$STAMP.json"
 "$PY" scripts/optimize_storage.py --run-dir "$RUN" > "plan/review/storage-server-preview-$STAMP.json"
 "$PY" scripts/optimize_storage.py --run-dir "$RUN" --apply > "plan/review/storage-server-migration-$STAMP.json" 2> "plan/review/storage-server-migration-$STAMP.log"
@@ -78,3 +79,9 @@ git lfs prune --verify-remote
 ```
 
 不要直接 `rm -rf .git/lfs`，不要把“模型权重存在”等同于“监督样本已备份”。没有自动执行 LFS 网络清理。
+
+## LFS 指针未取回时的校验恢复
+
+若校验报 `Not a gzipped file (b've')`，常见原因是 `.gz` 文件实际为以 `version https://git-lfs.github.com/spec/v1` 开头的 LFS 指针，而不是压缩损坏。Git 同步源码不代表全部大文件已还原。先对该实验执行上面的定向 `git lfs pull`，再仅重跑 verify 和优化后 audit，勿重新压缩、删除回执或覆盖已有 XZ。LFS pull 取回受版本管理的内容，不会主动覆盖本地修改的数据；取回失败需保留错误日志及备份。
+
+已补充 journal reader 的明确指针错误提示、verify 开始前对压缩日志/权重/JSONL 的指针预检、`--preflight-only` 只读检查，以及迁移报告中已有 XZ 指针的 unavailable 标识。预检不会将占位符视为已验证内容，也不自行发起网络下载。针对本次修复运行 23 项回归：22 通过，1 项 SUMO 条件测试跳过，记录在 `storage-lfs-verification-tests-20261204.log`。

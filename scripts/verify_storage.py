@@ -8,7 +8,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src/sac_rwb'), str(ROOT / 'scripts')]
-from algos.journal_io import journal_digest_size, journal_path
+from algos.journal_io import journal_digest_size, journal_path, unmaterialized_journals
 from algos.p4_data import sha_file
 from algos.p5_metrics import audit_physical
 from export_test_curves import export
@@ -16,6 +16,11 @@ from export_test_curves import export
 
 def verify(run):
     run = Path(run).resolve(strict=True)
+    pointers = unmaterialized_journals(run)
+    if pointers:
+        raise ValueError('Git LFS pointer files are not materialized ({} files); '
+                         'fetch their real content before verification. No archive is modified.\n{}'.format(
+                             len(pointers), '\n'.join(str(p) for p in pointers)))
     checked = dict(archives=0, checkpoints=0, weight_files_loaded=0, training_episodes=0, test_curves=0,
                    unavailable_risk_samples=[], original_risk_sample_gzip_bytes=0)
     receipt = run / 'storage-archive.jsonl'
@@ -87,7 +92,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir', type=Path, required=True)
     parser.add_argument('--require-complete', action='store_true', help='Fail if any risk journal is unavailable')
+    parser.add_argument('--preflight-only', action='store_true', help='List unmaterialized Git LFS pointers without reading archives')
     args = parser.parse_args()
+    if args.preflight_only:
+        pointers = unmaterialized_journals(args.run_dir.resolve(strict=True))
+        print(json.dumps(dict(lfs_pointers=[str(p) for p in pointers], ready=not pointers), indent=2))
+        sys.exit(1 if pointers else 0)
     report = verify(args.run_dir)
     print(json.dumps(report, indent=2))
     if args.require_complete and not report['all_risk_samples_available']:
