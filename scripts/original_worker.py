@@ -45,6 +45,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
         telemetry = (output / 'training.jsonl').open('x', encoding='utf-8')
         cleanup.callback(telemetry.close)
         writer = None
+        directory = None
         if tensorboard_root is not None:
             from tensorboard_live import ScalarWriter
             directory = Path(tensorboard_root) / output.parents[2].name / ('ppo-' + str(seed))
@@ -124,7 +125,12 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                       critic_parameter_count=sum(p.numel() for p in agent.critic.parameters()),
                       risk_parameter_count=0,
                       network_config=agent.network_config, initialized_from_scratch=True,
+                      storage_configuration=protocol.get('storage', {}),
+                      effective_journal_storage=dict(physical=compression, rewards='gzip',
+                                                     risk=None, replay=None),
                       training_seconds=time.monotonic() - started, rewards=rewards.summary())
+        if directory is not None:
+            report['tensorboard_logdir'] = str(directory.resolve())
         if protocol.get('metric_schema'):
             from experiment_plan import protocol_hash
             report.update(metric_schema=protocol['metric_schema'], implementation_revision=protocol['implementation_revision'],

@@ -11,15 +11,16 @@ ALL_VARIANTS = SAC_VARIANTS + SYSTEM_VARIANTS
 def validate_protocol(protocol):
     if protocol.get('version') != VERSION:
         raise ValueError('The current entry requires original-v1')
-    if protocol.get('main_variant') != 'm1':
-        raise ValueError('The complete model must be m1')
+    ppo_paired = protocol.get('profile') == 'ppo-paired-v1'
+    if protocol.get('main_variant') != ('ppo' if ppo_paired else 'm1'):
+        raise ValueError('The main variant must be ' + ('ppo' if ppo_paired else 'm1'))
     if (protocol.get('implementation_revision') == 'risk-balanced-20261203' and
             protocol.get('metric_schema') != 'reference-cr-v1'):
         raise ValueError('Optimized runs require the unchanged reference-cr-v1 metric schema')
     single = protocol.get('profile') == 'm1-s0-single-v1'
-    paired = protocol.get('profile') == 'm1-s0-paired-v1'
+    paired = protocol.get('profile') in ('m1-s0-paired-v1', 'ppo-paired-v1')
     limited = single or paired
-    if protocol.get('profile') not in (None, 'm1-s0-single-v1', 'm1-s0-paired-v1'):
+    if protocol.get('profile') not in (None, 'm1-s0-single-v1', 'm1-s0-paired-v1', 'ppo-paired-v1'):
         raise ValueError('Unknown execution profile')
     if single and protocol.get('research_run') is not False:
         raise ValueError('A single seed is a descriptive run, not multi-seed research acceptance')
@@ -29,6 +30,8 @@ def validate_protocol(protocol):
                           ('policy_variants', ('m1', 's0') if limited else LEARNING_VARIANTS),
                           ('system_references_required', () if limited else SYSTEM_VARIANTS),
                           ('experiments', ('m1', 's0') if limited else ALL_VARIANTS)):
+        if ppo_paired:
+            expected = () if key == 'risk_variants' else ('ppo',)
         values = protocol.get(key, [])
         if len(values) != len(expected) or set(values) != set(expected):
             raise ValueError('Unexpected or missing experiments in ' + key)
@@ -47,6 +50,8 @@ def validate_protocol(protocol):
                 or protocol['online'].get('episodes') != 100):
             raise ValueError('The single profile requires exactly 100 episodes of 1,000 decisions')
     elif paired:
+        if ppo_paired and seeds != [11, 23, 37]:
+            raise ValueError('PPO must retain the historical M1/S0 seeds 11, 23, 37')
         if (len(seeds) != 3 or len(set(seeds)) != 3 or test != seeds
                 or any(type(s) is not int or s < 0 for s in seeds)):
             raise ValueError('Three unique common training/test seeds in matching order are required')
@@ -86,4 +91,13 @@ def validate_protocol(protocol):
         raise ValueError('risk_positive_prior_floor must lie in [0, 0.5)')
     if any(key in protocol for key in ('offline', 'calibration', 'sensitivity', 'extra_ablations')):
         raise ValueError('Additional experiments are outside the requested scope')
+    if ppo_paired:
+        expected_ppo = dict(rollout_decisions=1000, gamma=0.99, gae_lambda=0.95,
+                            clip_ratio=0.2, epochs=10, batch_size=256, learning_rate=0.0003)
+        if protocol.get('ppo') != expected_ppo:
+            raise ValueError('PPO paired profile requires the existing baseline hyperparameters')
+        if protocol.get('metric_schema') != 'reference-cr-v1' or protocol.get('reward_version') != 'source-reward-v1':
+            raise ValueError('PPO must retain the historical metric and common reward definitions')
+        if protocol.get('storage', {}).get('journal_compression') != 'gzip':
+            raise ValueError('PPO paired physical journals must use gzip')
     return protocol

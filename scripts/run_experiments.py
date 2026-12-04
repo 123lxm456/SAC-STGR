@@ -14,8 +14,8 @@ from run_candidate import load_protocol, run_logged
 
 
 def jobs_for(run, protocol, executable=None):
-    if protocol.get('profile') == 'm1-s0-paired-v1':
-        raise ValueError('Use run_m1_s0_paired.py for one-to-one paired tests, not a cross-product matrix')
+    if protocol.get('profile') in ('m1-s0-paired-v1', 'ppo-paired-v1'):
+        raise ValueError('Use the dedicated paired entry for one-to-one tests, not a cross-product matrix')
     jobs = []
     worker = [executable or sys.executable, '-u', '-B', str(ROOT / 'scripts/p5_worker.py')]
     base = ['--plan', str(run / 'plan.json'), '--device', 'cuda']
@@ -73,8 +73,8 @@ def main():
     if args.variants and len(set(args.variants)) != len(args.variants):
         parser.error('Duplicate experiment names')
     protocol = load_protocol(args.protocol, 'm1')
-    if protocol.get('profile') == 'm1-s0-paired-v1':
-        parser.error('Use scripts/run_m1_s0_paired.py for the six paired training/test tasks')
+    if protocol.get('profile') in ('m1-s0-paired-v1', 'ppo-paired-v1'):
+        parser.error('Use scripts/run_m1_s0_paired.py or scripts/run_ppo_paired.py for paired tasks')
     readiness = dict(experiments=list(ALL_VARIANTS), mixed=mixed_readiness(protocol),
                      target_execution_completed=False)
     readiness['all_methods_ready'] = readiness['mixed']['ready']

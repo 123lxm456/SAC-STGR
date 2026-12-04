@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 import statistics
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
@@ -19,16 +20,81 @@ from run_m1_s0 import write_commands
 METRICS = (('aql', 'veh'), ('awt', 's'), ('reference_cr_percent', '%'))
 
 
-def load_profile(path):
+def align_reference_routes(plan, run, reference):
+    """Reuse verified route bytes across Python XML attribute/newline conventions.
+
+    Only the newly generated run is written. Require identical XML semantics
+    before copying, and verify the reference against its recorded scene IDs.
+    """
+    from algos.p4_data import sha_file
+    reference = Path(reference).resolve(strict=True)
+    historical = json.loads((reference / 'plan.json').read_text(encoding='utf-8'))
+    if historical['input_sha256'] != plan['input_sha256']:
+        raise ValueError('Traffic network, route source or SUMO configuration changed from M1/S0')
+
+    def content(node):
+        return (node.tag, sorted(node.attrib.items()), (node.text or '').strip(),
+                (node.tail or '').strip(), [content(child) for child in node])
+
+    routes = []
+    for split in ('train', 'validation', 'test', 'test-nominal'):
+        source = reference / 'scenarios' / split / 'routes.xml'
+        destination = run / 'scenarios' / split / 'routes.xml'
+        if sha_file(source) != historical['scenarios'][split]['scenario_id']:
+            raise ValueError('Historical route file changed: ' + split)
+        if content(ET.parse(str(source)).getroot()) != content(ET.parse(str(destination)).getroot()):
+            raise ValueError('Generated traffic differs from historical M1/S0: ' + split)
+        routes.append((split, source, destination))
+    for split, source, destination in routes:
+        destination.write_bytes(source.read_bytes())
+        plan['scenarios'][split]['scenario_id'] = sha_file(destination)
+    manifest_path = run / 'scenarios/scenarios.json'
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    for split in manifest['scenarios']:
+        manifest['scenarios'][split] = plan['scenarios'][split]
+    manifest_path.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    plan['scenario_sha256'] = {str(p.resolve()): sha_file(p)
+                               for p in (run / 'scenarios').rglob('*') if p.is_file()}
+
+
+def verify_comparison_reference(plan, reference):
+    """Require PPO's common scenario/reward/budget to match the completed M1/S0 run."""
+    from algos.p4_data import sha_file
+    reference = Path(reference).resolve(strict=True)
+    historical = json.loads((reference / 'plan.json').read_text(encoding='utf-8'))
+    summary = json.loads((reference / 'summary.json').read_text(encoding='utf-8'))
+    old, new = historical['protocol'], plan['protocol']
+    if old.get('profile') != 'm1-s0-paired-v1' or not summary.get('completed'):
+        raise ValueError('Comparison reference must be a completed M1/S0 paired run')
+    for key in ('training_seeds', 'evaluation', 'metric_schema', 'reward_version', 'storage'):
+        if old.get(key) != new.get(key):
+            raise ValueError('PPO comparison reference differs in ' + key)
+    for key in ('episodes', 'episode_decisions', 'decision_steps'):
+        if old['online'].get(key) != new['online'].get(key):
+            raise ValueError('PPO comparison reference differs in online.' + key)
+    if historical['input_sha256'] != plan['input_sha256']:
+        raise ValueError('Traffic network, route source or SUMO configuration changed from M1/S0')
+    for split in ('train', 'test-nominal'):
+        for key in ('scenario_id', 'route_hashes'):
+            if historical['scenarios'][split][key] != plan['scenarios'][split][key]:
+                raise ValueError('PPO comparison scenario differs: ' + split + '.' + key)
+    evidence = dict(run_dir=str(reference), plan_sha256=sha_file(reference / 'plan.json'),
+                    summary_sha256=sha_file(reference / 'summary.json'))
+    if plan.get('comparison_reference', evidence) != evidence:
+        raise ValueError('Frozen comparison reference changed')
+    return evidence
+
+
+def load_profile(path, profile='m1-s0-paired-v1'):
     protocol = json.loads(Path(path).read_text(encoding='utf-8-sig'))
-    if protocol.get('profile') != 'm1-s0-paired-v1':
-        raise ValueError('This entry requires plan/p5/m1_s0_paired.json')
+    if protocol.get('profile') != profile:
+        raise ValueError('This entry requires profile ' + profile)
     return validate_protocol(protocol)
 
 
 def jobs_for(run, protocol, device, tensorboard_root):
     jobs = []
-    for variant in ('m1', 's0'):
+    for variant in protocol['experiments']:
         for seed in protocol['training_seeds']:
             model = run / 'online' / variant / str(seed)
             tested = run / 'closed-loop' / variant / str(seed) / 'nominal' / str(seed)
@@ -77,7 +143,7 @@ def summarize(run, plan, jobs):
             raise ValueError('Test used a different seed or checkpoint')
         per_seed.append(dict(method=job['variant'], seed=job['seed'],
             training=job['model_dir'], test=job['output'], **result['metrics']))
-    for method in ('m1', 's0'):
+    for method in protocol['experiments']:
         rows = [r for r in per_seed if r['method'] == method]
         if sorted(r['seed'] for r in rows) != sorted(protocol['training_seeds']):
             raise ValueError('Incomplete or duplicated paired seed results')
@@ -113,8 +179,10 @@ def execute(run, plan, jobs, phase):
     from summarize_experiments import audit_result
     verify_plan(plan)
     protocol = plan['protocol']
-    if len(jobs) != 12:
-        raise ValueError('Exactly six training and six paired test jobs are required')
+    if protocol.get('profile') == 'ppo-paired-v1':
+        verify_comparison_reference(plan, plan['comparison_reference']['run_dir'])
+    if len(jobs) != 2 * len(protocol['experiments']) * len(protocol['training_seeds']):
+        raise ValueError('Exactly one training and one paired test per method/seed are required')
     train_argv = jobs[0]['argv']
     expected = jobs_for(run, protocol, train_argv[train_argv.index('--device') + 1],
                         Path(train_argv[train_argv.index('--tensorboard-root') + 1]))
@@ -160,14 +228,20 @@ def execute(run, plan, jobs, phase):
         summarize(run, plan, jobs)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(profile='m1-s0-paired-v1', protocol_name='m1_s0_paired.json'):
+    description = ('Three PPO trainings (300 x 1000 decisions) and three same-seed frozen '
+                   '1500-step tests.' if profile == 'ppo-paired-v1' else __doc__)
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--phase', choices=('all', 'train', 'test'), default='all')
-    parser.add_argument('--protocol', type=Path, default=ROOT / 'plan/p5/m1_s0_paired.json')
+    parser.add_argument('--protocol', type=Path, default=ROOT / 'plan/p5' / protocol_name)
     parser.add_argument('--run-dir', type=Path, help='New exact directory for all/train; existing trained directory for test')
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
     parser.add_argument('--tensorboard-root', type=Path, default=ROOT / 'tensorboard_logs/p5')
     parser.add_argument('--prepare-only', action='store_true')
+    if profile == 'ppo-paired-v1':
+        parser.add_argument('--reference-run', type=Path, default=ROOT / 'plan/p5/runs' /
+                            'm1-s0-300ep-20261203T090407826661977',
+                            help='Completed historical M1/S0 run used to audit comparison fairness')
     args = parser.parse_args()
     if args.phase == 'test' and (args.run_dir is None or args.prepare_only):
         parser.error('Standalone test requires --run-dir and cannot use --prepare-only')
@@ -179,24 +253,28 @@ def main():
         run = args.run_dir.resolve(strict=True)
         plan = json.loads((run / 'plan.json').read_text())
         validate_protocol(plan['protocol'])
-        if plan['protocol'].get('profile') != 'm1-s0-paired-v1':
+        if plan['protocol'].get('profile') != profile:
             parser.error('Selected run is not the three-seed paired profile')
         jobs = json.loads((run / 'jobs.json').read_text())
         for job in jobs:
             job['argv'][job['argv'].index('--device') + 1] = args.device
     else:
-        protocol = load_profile(args.protocol)
+        protocol = load_profile(args.protocol, profile)
         from algos.p5_experiment import make_directory, write_json
         run = (args.run_dir or ROOT / 'plan/p5/runs' / (
-            datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-m1-s0-paired')).resolve()
+            datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '-' + profile)).resolve()
         make_directory(run, new=True)
         plan = build_plan(run, protocol)
+        if profile == 'ppo-paired-v1':
+            align_reference_routes(plan, run, args.reference_run)
+            plan['comparison_reference'] = verify_comparison_reference(plan, args.reference_run)
         jobs = jobs_for(run, protocol, args.device, args.tensorboard_root.resolve())
         write_json(run / 'plan.json', plan)
         write_json(run / 'jobs.json', jobs)
-        write_json(run / 'selection.json', dict(variants=['m1', 's0'], paired_seeds=protocol['training_seeds']))
+        write_json(run / 'selection.json', dict(variants=protocol['experiments'], paired_seeds=protocol['training_seeds']))
     print('Run directory: ' + str(run), flush=True)
-    print('6 trainings: 300 x 1000 decisions; 6 paired tests: 1500 simulation steps', flush=True)
+    count = len(plan['protocol']['experiments']) * len(plan['protocol']['training_seeds'])
+    print('{} trainings: 300 x 1000 decisions; {} paired tests: 1500 simulation steps'.format(count, count), flush=True)
     if not args.prepare_only:
         execute(run, plan, jobs, args.phase)
     return 0
