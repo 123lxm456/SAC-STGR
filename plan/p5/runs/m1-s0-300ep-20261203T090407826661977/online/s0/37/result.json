@@ -1,0 +1,72 @@
+{
+  "completed": true,
+  "variant": "s0",
+  "seed": 37,
+  "decision_steps": 300000,
+  "rewards": {
+    "reward_sum": 32791411.412074476,
+    "reward_count": 5112773,
+    "reward_mean": 6.413625524167506,
+    "reward_decisions": 300000,
+    "efficiency_reward_sum": -1470397.1867559305,
+    "efficiency_reward_count": 5112773,
+    "efficiency_reward_mean": -0.287592894649524,
+    "risk_reward_sum": 0.0,
+    "risk_reward_count": 5112773,
+    "risk_reward_mean": 0.0,
+    "collision_reward_sum": 34261808.598830424,
+    "collision_reward_count": 5112773,
+    "collision_reward_mean": 6.701218418817034
+  },
+  "sac_updates": 149005,
+  "risk_updates": 0,
+  "risk_update_attempts": 0,
+  "safe_pool": 0,
+  "collision_pool": 0,
+  "initial_actor_sha256": "b326f22946fa049fcbd637f75f3794cd55f38e2f1f41d40cc35fd66098ed624e",
+  "actor_sha256": "dec2f74758611a52a9255acefd59ae641643178c87fc5efcff7104229fa4cf3b",
+  "risk_sha256": null,
+  "risk_supervision": null,
+  "inference": {
+    "calls": 0
+  },
+  "risk_parameter_count": 0,
+  "policy_parameter_count": 91650,
+  "critic_parameter_count": 183298,
+  "training_seconds": 14015.956995805958,
+  "network_config": {
+    "p5_variant": "s0"
+  },
+  "initialized_from_scratch": true,
+  "protocol_version": "original-v1",
+  "reward_version": "source-reward-v1",
+  "final_risk_weight": 0.0,
+  "natural_window_size": 0,
+  "natural_prevalence": null,
+  "risk_score_mean": null,
+  "risk_score_fraction_above_half": null,
+  "online_hyperparameters": {
+    "decision_steps": 300000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 1e-05,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500,
+    "episodes": 300
+  },
+  "risk_training_mode": "balanced-retained-v1",
+  "risk_score_interpretation": "50:50 discriminative score, not a natural collision probability",
+  "risk_reward_mapping": "gate * max(0, 2*score-1); common coefficient -3 in Env",
+  "risk_sampling": null,
+  "risk_random_stream": "private Python sampler; isolated per-update torch seed",
+  "storage_configuration": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "tensorboard_logdir": "/home/lab2439/Work/LXM/SAC-STGR/tensorboard_logs/p5/m1-s0-300ep-20261203T090407826661977/s0-37",
+  "metric_schema": "reference-cr-v1",
+  "implementation_revision": "risk-balanced-20261203",
+  "protocol_sha256": "b85aa341a6d409389d022a6ec36e01b6713d7b0b29397bb86e4f29543255192d"
+}
