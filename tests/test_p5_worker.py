@@ -176,12 +176,14 @@ class WorkerTests(unittest.TestCase):
                     self.assertEqual(result['rewards']['reward_sum'], -240.)
                     self.assertEqual(result['rewards']['reward_count'], 480)
                     self.assertEqual(result['rewards']['reward_mean'], -.5)
-                    reward_rows = [json.loads(line) for line in (output / 'rewards.jsonl').read_text().splitlines()]
+                    from algos.journal_io import open_journal
+                    with open_journal(output / 'rewards.jsonl', text=True) as stream:
+                        reward_rows = [json.loads(line) for line in stream]
                     self.assertEqual(len(reward_rows), 60)
                     self.assertEqual([row['decision_steps'] for row in reward_rows], list(range(1, 61)))
                     reward_episode = json.loads((output / 'reward-episode-0000.json').read_text())
                     self.assertEqual(reward_episode['reward_sum'], -120.)
-                    self.assertTrue((output / 'online-data/samples.jsonl.gz').is_file())
+                    self.assertTrue((output / 'online-data/samples.jsonl.xz').is_file())
                     progress = json.loads((output / 'progress.json').read_text())
                     self.assertEqual(progress['phase'], 'completed')
                     self.assertEqual(progress['decision_steps'], 60)

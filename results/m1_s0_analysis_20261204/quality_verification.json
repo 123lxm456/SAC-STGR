@@ -1,0 +1,159 @@
+{
+  "status": "passed",
+  "source_hashes_rechecked": 5432,
+  "training_rows": 1800,
+  "test_rows": 9000,
+  "complete_test_runs": 6,
+  "risk_missing_epoch1": true,
+  "s0_loss_not_fabricated": true,
+  "main_table_independently_recomputed": true,
+  "block_reconstruction_checked": true,
+  "figure_count": 16,
+  "report_image_links": 4,
+  "images": [
+    {
+      "name": "test_all_seeds_raw.png",
+      "width": 4552,
+      "height": 2752,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_aql.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_awt.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_cr_detail.png",
+      "width": 3292,
+      "height": 1312,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_nonoverlapping_blocks.png",
+      "width": 4282,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_overview.png",
+      "width": 4282,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_reference_cr_percent.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_all_seeds_raw.png",
+      "width": 4552,
+      "height": 5452,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_aql.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_awt.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_efficiency_reward_sum.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_normalized_reward.png",
+      "width": 3292,
+      "height": 1222,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_overview.png",
+      "width": 3292,
+      "height": 3742,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_reference_cr_percent.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_reward_sum.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_risk_loss.png",
+      "width": 1627,
+      "height": 1267,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    }
+  ]
+}

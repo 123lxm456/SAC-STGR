@@ -8,6 +8,7 @@ import os, sys
 sys.path.append(os.getcwd())
 from core.costomized_data_structures import Namespace
 from copy import deepcopy
+from core.output_storage import compressed_dump_options
 
 class SubscribeDef:
     def __init__(self, tc_module, subs):
@@ -74,6 +75,7 @@ class SUMO(object):
             'log': 'sumolog',
             'seed': self.seed
         }
+        sumo_args.update(compressed_dump_options(self.cfg))
         cmd = ['sumo-gui' if self.render else 'sumo']
         for k, v in sumo_args.items():
             cmd.extend(['--%s' % k, self.val_to_str(v)] if v is not None else [])

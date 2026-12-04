@@ -1,0 +1,187 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+test_closed_job_migration_preserves_metadata_models_and_all_bytes (test_storage_archive.StorageArchiveTests) ... {"source": "/home/lxm/codes/SAC-STGR/tmpxtaxhfu0/online/m1/1/rewards.jsonl", "archive": "/home/lxm/codes/SAC-STGR/tmpxtaxhfu0/online/m1/1/rewards.jsonl.gz", "codec": "gzip", "logical_sha256": "66935b17f3c392fff45bade8e3eb6a3836d8f212b1c7fc0f6f92db1158378cb4", "logical_bytes": 280000, "before_bytes": 280000, "after_bytes": 907, "saved_bytes": 279093}
+{"source": "/home/lxm/codes/SAC-STGR/tmpxtaxhfu0/online/m1/1/online-data/samples.jsonl.gz", "archive": "/home/lxm/codes/SAC-STGR/tmpxtaxhfu0/online/m1/1/online-data/samples.jsonl.xz", "codec": "xz", "logical_sha256": "66935b17f3c392fff45bade8e3eb6a3836d8f212b1c7fc0f6f92db1158378cb4", "logical_bytes": 280000, "before_bytes": 921, "after_bytes": 228, "saved_bytes": 693}
+ok
+test_conflict_retains_source_and_matching_duplicate_recovers (test_storage_archive.StorageArchiveTests) ... ok
+test_original_metadata_mismatch_keeps_source (test_storage_archive.StorageArchiveTests) ... ok
+test_pointer_not_compressed_or_deleted (test_storage_archive.StorageArchiveTests) ... ok
+test_review_export_excludes_all_bulk_journal_encodings (test_storage_archive.StorageArchiveTests) ... ok
+test_rewards_compress_without_changing_summary_or_precision (test_storage_archive.StorageArchiveTests) ... ok
+test_sumo_native_gzip_preserves_all_simulation_rows (test_storage_archive.StorageArchiveTests) ... skipped 'SUMO unavailable'
+test_sumo_only_compresses_an_already_enabled_dump (test_storage_archive.StorageArchiveTests) ... ok
+test_truncated_input_retained_and_no_partial_archive (test_storage_archive.StorageArchiveTests) ... ok
+test_unfinished_job_is_never_selected (test_storage_archive.StorageArchiveTests) ... ok
+test_xz_is_byte_exact_even_with_per_record_flush (test_storage_archive.StorageArchiveTests) ... ok
+test_binary_hash_streams_and_logical_jsonl_hash_survives_compression (test_efficient_storage.EfficientStorageTests) ... ok
+test_compressed_and_raw_risk_datasets_have_identical_labels_bytes_fingerprints (test_efficient_storage.EfficientStorageTests) ... ok
+test_cuda_replay_indices_and_values_match_original (test_efficient_storage.EfficientStorageTests) ... ok
+test_finished_run_compression_preserves_bytes_models_and_training_monitor (test_efficient_storage.EfficientStorageTests) ... Verified 2900 -> 81 bytes: samples.jsonl
+ok
+test_five_sac_updates_match_device_replay_exactly (test_efficient_storage.EfficientStorageTests) ... ok
+test_native_compressed_reader_checks_footer_on_early_close (test_efficient_storage.EfficientStorageTests) ... ok
+test_replay_wraparound_exact_samples_rng_and_owned_cleanup (test_efficient_storage.EfficientStorageTests) ... ok
+test_unfinished_run_and_conflicting_gzip_are_rejected_without_deleting_raw (test_efficient_storage.EfficientStorageTests) ... ok
+test_changed_training_hyperparameters_rejected_before_environment_start (test_p5_worker.WorkerTests) ... ok
+test_checkpoint_save_failure_cleans_owned_disk_replay (test_p5_worker.WorkerTests) ... /home/lxm/codes/SAC-STGR/tmpwt69o73b/review/p5-review-run-20261204T121745443655Z.tar.gz
+[initializing] Initializing M1/comparison model and replay buffer
+[failed] OSError: synthetic disk full
+ok
+test_main_v3_shared_training_and_episode_physical_audits (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~12s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~2s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~2s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=0s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+ok
+test_modified_risk_checkpoint_rejected_before_environment_start (test_p5_worker.WorkerTests) ... ok
+test_training_and_fixed_horizon_evaluation_reuse_p4_runtime_without_sumo (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[progress] 60/60 (100.0%) episode=1 sim_step=61 SAC_updates=5 risk_updates=0 elapsed=0s ETA~0s
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[progress] 60/60 (100.0%) episode=1 sim_step=61 SAC_updates=5 risk_updates=0 elapsed=0s ETA~0s
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[progress] 60/60 (100.0%) episode=1 sim_step=61 SAC_updates=5 risk_updates=0 elapsed=0s ETA~0s
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+ok
+test_training_failure_records_failed_status_without_success_result (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[failed] RuntimeError: synthetic startup failure
+ok
+test_components_and_episode_reset_use_exact_measured_denominators (test_reward_logging.RewardLoggingTests) ... ok
+test_stale_nonfinite_and_inconsistent_components_fail_before_recording (test_reward_logging.RewardLoggingTests) ... ok
+test_unavailable_components_are_omitted_without_zero_fill (test_reward_logging.RewardLoggingTests) ... ok
+test_incremental_logs_partial_writes_nulls_and_episode_axes (test_tensorboard_live.TensorBoardTests) ... ok
+test_all_six_trainings_and_tests_and_three_seed_sample_sd (test_m1_s0_paired.PairedTests) ... [job] train-m1-11
+[job] evaluate-m1-11
+[job] train-m1-23
+[job] evaluate-m1-23
+[job] train-m1-37
+[job] evaluate-m1-37
+[job] train-s0-11
+[job] evaluate-s0-11
+[job] train-s0-23
+[job] evaluate-s0-23
+[job] train-s0-37
+[job] evaluate-s0-37
+[job] evaluate-m1-11
+[job] evaluate-m1-23
+[job] evaluate-m1-37
+[job] evaluate-s0-11
+[job] evaluate-s0-23
+[job] evaluate-s0-37
+ok
+test_exact_budget_seed_matching_and_no_extra_methods (test_m1_s0_paired.PairedTests) ... ok
+test_failed_training_stops_before_dependent_test (test_m1_s0_paired.PairedTests) ... [job] train-m1-11
+ok
+test_generic_matrix_rejects_paired_profile (test_m1_s0_paired.PairedTests) ... ok
+test_prepare_only_builds_frozen_twelve_job_plan_without_workers (test_m1_s0_paired.PairedTests) ... Run directory: /home/lxm/codes/SAC-STGR/tmpfhmz2e4t/fresh
+6 trainings: 300 x 1000 decisions; 6 paired tests: 1500 simulation steps
+ok
+test_standalone_test_rejects_failed_training_exit_before_reading_model (test_m1_s0_paired.PairedTests) ... ok
+test_twelve_jobs_pair_own_model_seed_paths_and_tensorboard (test_m1_s0_paired.PairedTests) ... ok
+test_actual_nonuniform_boundaries_and_absent_epoch (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_method_colors_do_not_shift_when_s0_is_absent_from_loss_panel (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_mirror_backfills_historical_epoch_means_from_real_reward_endpoints (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_render_keeps_epoch_gaps_in_the_plotted_line (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_risk_diagnostics_are_training_tags_and_s0_missing_values_stay_absent (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_s0_remains_missing_and_risk_scalar_requires_positive_count (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_same_poll_summary_race_reads_final_telemetry_before_epoch_completion (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_wrong_epoch_and_uncovered_update_are_rejected (test_metric_epoch_alignment.MetricEpochAlignmentTests) ... ok
+test_changed_protocol_or_common_corpus_refuses_reuse (test_p5_reuse.ReuseTests) ... ok
+test_complete_task_is_copied_with_original_argv_log_exitcode_and_hashes (test_p5_reuse.ReuseTests) ... Validating reusable task: offline-b0-11
+Reused verified task: offline-b0-11
+ok
+test_missing_raw_journals_cannot_turn_a_review_snapshot_into_training_evidence (test_p5_reuse.ReuseTests) ... Validating reusable task: train-b0-11
+ok
+test_modified_inherited_weights_or_original_failure_are_rejected (test_p5_reuse.ReuseTests) ... Validating reusable task: offline-b0-11
+Reused verified task: offline-b0-11
+ok
+test_online_reuse_keeps_raw_journal_links_and_origin_metadata (test_p5_reuse.ReuseTests) ... Validating reusable task: train-b0-11
+Reused verified task: train-b0-11
+ok
+test_only_complete_commands_and_matching_training_dependencies_are_selected (test_p5_reuse.ReuseTests) ... ok
+test_orphan_worker_detection_matches_exact_project_script (test_p5_reuse.ReuseTests) ... ok
+test_relocated_origin_and_compressed_journals_keep_provenance_checks (test_p5_reuse.ReuseTests) ... Validating reusable task: train-b0-11
+Reused verified task: train-b0-11
+ok
+test_runtime_change_and_missing_provenance_are_rejected (test_p5_reuse.ReuseTests) ... Validating reusable task: offline-b0-11
+Reused verified task: offline-b0-11
+ok
+test_exception_is_recorded_without_hiding_original_failure (test_training_progress.ProgressTests) ... ok
+test_incomplete_or_regressing_steps_are_not_success (test_training_progress.ProgressTests) ... ok
+test_initial_status_step_and_time_intervals_and_completion (test_training_progress.ProgressTests) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 9.855s
+
+OK (skipped=1)

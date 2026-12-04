@@ -1,0 +1,80 @@
+Collecting lxml==5.4.0
+  Downloading lxml-5.4.0-cp38-cp38-manylinux_2_28_x86_64.whl.metadata (3.2 kB)
+Downloading lxml-5.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (5.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 1.5 MB/s eta 0:00:00
+Installing collected packages: lxml
+Successfully installed lxml-5.4.0
+
+[notice] A new release of pip is available: 24.3.1 -> 25.0.1
+[notice] To update, run: /home/lxm/miniconda3/envs/gsmarl/bin/python -m pip install --upgrade pip
+Collecting importlib-metadata
+  Downloading importlib_metadata-8.5.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting cloudpickle
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting gym-notices
+  Using cached gym_notices-0.1.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting zipp>=3.20 (from importlib-metadata)
+  Downloading zipp-3.20.2-py3-none-any.whl.metadata (3.7 kB)
+Downloading importlib_metadata-8.5.0-py3-none-any.whl (26 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached gym_notices-0.1.0-py3-none-any.whl (3.3 kB)
+Downloading zipp-3.20.2-py3-none-any.whl (9.2 kB)
+Installing collected packages: gym-notices, zipp, cloudpickle, importlib-metadata
+Successfully installed cloudpickle-3.1.3 gym-notices-0.1.0 importlib-metadata-8.5.0 zipp-3.20.2
+
+[notice] A new release of pip is available: 24.3.1 -> 25.0.1
+[notice] To update, run: /home/lxm/miniconda3/envs/gsmarl/bin/python -m pip install --upgrade pip
+Collecting matplotlib==3.7.5
+  Downloading matplotlib-3.7.5-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.7 kB)
+Collecting numpy==1.24.4
+  Using cached numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.7.5)
+  Downloading contourpy-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.9 kB)
+Collecting cycler>=0.10 (from matplotlib==3.7.5)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.7.5)
+  Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (102 kB)
+Collecting kiwisolver>=1.0.1 (from matplotlib==3.7.5)
+  Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl.metadata (6.3 kB)
+Collecting packaging>=20.0 (from matplotlib==3.7.5)
+  Using cached packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=6.2.0 (from matplotlib==3.7.5)
+  Using cached pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.7.5)
+  Using cached pyparsing-3.1.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.7.5)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting importlib-resources>=3.2.0 (from matplotlib==3.7.5)
+  Downloading importlib_resources-6.4.5-py3-none-any.whl.metadata (4.0 kB)
+Collecting zipp>=3.1.0 (from importlib-resources>=3.2.0->matplotlib==3.7.5)
+  Using cached zipp-3.20.2-py3-none-any.whl.metadata (3.7 kB)
+Collecting six>=1.6 (from python-dateutil>=2.7->matplotlib==3.7.5)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.7.5)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading matplotlib-3.7.5-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (9.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 1.8 MB/s eta 0:00:00
+Using cached numpy-1.24.4-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.3 MB)
+Downloading contourpy-1.1.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (301 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.57.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 2.4 MB/s eta 0:00:00
+Downloading importlib_resources-6.4.5-py3-none-any.whl (36 kB)
+Downloading kiwisolver-1.4.7-cp38-cp38-manylinux_2_5_x86_64.manylinux1_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 2.5 MB/s eta 0:00:00
+Using cached packaging-26.2-py3-none-any.whl (100 kB)
+Using cached pillow-10.4.0-cp38-cp38-manylinux_2_28_x86_64.whl (4.5 MB)
+Using cached pyparsing-3.1.4-py3-none-any.whl (104 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached zipp-3.20.2-py3-none-any.whl (9.2 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: zipp, tzdata, six, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, importlib-resources, contourpy, matplotlib
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+scipy 1.7.3 requires numpy<1.23.0,>=1.16.5, but you have numpy 1.24.4 which is incompatible.
+Successfully installed contourpy-1.1.1 cycler-0.12.1 fonttools-4.57.0 importlib-resources-6.4.5 kiwisolver-1.4.7 matplotlib-3.7.5 numpy-1.24.4 packaging-26.2 pillow-10.4.0 pyparsing-3.1.4 python-dateutil-3.0.0 six-1.17.0 tzdata-2026.6 zipp-3.20.2
+WARNING: Target directory /home/lxm/codes/SAC-STGR/tmp/storage-test-deps/zipp already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /home/lxm/codes/SAC-STGR/tmp/storage-test-deps/zipp-3.20.2.dist-info already exists. Specify --upgrade to force replacement.
+
+[notice] A new release of pip is available: 24.3.1 -> 25.0.1
+[notice] To update, run: /home/lxm/miniconda3/envs/gsmarl/bin/python -m pip install --upgrade pip

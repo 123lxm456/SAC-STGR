@@ -15,7 +15,8 @@ def export(run, destination):
     archive = destination / ('p5-review-' + run.name + '-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.tar.gz')
     with tarfile.open(str(archive), 'x:gz') as stream:
         for path in sorted(run.rglob('*')):
-            if (not path.is_file() or path.name in ('samples.jsonl', 'events.jsonl') or
+            if (not path.is_file() or path.name in tuple(name + ext
+                    for name in ('samples.jsonl', 'events.jsonl') for ext in ('', '.gz', '.xz')) or
                     path.relative_to(run).parts[:2] == ('data', 'objects')):
                 continue
             stream.add(str(path), arcname=run.name + '/' + path.relative_to(run).as_posix(), recursive=False)

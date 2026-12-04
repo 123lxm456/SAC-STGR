@@ -45,8 +45,8 @@ parser.add_argument('--epochs', type=int, default=500)
 parser.add_argument('--max_e_steps', type=int, default=1000)
 parser.add_argument('--risk_supervision', choices=('legacy', 'horizon'), default='legacy')
 parser.add_argument('--risk_dataset_dir', type=str, help='New immutable P4 dataset directory; train split only')
-parser.add_argument('--journal_compression', choices=('none', 'gzip'), default='none',
-                    help='Lossless storage for horizon journals; default preserves historical layout')
+parser.add_argument('--journal_compression', choices=('none', 'gzip', 'xz'), default='xz',
+                    help='Lossless storage for horizon journals; default XZ preserves all original JSON bytes')
 parser.add_argument('--replay_storage', choices=('device', 'memmap'), default='device')
 parser.add_argument('--replay_directory', type=str, help='New temporary directory required for memmap replay')
 opt = parser.parse_args()

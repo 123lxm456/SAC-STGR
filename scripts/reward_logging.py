@@ -16,8 +16,12 @@ def reward_components(env, rewards):
 
 
 class RewardRecorder:
-    def __init__(self, path):
-        self.stream = path.open('x', encoding='utf-8')
+    def __init__(self, path, compression=None):
+        if compression:
+            from algos.journal_io import JournalWriter
+            self.stream = JournalWriter(path, compression)
+        else:
+            self.stream = path.open('x', encoding='utf-8')
         self.total = 0.0
         self.transitions = 0
         self.decisions = 0

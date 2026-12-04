@@ -1,0 +1,101 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+test_changed_training_hyperparameters_rejected_before_environment_start (test_p5_worker.WorkerTests) ... ok
+test_checkpoint_save_failure_cleans_owned_disk_replay (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[failed] OSError: synthetic disk full
+ok
+test_main_v3_shared_training_and_episode_physical_audits (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=1s ETA~32s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=2s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~4s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~2s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=1s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 60/60 (100.0%) episode=2 sim_step=31 SAC_updates=15 risk_updates=0 elapsed=0s ETA~0s
+[episode_complete] Episode physical metrics saved
+[metrics] AQL=8.0 AWT=1.0 CR(%)=0.0 speed=1.0 arrived=0 collision_events_per_1000_departed=0.0
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+ok
+test_modified_risk_checkpoint_rejected_before_environment_start (test_p5_worker.WorkerTests) ... ok
+test_training_and_fixed_horizon_evaluation_reuse_p4_runtime_without_sumo (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~2s
+[progress] 60/60 (100.0%) episode=1 sim_step=61 SAC_updates=5 risk_updates=0 elapsed=1s ETA~0s
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~2s
+[progress] 60/60 (100.0%) episode=1 sim_step=61 SAC_updates=5 risk_updates=0 elapsed=1s ETA~0s
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[resetting] Resetting SUMO and waiting for controllable vehicles
+[progress] 1/60 (1.7%) episode=1 sim_step=2 SAC_updates=0 risk_updates=0 elapsed=0s ETA~1s
+[progress] 60/60 (100.0%) episode=1 sim_step=61 SAC_updates=5 risk_updates=0 elapsed=0s ETA~0s
+[saving] Saving final checkpoints; training is not marked completed yet
+[completed] Final checkpoints and result.json saved
+ok
+test_training_failure_records_failed_status_without_success_result (test_p5_worker.WorkerTests) ... [initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting SUMO environment; decision steps have not started
+[failed] RuntimeError: synthetic startup failure
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.775s
+
+OK

@@ -1,0 +1,16 @@
+test_closed_job_migration_preserves_metadata_models_and_all_bytes (test_storage_archive.StorageArchiveTests) ... {"source": "/home/lxm/codes/SAC-STGR/tmpfa4e1x3v/online/m1/1/rewards.jsonl", "archive": "/home/lxm/codes/SAC-STGR/tmpfa4e1x3v/online/m1/1/rewards.jsonl.gz", "codec": "gzip", "logical_sha256": "66935b17f3c392fff45bade8e3eb6a3836d8f212b1c7fc0f6f92db1158378cb4", "logical_bytes": 280000, "before_bytes": 280000, "after_bytes": 907, "saved_bytes": 279093}
+{"source": "/home/lxm/codes/SAC-STGR/tmpfa4e1x3v/online/m1/1/online-data/samples.jsonl.gz", "archive": "/home/lxm/codes/SAC-STGR/tmpfa4e1x3v/online/m1/1/online-data/samples.jsonl.xz", "codec": "xz", "logical_sha256": "66935b17f3c392fff45bade8e3eb6a3836d8f212b1c7fc0f6f92db1158378cb4", "logical_bytes": 280000, "before_bytes": 921, "after_bytes": 228, "saved_bytes": 693}
+ok
+test_conflict_retains_source_and_matching_duplicate_recovers (test_storage_archive.StorageArchiveTests) ... ok
+test_pointer_not_compressed_or_deleted (test_storage_archive.StorageArchiveTests) ... ok
+test_rewards_compress_without_changing_summary_or_precision (test_storage_archive.StorageArchiveTests) ... ok
+test_sumo_native_gzip_preserves_all_simulation_rows (test_storage_archive.StorageArchiveTests) ... skipped 'SUMO unavailable'
+test_sumo_only_compresses_an_already_enabled_dump (test_storage_archive.StorageArchiveTests) ... ok
+test_truncated_input_retained_and_no_partial_archive (test_storage_archive.StorageArchiveTests) ... ok
+test_unfinished_job_is_never_selected (test_storage_archive.StorageArchiveTests) ... ok
+test_xz_is_byte_exact_even_with_per_record_flush (test_storage_archive.StorageArchiveTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.054s
+
+OK (skipped=1)

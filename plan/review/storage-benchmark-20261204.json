@@ -1,0 +1,17 @@
+{
+  "source": "plan/p4/runs/20261121T115438612730Z/b0/test-0/samples.jsonl",
+  "rows": 5378,
+  "logical_bytes": 33558066,
+  "logical_sha256": "97e8622835e799e40c9de613cb39a99e3f6f68ac79f6068acfcd041a1ecb991c",
+  "codecs": {
+    "gzip": {
+      "stored_bytes": 2345947,
+      "seconds": 0.4829750920034712
+    },
+    "xz": {
+      "stored_bytes": 477168,
+      "seconds": 1.0804669189965352
+    }
+  },
+  "xz_vs_gzip_saving": 0.7965989853990734
+}

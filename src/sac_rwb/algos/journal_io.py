@@ -2,26 +2,28 @@
 from contextlib import contextmanager
 import gzip
 import hashlib
+import lzma
 import os
 from pathlib import Path
 
 
 def journal_path(path):
     path = Path(path)
-    if str(path).endswith('.gz'):
+    if str(path).endswith(('.gz', '.xz')):
         return path
-    compressed = Path(str(path) + '.gz')
-    plain_exists, compressed_exists = os.path.isfile(str(path)), os.path.isfile(str(compressed))
-    if plain_exists and compressed_exists:
+    candidates = [p for p in (path, Path(str(path) + '.gz'), Path(str(path) + '.xz'))
+                  if os.path.isfile(str(p))]
+    if len(candidates) > 1:
         raise ValueError('Ambiguous raw and compressed journals: ' + str(path))
-    return path if plain_exists or not compressed_exists else compressed
+    return candidates[0] if candidates else path
 
 
 @contextmanager
 def open_journal(path, text=False):
     actual = journal_path(path)
-    if str(actual).endswith('.gz'):
-        stream = gzip.open(str(actual), 'rt' if text else 'rb', **({'encoding': 'utf-8'} if text else {}))
+    if str(actual).endswith(('.gz', '.xz')):
+        opener = lzma.open if str(actual).endswith('.xz') else gzip.open
+        stream = opener(str(actual), 'rt' if text else 'rb', **({'encoding': 'utf-8'} if text else {}))
     else:
         stream = actual.open('r' if text else 'rb', **({'encoding': 'utf-8'} if text else {}))
     with stream:
@@ -39,14 +41,22 @@ def journal_digest_size(path):
 
 class JournalWriter:
     def __init__(self, path, compression=None):
-        if compression not in (None, 'gzip'):
+        if compression not in (None, 'gzip', 'xz'):
             raise ValueError('Unsupported journal compression: ' + str(compression))
-        self.path = Path(str(path) + '.gz') if compression else Path(path)
-        if os.path.isfile(str(path)) or os.path.isfile(str(Path(str(path) + '.gz'))):
+        suffix = {'gzip': '.gz', 'xz': '.xz', None: ''}[compression]
+        self.path = Path(str(path) + suffix)
+        if any(os.path.isfile(str(path) + ext) for ext in ('', '.gz', '.xz')):
             raise FileExistsError('Refusing to overwrite journal: ' + str(path))
         self.raw = self.path.open('xb')
-        self.stream = (gzip.GzipFile(filename='', mode='wb', compresslevel=3, fileobj=self.raw, mtime=0)
-                       if compression else self.raw)
+        if compression == 'xz':
+            # Fast LZMA with an 8 MiB dictionary captures overlapping H10 windows
+            # across vehicles. This changes bytes on disk only, never JSON data.
+            self.stream = lzma.LZMAFile(self.raw, 'w', filters=[dict(
+                id=lzma.FILTER_LZMA2, preset=1, dict_size=8 * 1024 * 1024)])
+        elif compression:
+            self.stream = gzip.GzipFile(filename='', mode='wb', compresslevel=3, fileobj=self.raw, mtime=0)
+        else:
+            self.stream = self.raw
         self.digest, self.size = hashlib.sha256(), 0
 
     def write(self, value):

@@ -1,5 +1,7 @@
 # SAC STGR 时空风险引导交通控制
 
+存储默认优化：风险样本/事件使用无损 XZ，奖励使用 gzip；物理日志、全部指标频率及精度、权重和 TensorBoard 保留。已有实验的安全迁移、实测空间收益及 SSH 命令见[存储审计说明](plan/review/storage-optimization-20261204.md)。
+
 当前服务器任务仅运行M1和S0，共用训练/测试种子11、23、37。每个种子训练300 Episode×1000决策步（300000步），对应模型仅在相同随机种子下测试一次1500仿真步，共6次训练和6次测试。
 
 参数正本：[plan/p5/m1_s0_paired.json](plan/p5/m1_s0_paired.json)。自动入口：[scripts/run_m1_s0_paired.py](scripts/run_m1_s0_paired.py)，默认`--phase all`，每次训练成功并审计后才执行其对应测试；失败立即停止。所有模型、日志按方法与种子隔离，已有运行目录拒绝覆盖。

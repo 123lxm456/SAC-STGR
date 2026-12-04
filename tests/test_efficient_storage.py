@@ -105,7 +105,7 @@ class EfficientStorageTests(unittest.TestCase):
     def test_compressed_and_raw_risk_datasets_have_identical_labels_bytes_fingerprints(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             directories = []
-            for name, compression in (('raw', None), ('gzip', 'gzip')):
+            for name, compression in (('raw', None), ('gzip', 'gzip'), ('xz', 'xz')):
                 folder = Path(tmp)/name
                 buffer = HorizonRiskBuffer(folder, dict(split='train', scenario_id='synthetic', seed=1,
                                                         run_id='identical'), compression=compression)
@@ -120,7 +120,9 @@ class EfficientStorageTests(unittest.TestCase):
                 buffer.close()
                 directories.append(folder)
             self.assertEqual(read_dataset(directories[0]), read_dataset(directories[1]))
+            self.assertEqual(read_dataset(directories[0]), read_dataset(directories[2]))
             self.assertEqual(corpus_fingerprint([directories[0]]), corpus_fingerprint([directories[1]]))
+            self.assertEqual(corpus_fingerprint([directories[0]]), corpus_fingerprint([directories[2]]))
             self.assertEqual(journal_digest_size(directories[0]/'samples.jsonl'), journal_digest_size(directories[1]/'samples.jsonl'))
             self.assertLess(journal_path(directories[1]/'samples.jsonl').stat().st_size,
                             (directories[0]/'samples.jsonl').stat().st_size)

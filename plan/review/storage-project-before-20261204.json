@@ -1,0 +1,169 @@
+{
+  "root": "/home/lxm/codes/SAC-STGR",
+  "apparent_bytes": {
+    "other": 293720507,
+    "sumo_log": 33910,
+    "weights": 59877730,
+    "scenario_or_sumo_xml": 718132346,
+    "tensorboard": 182186553,
+    "git_other": 171784646,
+    "git_lfs_cache": 5247793107,
+    "risk_events": 230428619,
+    "risk_samples": 1452788265,
+    "physical_journals": 94838583,
+    "rewards": 818640835,
+    "training_telemetry": 129816226
+  },
+  "allocated_bytes": {
+    "other": 320573440,
+    "sumo_log": 118784,
+    "weights": 60002304,
+    "scenario_or_sumo_xml": 718946304,
+    "tensorboard": 182235136,
+    "git_other": 176852992,
+    "git_lfs_cache": 5251231744,
+    "risk_events": 230481920,
+    "risk_samples": 1452818432,
+    "physical_journals": 97046528,
+    "rewards": 818667520,
+    "training_telemetry": 129826816
+  },
+  "counts": {
+    "other": 9994,
+    "sumo_log": 29,
+    "weights": 50,
+    "scenario_or_sumo_xml": 306,
+    "tensorboard": 16,
+    "git_other": 1668,
+    "git_lfs_cache": 2290,
+    "risk_events": 17,
+    "risk_samples": 14,
+    "physical_journals": 1806,
+    "rewards": 12,
+    "training_telemetry": 6
+  },
+  "total_bytes": 9400041327,
+  "largest": [
+    [
+      642835668,
+      ".git/lfs/objects/7a/f0/7af0471881da20a12523cb13a9f61557fa125208b9f2a061087cee622cea73ee"
+    ],
+    [
+      300718440,
+      ".git/lfs/objects/51/f7/51f7b72b0b0d3c71492b6110ea3223b778e1b7c4ab317ca041240ac2bd81f84a"
+    ],
+    [
+      269598340,
+      ".git/lfs/objects/73/9c/739c17b7a5b3f69573e003cbe36e308d5f68d8f6494d67d57824a454c79b52aa"
+    ],
+    [
+      248109092,
+      ".git/lfs/objects/00/c4/00c4701f96a4e6b0ea22f083c19c3d448ae90cb3b18dc41c05d103a7bd163d5c"
+    ],
+    [
+      228585324,
+      ".git/lfs/objects/05/ce/05ce906ee63d68d9a7cc379e1dabbc91147107d714b4ddff6e80d7a079be3a7c"
+    ],
+    [
+      214646445,
+      "plan/p4/runs/20261121T115438612730Z/b0/test-0/samples.jsonl"
+    ],
+    [
+      214646445,
+      ".git/lfs/objects/91/77/91772c392252fd5aa32f49b61804233f47941a918d281eba7ef75da2e0d2e222"
+    ],
+    [
+      198679023,
+      "plan/p4/runs/20261121T115438612730Z/b0/validation-0/samples.jsonl"
+    ],
+    [
+      198679023,
+      ".git/lfs/objects/97/95/97958d31cca172e8aff30f12c3fc3cb016c99e45c80153205b2684e3d225ab55"
+    ],
+    [
+      188800985,
+      "plan/p4/runs/20261121T115438612730Z/m1/test-0/samples.jsonl"
+    ],
+    [
+      188800985,
+      ".git/lfs/objects/e5/74/e5749cb63b49653c02f564f5f0f020461dfb12e91dd746f43f74f1efa3aeaddb"
+    ],
+    [
+      171528044,
+      "plan/p4/runs/20261121T150247686103Z-train-extension/b0/train-2/samples.jsonl"
+    ],
+    [
+      171528044,
+      ".git/lfs/objects/ac/de/acdedb2773b916ad7fb9f38178b607624f119758f4c5d761d90a9f4a024454d7"
+    ],
+    [
+      170145804,
+      "plan/p4/runs/20261121T115438612730Z/m1/validation-0/samples.jsonl"
+    ],
+    [
+      170145804,
+      ".git/lfs/objects/fe/70/fe70122c2901d5f78d793a88414f4f8873b3cf91976d7f9966fd6bab37e52055"
+    ],
+    [
+      158745140,
+      "plan/p4/runs/20261121T150247686103Z-train-extension/b0/train-1/samples.jsonl"
+    ],
+    [
+      158745140,
+      ".git/lfs/objects/b0/1d/b01d1548e7b02737a4bbaf45423ad27cc0beeae572b81f1f65ad1de2d30cb23a"
+    ],
+    [
+      155993596,
+      ".git/lfs/objects/41/af/41afdfd5c493fd740f4164a0920208075ef8a50fecfd0402270427fabe727a6e"
+    ],
+    [
+      139072609,
+      "plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/m1/37/rewards.jsonl"
+    ],
+    [
+      139072609,
+      ".git/lfs/objects/7f/03/7f031e46cfe2f587c611e2f1b692a066e801f0d3ca78f491824e33a5d3d70d2b"
+    ],
+    [
+      138992519,
+      "plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/m1/11/rewards.jsonl"
+    ],
+    [
+      138992519,
+      ".git/lfs/objects/ad/cd/adcd68495805e5dfd9fe7cd6279a81913a6c95c4bd8cd6261b60d8edac5cc3e4"
+    ],
+    [
+      138624339,
+      "plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/m1/23/rewards.jsonl"
+    ],
+    [
+      138624339,
+      ".git/lfs/objects/59/37/59377062ebca2e2278809255d8665483256eb4a54e174af51362810380d39aac"
+    ],
+    [
+      132713095,
+      "plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/s0/37/rewards.jsonl"
+    ],
+    [
+      132713095,
+      ".git/lfs/objects/1d/14/1d14a0719df0435eb1d75fc00a74fde8684ad3df785e4cdee50eea5dfc082c71"
+    ],
+    [
+      132708879,
+      "plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/s0/11/rewards.jsonl"
+    ],
+    [
+      132708879,
+      ".git/lfs/objects/eb/ec/ebecee6e9a1ccfdafe773a779f7ce5a76368e73759e2f0b87efc5b9d45e532ff"
+    ],
+    [
+      132695904,
+      "plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/s0/23/rewards.jsonl"
+    ],
+    [
+      132695904,
+      ".git/lfs/objects/fd/a0/fda02c374a616217bf52d37ce0c4de76194bc13f3ccec2fdb2b3217ff9a94296"
+    ]
+  ],
+  "lfs_pointers": []
+}

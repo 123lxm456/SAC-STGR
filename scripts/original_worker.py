@@ -40,7 +40,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
     agent.save(actor_initial)
     env = observer = None
     with TrainingProgress(output, hp['decision_steps']) as progress, ExitStack() as cleanup:
-        rewards = RewardRecorder(output / 'rewards.jsonl')
+        rewards = RewardRecorder(output / 'rewards.jsonl', compression='gzip')
         cleanup.callback(rewards.close)
         telemetry = (output / 'training.jsonl').open('x', encoding='utf-8')
         cleanup.callback(telemetry.close)
@@ -174,7 +174,7 @@ def evaluate_system(protocol, scene, variant, seed, model_dir, output, device):
     inference_seconds = 0.0
     with ExitStack() as cleanup:
         cleanup.callback(observer.close)
-        rewards = RewardRecorder(output / 'rewards.jsonl')
+        rewards = RewardRecorder(output / 'rewards.jsonl', compression='gzip')
         cleanup.callback(rewards.close)
         env = Env(system_config(scene, seed, ControllerObserver(observer, controller), horizon, protocol.get('reward_version', 'physical-progress-v3')))
         cleanup.callback(env.close)

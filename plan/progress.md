@@ -113,3 +113,18 @@ M1 恢复固定近期偏置 0.2；A-B 与 M1 仅偏置不同。B0 移除空间�
 新profile m1-s0-paired-v1仅M1/S0，训练/测试共用11/23/37；每模型300×1000=300000决策步，对应测试1500仿真步。入口run_m1_s0_paired.py自动6训练+6测试；失败即停，独立测试还要求成功训练退出码和正确checkpoint。新独立目录拒绝覆盖；TensorBoard按方法/种子保存，S0不补loss。完成后自动输出6行逐种子结果及2组×3指标均值/样本SD。通用矩阵入口拒绝此profile以防交叉测试。
 
 验证：23项相关回归通过；随后针对退出码防护与矩阵误用阻断补测，最新7项专项全部通过。Python3.7语法与配置/删除边界检查通过；只用临时目录、模拟worker及prepare-only验证，未运行真实训练或测试。运行说明和完整SSH命令见p5/README.md。
+
+## 2026-12-04 M1/S0 已有三种子结果可视化（S3/S5）
+
+任务包：task-packets/m1-s0-visualization-20261204.md。限定当前300Epoch、1500步、11/23/37配对run。输出单独放results/m1_s0_analysis_20261204；不修改训练代码或实验配置，不训练、不测试。现有项目概况与章节大纲沿用；本任务仅为结果分析附件，不扩展论文结构。统计采用种子等权均值及ddof=1样本SD，无显著性结论。
+
+### Capability-use audit（2026-12-04，M1/S0真实结果分析）
+
+- Required/used：using-research-writing、paper-orchestration、figures-python、statistical-analysis、experiment-results-planning、verification；environment-setup用于检查现有环境，已有Anaconda库足够，未安装依赖或创建新环境。用户范围为既有数据附件，未套用整篇论文/逐章起草确认流程。
+- Inputs consumed：当前300Epoch三种子run的1800物理回合、3600指标/奖励摘要、6训练更新日志、6完整测试物理日志及CSV、summary/最终result、冻结参数、指标/奖励/worker只读源码。
+- Inputs not used：P0–P4与旧修订性能不混入；未用TensorBoard有损float值替代JSON原值；无额外实验、外部文献或仿造结果。
+- Delegation：audit_metrics两轮只读审查，第一轮核对指标/公平性，第二轮独立复算报告并提出两处措辞/单位修正，均已修正。不是整篇论文写作，不拆分章节。
+- Artifacts：results/m1_s0_analysis_20261204/report.md、16组PNG/SVG/PDF、data/、tables/、analyze.py、test_stages.py、cr_detail.py、verify.py、README.md、verification.json、quality_verification.json、review.md及数据清单。
+- Verification run：python -B results/m1_s0_analysis_20261204/analyze.py；test_stages.py；cr_detail.py；verify.py。物理复算通过，最终产物核查状态以quality_verification.json为准。
+- Remaining risks：三个训练/测试配对种子不能分离两类随机性；稀有事件、固定时限截尾、组均指标口径、训练测试分布差异；无显著性、泛化或风险模型独立因果结论。
+- Scope：仅新增分析文件与追加计划记录，未修改训练代码、实验配置或原始实验产物，未重新训练测试。

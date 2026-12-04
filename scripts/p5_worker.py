@@ -61,7 +61,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     collector = buffer_class(output / 'online-data', dict(
         split='train', scenario_id=scene['scenario_id'], seed=seed, run_id=str(output),
         behavior='online shared SAC; from scratch', frozen_risk_model=False,
-        allowed_route_hashes=scene['route_hashes']), max_size=10000, compression=compression,
+        allowed_route_hashes=scene['route_hashes']), max_size=10000, compression='xz' if compression else None,
         **({'sampling_seed': seed + 104729} if optimized else {})) if not (original and variant == 's0') else None
     if collector is not None:
         predictor.buffer = collector
@@ -84,7 +84,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     reward_log = None
     risk_score_sum = risk_score_count = risk_score_high = 0
     try:
-        reward_log = RewardRecorder(output / 'rewards.jsonl')
+        reward_log = RewardRecorder(output / 'rewards.jsonl', compression='gzip')
         agent = SAC_countinuous(state_dim=98, action_dim=1, net_width=256, dvc=torch.device(device),
                                gamma=.99, a_lr=3e-4, c_lr=3e-4, batch_size=256,
                                alpha=.12, adaptive_alpha=True,
@@ -260,6 +260,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 risk_sampling=collector.sampling_status(128) if collector is not None else None,
                 risk_random_stream='private Python sampler; isolated per-update torch seed')
         report['storage_configuration'] = storage
+        report['effective_journal_storage'] = dict(risk='xz' if compression else None, rewards='gzip')
         if tensorboard_dir is not None:
             report['tensorboard_logdir'] = str(tensorboard_dir.resolve())
     if protocol.get('metric_schema'):
@@ -309,7 +310,7 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
     reward_log = None
     horizon = protocol['evaluation']['simulation_steps']
     try:
-        reward_log = RewardRecorder(output / 'rewards.jsonl')
+        reward_log = RewardRecorder(output / 'rewards.jsonl', compression='gzip')
         config = env_config(scene, seed, predictor, observer=observer, horizon=horizon)
         if protocol.get('version') == 'original-v1':
             config['use_safety_predictor'] = False

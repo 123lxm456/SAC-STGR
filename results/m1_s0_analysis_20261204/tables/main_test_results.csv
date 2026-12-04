@@ -1,0 +1,4 @@
+metric,unit,n_per_method,m1_mean,m1_sample_sd,s0_mean,s0_sample_sd,m1_relative_improvement_percent,definition
+aql,veh,3,0.11625694444444434,0.03412835970776488,0.09081250000000009,0.013843071998697252,-28.01865871377228,"Seed-equal mean and sample SD (ddof=1), one full 1500-step evaluation per seed"
+awt,s,3,23.439048032407367,8.108224867202775,24.009766203703702,6.176023444173076,2.377025109092008,"Seed-equal mean and sample SD (ddof=1), one full 1500-step evaluation per seed"
+reference_cr_percent,%,3,0.048768446709088774,0.04290175305364092,0.0715843178162792,0.048542207628885885,31.872722690111026,"Seed-equal mean and sample SD (ddof=1), one full 1500-step evaluation per seed"
