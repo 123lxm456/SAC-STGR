@@ -1,0 +1,688 @@
+[initializing] Initializing M1/comparison model and replay buffer
+[starting_sumo] Starting no-risk PPO on the common traffic scenario
+['sumo', '--begin', '0', '--no-step-log', 'true', '--time-to-teleport', '-1', '--collision.check-junctions', 'true', '--configuration-file', '/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/ppo-300ep-20261204T145318670408708/scenarios/train/osm.sumocfg', '--step-length', '1', '--log', 'sumolog', '--seed', '11', '-S', '--no-warnings']
+self.sumo_cmd
+['sumo', '--begin', '0', '--no-step-log', 'true', '--time-to-teleport', '-1', '--collision.check-junctions', 'true', '--configuration-file', '/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/ppo-300ep-20261204T145318670408708/scenarios/train/osm.sumocfg', '--step-length', '1', '--log', 'sumolog', '--seed', '11', '-S', '--no-warnings']
+ Retrying in 1 seconds
+***Starting server on port 33383 ***
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (568ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+[resetting] Resetting common training scenario
+Simulation ended at time: 1.00
+Reason: TraCI issued load command.
+Performance: 
+ Duration: 0.49s
+ TraCI-Duration: 0.49s
+ Real time factor: 2.04082
+ UPS: 0.000000
+Vehicles: 
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Statistics (avg):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+
+[progress] 1/300000 (0.0%) episode=1 sim_step=26 SAC_updates=0 risk_updates=0 elapsed=4s ETA~1069455s
+[progress] 100/300000 (0.0%) episode=1 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=6s ETA~16639s
+[progress] 200/300000 (0.1%) episode=1 sim_step=271 SAC_updates=0 risk_updates=0 elapsed=8s ETA~12193s
+[progress] 300/300000 (0.1%) episode=1 sim_step=375 SAC_updates=0 risk_updates=0 elapsed=11s ETA~11111s
+[progress] 400/300000 (0.1%) episode=1 sim_step=477 SAC_updates=0 risk_updates=0 elapsed=15s ETA~11045s
+[progress] 500/300000 (0.2%) episode=1 sim_step=578 SAC_updates=0 risk_updates=0 elapsed=19s ETA~11129s
+[progress] 600/300000 (0.2%) episode=1 sim_step=679 SAC_updates=0 risk_updates=0 elapsed=23s ETA~11342s
+[progress] 700/300000 (0.2%) episode=1 sim_step=779 SAC_updates=0 risk_updates=0 elapsed=27s ETA~11497s
+[progress] 800/300000 (0.3%) episode=1 sim_step=879 SAC_updates=0 risk_updates=0 elapsed=31s ETA~11576s
+[progress] 900/300000 (0.3%) episode=1 sim_step=979 SAC_updates=0 risk_updates=0 elapsed=35s ETA~11598s
+[progress] 1000/300000 (0.3%) episode=1 sim_step=1081 SAC_updates=0 risk_updates=0 elapsed=39s ETA~11790s
+[resetting] Resetting common training scenario
+[progress] 1100/300000 (0.4%) episode=2 sim_step=162 SAC_updates=0 risk_updates=0 elapsed=42s ETA~11441s
+[progress] 1200/300000 (0.4%) episode=2 sim_step=271 SAC_updates=0 risk_updates=0 elapsed=45s ETA~11121s
+[progress] 1300/300000 (0.4%) episode=2 sim_step=376 SAC_updates=0 risk_updates=0 elapsed=48s ETA~10962s
+[progress] 1400/300000 (0.5%) episode=2 sim_step=479 SAC_updates=0 risk_updates=0 elapsed=51s ETA~10919s
+[progress] 1500/300000 (0.5%) episode=2 sim_step=580 SAC_updates=0 risk_updates=0 elapsed=55s ETA~10954s
+[progress] 1600/300000 (0.5%) episode=2 sim_step=680 SAC_updates=0 risk_updates=0 elapsed=59s ETA~11064s
+[progress] 1700/300000 (0.6%) episode=2 sim_step=780 SAC_updates=0 risk_updates=0 elapsed=63s ETA~11109s
+[progress] 1800/300000 (0.6%) episode=2 sim_step=880 SAC_updates=0 risk_updates=0 elapsed=67s ETA~11152s
+[progress] 1900/300000 (0.6%) episode=2 sim_step=982 SAC_updates=0 risk_updates=0 elapsed=71s ETA~11203s
+[progress] 2000/300000 (0.7%) episode=2 sim_step=1082 SAC_updates=0 risk_updates=0 elapsed=76s ETA~11322s
+[resetting] Resetting common training scenario
+[progress] 2100/300000 (0.7%) episode=3 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=79s ETA~11155s
+[progress] 2200/300000 (0.7%) episode=3 sim_step=271 SAC_updates=0 risk_updates=0 elapsed=81s ETA~10990s
+[progress] 2300/300000 (0.8%) episode=3 sim_step=376 SAC_updates=0 risk_updates=0 elapsed=84s ETA~10897s
+[progress] 2400/300000 (0.8%) episode=3 sim_step=476 SAC_updates=0 risk_updates=0 elapsed=88s ETA~10870s
+[progress] 2500/300000 (0.8%) episode=3 sim_step=576 SAC_updates=0 risk_updates=0 elapsed=91s ETA~10866s
+[progress] 2600/300000 (0.9%) episode=3 sim_step=677 SAC_updates=0 risk_updates=0 elapsed=95s ETA~10913s
+[progress] 2700/300000 (0.9%) episode=3 sim_step=778 SAC_updates=0 risk_updates=0 elapsed=99s ETA~10955s
+[progress] 2800/300000 (0.9%) episode=3 sim_step=880 SAC_updates=0 risk_updates=0 elapsed=104s ETA~10992s
+[progress] 2900/300000 (1.0%) episode=3 sim_step=981 SAC_updates=0 risk_updates=0 elapsed=108s ETA~11029s
+[progress] 3000/300000 (1.0%) episode=3 sim_step=1081 SAC_updates=0 risk_updates=0 elapsed=112s ETA~11089s
+[resetting] Resetting common training scenario
+[progress] 3100/300000 (1.0%) episode=4 sim_step=162 SAC_updates=0 risk_updates=0 elapsed=115s ETA~10986s
+[progress] 3200/300000 (1.1%) episode=4 sim_step=274 SAC_updates=0 risk_updates=0 elapsed=117s ETA~10889s
+[progress] 3300/300000 (1.1%) episode=4 sim_step=377 SAC_updates=0 risk_updates=0 elapsed=120s ETA~10819s
+[progress] 3400/300000 (1.1%) episode=4 sim_step=477 SAC_updates=0 risk_updates=0 elapsed=124s ETA~10793s
+[progress] 3500/300000 (1.2%) episode=4 sim_step=577 SAC_updates=0 risk_updates=0 elapsed=127s ETA~10793s
+[progress] 3600/300000 (1.2%) episode=4 sim_step=677 SAC_updates=0 risk_updates=0 elapsed=131s ETA~10824s
+[progress] 3700/300000 (1.2%) episode=4 sim_step=777 SAC_updates=0 risk_updates=0 elapsed=135s ETA~10844s
+[progress] 3800/300000 (1.3%) episode=4 sim_step=877 SAC_updates=0 risk_updates=0 elapsed=139s ETA~10866s
+[progress] 3900/300000 (1.3%) episode=4 sim_step=978 SAC_updates=0 risk_updates=0 elapsed=143s ETA~10886s
+[progress] 4000/300000 (1.3%) episode=4 sim_step=1079 SAC_updates=0 risk_updates=0 elapsed=148s ETA~10943s
+[resetting] Resetting common training scenario
+[progress] 4100/300000 (1.4%) episode=5 sim_step=162 SAC_updates=0 risk_updates=0 elapsed=151s ETA~10867s
+[progress] 4200/300000 (1.4%) episode=5 sim_step=271 SAC_updates=0 risk_updates=0 elapsed=153s ETA~10785s
+[progress] 4300/300000 (1.4%) episode=5 sim_step=374 SAC_updates=0 risk_updates=0 elapsed=156s ETA~10738s
+[progress] 4400/300000 (1.5%) episode=5 sim_step=477 SAC_updates=0 risk_updates=0 elapsed=160s ETA~10732s
+[progress] 4500/300000 (1.5%) episode=5 sim_step=578 SAC_updates=0 risk_updates=0 elapsed=163s ETA~10733s
+[progress] 4600/300000 (1.5%) episode=5 sim_step=678 SAC_updates=0 risk_updates=0 elapsed=168s ETA~10757s
+[progress] 4700/300000 (1.6%) episode=5 sim_step=778 SAC_updates=0 risk_updates=0 elapsed=171s ETA~10772s
+[progress] 4800/300000 (1.6%) episode=5 sim_step=879 SAC_updates=0 risk_updates=0 elapsed=175s ETA~10789s
+[progress] 4900/300000 (1.6%) episode=5 sim_step=980 SAC_updates=0 risk_updates=0 elapsed=180s ETA~10812s
+[progress] 5000/300000 (1.7%) episode=5 sim_step=1080 SAC_updates=0 risk_updates=0 elapsed=184s ETA~10852s
+[resetting] Resetting common training scenario
+[progress] 5100/300000 (1.7%) episode=6 sim_step=165 SAC_updates=0 risk_updates=0 elapsed=187s ETA~10792s
+[progress] 5200/300000 (1.7%) episode=6 sim_step=274 SAC_updates=0 risk_updates=0 elapsed=189s ETA~10724s
+[progress] 5300/300000 (1.8%) episode=6 sim_step=381 SAC_updates=0 risk_updates=0 elapsed=192s ETA~10691s
+[progress] 5400/300000 (1.8%) episode=6 sim_step=483 SAC_updates=0 risk_updates=0 elapsed=196s ETA~10682s
+[progress] 5500/300000 (1.8%) episode=6 sim_step=583 SAC_updates=0 risk_updates=0 elapsed=199s ETA~10682s
+[progress] 5600/300000 (1.9%) episode=6 sim_step=683 SAC_updates=0 risk_updates=0 elapsed=204s ETA~10703s
+[progress] 5700/300000 (1.9%) episode=6 sim_step=783 SAC_updates=0 risk_updates=0 elapsed=208s ETA~10716s
+[progress] 5800/300000 (1.9%) episode=6 sim_step=883 SAC_updates=0 risk_updates=0 elapsed=212s ETA~10734s
+[progress] 5900/300000 (2.0%) episode=6 sim_step=983 SAC_updates=0 risk_updates=0 elapsed=216s ETA~10750s
+[progress] 6000/300000 (2.0%) episode=6 sim_step=1083 SAC_updates=0 risk_updates=0 elapsed=220s ETA~10782s
+[resetting] Resetting common training scenario
+[progress] 6100/300000 (2.0%) episode=7 sim_step=163 SAC_updates=0 risk_updates=0 elapsed=223s ETA~10730s
+[progress] 6200/300000 (2.1%) episode=7 sim_step=274 SAC_updates=0 risk_updates=0 elapsed=225s ETA~10673s
+[progress] 6300/300000 (2.1%) episode=7 sim_step=378 SAC_updates=0 risk_updates=0 elapsed=228s ETA~10636s
+[progress] 6400/300000 (2.1%) episode=7 sim_step=479 SAC_updates=0 risk_updates=0 elapsed=232s ETA~10621s
+[progress] 6500/300000 (2.2%) episode=7 sim_step=579 SAC_updates=0 risk_updates=0 elapsed=235s ETA~10620s
+[progress] 6600/300000 (2.2%) episode=7 sim_step=679 SAC_updates=0 risk_updates=0 elapsed=239s ETA~10635s
+[progress] 6700/300000 (2.2%) episode=7 sim_step=779 SAC_updates=0 risk_updates=0 elapsed=243s ETA~10646s
+[progress] 6800/300000 (2.3%) episode=7 sim_step=879 SAC_updates=0 risk_updates=0 elapsed=247s ETA~10665s
+[progress] 6900/300000 (2.3%) episode=7 sim_step=979 SAC_updates=0 risk_updates=0 elapsed=251s ETA~10678s
+[progress] 7000/300000 (2.3%) episode=7 sim_step=1079 SAC_updates=0 risk_updates=0 elapsed=256s ETA~10707s
+[resetting] Resetting common training scenario
+[progress] 7100/300000 (2.4%) episode=8 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=258s ETA~10662s
+[progress] 7200/300000 (2.4%) episode=8 sim_step=272 SAC_updates=0 risk_updates=0 elapsed=261s ETA~10618s
+[progress] 7300/300000 (2.4%) episode=8 sim_step=376 SAC_updates=0 risk_updates=0 elapsed=264s ETA~10586s
+[progress] 7400/300000 (2.5%) episode=8 sim_step=478 SAC_updates=0 risk_updates=0 elapsed=267s ETA~10576s
+[progress] 7500/300000 (2.5%) episode=8 sim_step=581 SAC_updates=0 risk_updates=0 elapsed=271s ETA~10581s
+[progress] 7600/300000 (2.5%) episode=8 sim_step=681 SAC_updates=0 risk_updates=0 elapsed=275s ETA~10596s
+[progress] 7700/300000 (2.6%) episode=8 sim_step=781 SAC_updates=0 risk_updates=0 elapsed=279s ETA~10604s
+[progress] 7800/300000 (2.6%) episode=8 sim_step=882 SAC_updates=0 risk_updates=0 elapsed=283s ETA~10616s
+[progress] 7900/300000 (2.6%) episode=8 sim_step=982 SAC_updates=0 risk_updates=0 elapsed=287s ETA~10628s
+[progress] 8000/300000 (2.7%) episode=8 sim_step=1082 SAC_updates=0 risk_updates=0 elapsed=292s ETA~10656s
+[resetting] Resetting common training scenario
+[progress] 8100/300000 (2.7%) episode=9 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=295s ETA~10617s
+[progress] 8200/300000 (2.7%) episode=9 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=297s ETA~10572s
+[progress] 8300/300000 (2.8%) episode=9 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=300s ETA~10547s
+[progress] 8400/300000 (2.8%) episode=9 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=304s ETA~10542s
+[progress] 8500/300000 (2.8%) episode=9 sim_step=575 SAC_updates=0 risk_updates=0 elapsed=307s ETA~10542s
+[progress] 8600/300000 (2.9%) episode=9 sim_step=675 SAC_updates=0 risk_updates=0 elapsed=311s ETA~10555s
+[progress] 8700/300000 (2.9%) episode=9 sim_step=775 SAC_updates=0 risk_updates=0 elapsed=316s ETA~10569s
+[progress] 8800/300000 (2.9%) episode=9 sim_step=875 SAC_updates=0 risk_updates=0 elapsed=320s ETA~10587s
+[progress] 8900/300000 (3.0%) episode=9 sim_step=975 SAC_updates=0 risk_updates=0 elapsed=324s ETA~10598s
+[progress] 9000/300000 (3.0%) episode=9 sim_step=1075 SAC_updates=0 risk_updates=0 elapsed=328s ETA~10621s
+[resetting] Resetting common training scenario
+[progress] 9100/300000 (3.0%) episode=10 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=331s ETA~10584s
+[progress] 9200/300000 (3.1%) episode=10 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=334s ETA~10545s
+[progress] 9300/300000 (3.1%) episode=10 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=336s ETA~10517s
+[progress] 9400/300000 (3.1%) episode=10 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=340s ETA~10509s
+[progress] 9500/300000 (3.2%) episode=10 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=344s ETA~10509s
+[progress] 9600/300000 (3.2%) episode=10 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=348s ETA~10520s
+[progress] 9700/300000 (3.2%) episode=10 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=352s ETA~10537s
+[progress] 9800/300000 (3.3%) episode=10 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=356s ETA~10546s
+[progress] 9900/300000 (3.3%) episode=10 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=360s ETA~10554s
+[progress] 10000/300000 (3.3%) episode=10 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=365s ETA~10580s
+[resetting] Resetting common training scenario
+[progress] 10100/300000 (3.4%) episode=11 sim_step=163 SAC_updates=0 risk_updates=0 elapsed=368s ETA~10549s
+[progress] 10200/300000 (3.4%) episode=11 sim_step=272 SAC_updates=0 risk_updates=0 elapsed=370s ETA~10515s
+[progress] 10300/300000 (3.4%) episode=11 sim_step=376 SAC_updates=0 risk_updates=0 elapsed=373s ETA~10493s
+[progress] 10400/300000 (3.5%) episode=11 sim_step=480 SAC_updates=0 risk_updates=0 elapsed=377s ETA~10485s
+[progress] 10500/300000 (3.5%) episode=11 sim_step=580 SAC_updates=0 risk_updates=0 elapsed=380s ETA~10483s
+[progress] 10600/300000 (3.5%) episode=11 sim_step=680 SAC_updates=0 risk_updates=0 elapsed=384s ETA~10492s
+[progress] 10700/300000 (3.6%) episode=11 sim_step=780 SAC_updates=0 risk_updates=0 elapsed=388s ETA~10498s
+[progress] 10800/300000 (3.6%) episode=11 sim_step=880 SAC_updates=0 risk_updates=0 elapsed=392s ETA~10509s
+[progress] 10900/300000 (3.6%) episode=11 sim_step=980 SAC_updates=0 risk_updates=0 elapsed=397s ETA~10517s
+[progress] 11000/300000 (3.7%) episode=11 sim_step=1080 SAC_updates=0 risk_updates=0 elapsed=401s ETA~10537s
+[resetting] Resetting common training scenario
+[progress] 11100/300000 (3.7%) episode=12 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=404s ETA~10509s
+[progress] 11200/300000 (3.7%) episode=12 sim_step=273 SAC_updates=0 risk_updates=0 elapsed=406s ETA~10478s
+[progress] 11300/300000 (3.8%) episode=12 sim_step=376 SAC_updates=0 risk_updates=0 elapsed=409s ETA~10456s
+[progress] 11400/300000 (3.8%) episode=12 sim_step=478 SAC_updates=0 risk_updates=0 elapsed=413s ETA~10451s
+[progress] 11500/300000 (3.8%) episode=12 sim_step=578 SAC_updates=0 risk_updates=0 elapsed=417s ETA~10450s
+[progress] 11600/300000 (3.9%) episode=12 sim_step=678 SAC_updates=0 risk_updates=0 elapsed=421s ETA~10459s
+[progress] 11700/300000 (3.9%) episode=12 sim_step=779 SAC_updates=0 risk_updates=0 elapsed=425s ETA~10467s
+[progress] 11800/300000 (3.9%) episode=12 sim_step=879 SAC_updates=0 risk_updates=0 elapsed=429s ETA~10473s
+[progress] 11900/300000 (4.0%) episode=12 sim_step=979 SAC_updates=0 risk_updates=0 elapsed=433s ETA~10480s
+[progress] 12000/300000 (4.0%) episode=12 sim_step=1079 SAC_updates=0 risk_updates=0 elapsed=438s ETA~10500s
+[resetting] Resetting common training scenario
+[progress] 12100/300000 (4.0%) episode=13 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=440s ETA~10472s
+[progress] 12200/300000 (4.1%) episode=13 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=442s ETA~10438s
+[progress] 12300/300000 (4.1%) episode=13 sim_step=371 SAC_updates=0 risk_updates=0 elapsed=446s ETA~10420s
+[progress] 12400/300000 (4.1%) episode=13 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=449s ETA~10413s
+[progress] 12500/300000 (4.2%) episode=13 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=453s ETA~10411s
+[progress] 12600/300000 (4.2%) episode=13 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=457s ETA~10419s
+[progress] 12700/300000 (4.2%) episode=13 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=461s ETA~10425s
+[progress] 12800/300000 (4.3%) episode=13 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=465s ETA~10431s
+[progress] 12900/300000 (4.3%) episode=13 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=469s ETA~10435s
+[progress] 13000/300000 (4.3%) episode=13 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=473s ETA~10448s
+[resetting] Resetting common training scenario
+[progress] 13100/300000 (4.4%) episode=14 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=476s ETA~10422s
+[progress] 13200/300000 (4.4%) episode=14 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=478s ETA~10394s
+[progress] 13300/300000 (4.4%) episode=14 sim_step=374 SAC_updates=0 risk_updates=0 elapsed=481s ETA~10377s
+[progress] 13400/300000 (4.5%) episode=14 sim_step=477 SAC_updates=0 risk_updates=0 elapsed=485s ETA~10373s
+[progress] 13500/300000 (4.5%) episode=14 sim_step=578 SAC_updates=0 risk_updates=0 elapsed=489s ETA~10375s
+[progress] 13600/300000 (4.5%) episode=14 sim_step=678 SAC_updates=0 risk_updates=0 elapsed=493s ETA~10380s
+[progress] 13700/300000 (4.6%) episode=14 sim_step=778 SAC_updates=0 risk_updates=0 elapsed=497s ETA~10385s
+[progress] 13800/300000 (4.6%) episode=14 sim_step=878 SAC_updates=0 risk_updates=0 elapsed=501s ETA~10394s
+[progress] 13900/300000 (4.6%) episode=14 sim_step=978 SAC_updates=0 risk_updates=0 elapsed=505s ETA~10397s
+[progress] 14000/300000 (4.7%) episode=14 sim_step=1078 SAC_updates=0 risk_updates=0 elapsed=510s ETA~10412s
+[resetting] Resetting common training scenario
+[progress] 14100/300000 (4.7%) episode=15 sim_step=162 SAC_updates=0 risk_updates=0 elapsed=512s ETA~10389s
+[progress] 14200/300000 (4.7%) episode=15 sim_step=273 SAC_updates=0 risk_updates=0 elapsed=515s ETA~10363s
+[progress] 14300/300000 (4.8%) episode=15 sim_step=378 SAC_updates=0 risk_updates=0 elapsed=518s ETA~10348s
+[progress] 14400/300000 (4.8%) episode=15 sim_step=481 SAC_updates=0 risk_updates=0 elapsed=521s ETA~10343s
+[progress] 14500/300000 (4.8%) episode=15 sim_step=581 SAC_updates=0 risk_updates=0 elapsed=525s ETA~10341s
+[progress] 14600/300000 (4.9%) episode=15 sim_step=681 SAC_updates=0 risk_updates=0 elapsed=529s ETA~10347s
+[progress] 14700/300000 (4.9%) episode=15 sim_step=781 SAC_updates=0 risk_updates=0 elapsed=533s ETA~10350s
+[progress] 14800/300000 (4.9%) episode=15 sim_step=882 SAC_updates=0 risk_updates=0 elapsed=538s ETA~10360s
+[progress] 14900/300000 (5.0%) episode=15 sim_step=982 SAC_updates=0 risk_updates=0 elapsed=542s ETA~10367s
+[progress] 15000/300000 (5.0%) episode=15 sim_step=1082 SAC_updates=0 risk_updates=0 elapsed=546s ETA~10381s
+[resetting] Resetting common training scenario
+[progress] 15100/300000 (5.0%) episode=16 sim_step=163 SAC_updates=0 risk_updates=0 elapsed=549s ETA~10360s
+[progress] 15200/300000 (5.1%) episode=16 sim_step=271 SAC_updates=0 risk_updates=0 elapsed=552s ETA~10334s
+[progress] 15300/300000 (5.1%) episode=16 sim_step=375 SAC_updates=0 risk_updates=0 elapsed=555s ETA~10318s
+[progress] 15400/300000 (5.1%) episode=16 sim_step=477 SAC_updates=0 risk_updates=0 elapsed=558s ETA~10313s
+[progress] 15500/300000 (5.2%) episode=16 sim_step=578 SAC_updates=0 risk_updates=0 elapsed=562s ETA~10313s
+[progress] 15600/300000 (5.2%) episode=16 sim_step=678 SAC_updates=0 risk_updates=0 elapsed=566s ETA~10319s
+[progress] 15700/300000 (5.2%) episode=16 sim_step=778 SAC_updates=0 risk_updates=0 elapsed=570s ETA~10325s
+[progress] 15800/300000 (5.3%) episode=16 sim_step=878 SAC_updates=0 risk_updates=0 elapsed=574s ETA~10331s
+[progress] 15900/300000 (5.3%) episode=16 sim_step=978 SAC_updates=0 risk_updates=0 elapsed=578s ETA~10335s
+[progress] 16000/300000 (5.3%) episode=16 sim_step=1078 SAC_updates=0 risk_updates=0 elapsed=583s ETA~10349s
+[resetting] Resetting common training scenario
+[progress] 16100/300000 (5.4%) episode=17 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=586s ETA~10329s
+[progress] 16200/300000 (5.4%) episode=17 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=588s ETA~10307s
+[progress] 16300/300000 (5.4%) episode=17 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=591s ETA~10292s
+[progress] 16400/300000 (5.5%) episode=17 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=595s ETA~10285s
+[progress] 16500/300000 (5.5%) episode=17 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=599s ETA~10284s
+[progress] 16600/300000 (5.5%) episode=17 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=603s ETA~10290s
+[progress] 16700/300000 (5.6%) episode=17 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=607s ETA~10292s
+[progress] 16800/300000 (5.6%) episode=17 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=611s ETA~10298s
+[progress] 16900/300000 (5.6%) episode=17 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=615s ETA~10301s
+[progress] 17000/300000 (5.7%) episode=17 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=620s ETA~10314s
+[resetting] Resetting common training scenario
+[progress] 17100/300000 (5.7%) episode=18 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=622s ETA~10294s
+[progress] 17200/300000 (5.7%) episode=18 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=625s ETA~10272s
+[progress] 17300/300000 (5.8%) episode=18 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=628s ETA~10258s
+[progress] 17400/300000 (5.8%) episode=18 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=631s ETA~10253s
+[progress] 17500/300000 (5.8%) episode=18 sim_step=576 SAC_updates=0 risk_updates=0 elapsed=635s ETA~10252s
+[progress] 17600/300000 (5.9%) episode=18 sim_step=676 SAC_updates=0 risk_updates=0 elapsed=639s ETA~10256s
+[progress] 17700/300000 (5.9%) episode=18 sim_step=776 SAC_updates=0 risk_updates=0 elapsed=643s ETA~10262s
+[progress] 17800/300000 (5.9%) episode=18 sim_step=876 SAC_updates=0 risk_updates=0 elapsed=648s ETA~10267s
+[progress] 17900/300000 (6.0%) episode=18 sim_step=976 SAC_updates=0 risk_updates=0 elapsed=652s ETA~10272s
+[progress] 18000/300000 (6.0%) episode=18 sim_step=1076 SAC_updates=0 risk_updates=0 elapsed=656s ETA~10284s
+[resetting] Resetting common training scenario
+[progress] 18100/300000 (6.0%) episode=19 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=659s ETA~10264s
+[progress] 18200/300000 (6.1%) episode=19 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=662s ETA~10243s
+[progress] 18300/300000 (6.1%) episode=19 sim_step=375 SAC_updates=0 risk_updates=0 elapsed=665s ETA~10230s
+[progress] 18400/300000 (6.1%) episode=19 sim_step=476 SAC_updates=0 risk_updates=0 elapsed=668s ETA~10225s
+[progress] 18500/300000 (6.2%) episode=19 sim_step=576 SAC_updates=0 risk_updates=0 elapsed=672s ETA~10222s
+[progress] 18600/300000 (6.2%) episode=19 sim_step=676 SAC_updates=0 risk_updates=0 elapsed=676s ETA~10226s
+[progress] 18700/300000 (6.2%) episode=19 sim_step=776 SAC_updates=0 risk_updates=0 elapsed=680s ETA~10228s
+[progress] 18800/300000 (6.3%) episode=19 sim_step=876 SAC_updates=0 risk_updates=0 elapsed=684s ETA~10233s
+[progress] 18900/300000 (6.3%) episode=19 sim_step=976 SAC_updates=0 risk_updates=0 elapsed=688s ETA~10235s
+[progress] 19000/300000 (6.3%) episode=19 sim_step=1076 SAC_updates=0 risk_updates=0 elapsed=693s ETA~10245s
+[resetting] Resetting common training scenario
+[progress] 19100/300000 (6.4%) episode=20 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=695s ETA~10227s
+[progress] 19200/300000 (6.4%) episode=20 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=698s ETA~10206s
+[progress] 19300/300000 (6.4%) episode=20 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=701s ETA~10193s
+[progress] 19400/300000 (6.5%) episode=20 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=704s ETA~10187s
+[progress] 19500/300000 (6.5%) episode=20 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=708s ETA~10186s
+[progress] 19600/300000 (6.5%) episode=20 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=712s ETA~10189s
+[progress] 19700/300000 (6.6%) episode=20 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=716s ETA~10192s
+[progress] 19800/300000 (6.6%) episode=20 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=721s ETA~10197s
+[progress] 19900/300000 (6.6%) episode=20 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=725s ETA~10200s
+[progress] 20000/300000 (6.7%) episode=20 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=730s ETA~10214s
+[resetting] Resetting common training scenario
+[progress] 20100/300000 (6.7%) episode=21 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=732s ETA~10197s
+[progress] 20200/300000 (6.7%) episode=21 sim_step=269 SAC_updates=0 risk_updates=0 elapsed=735s ETA~10178s
+[progress] 20300/300000 (6.8%) episode=21 sim_step=374 SAC_updates=0 risk_updates=0 elapsed=738s ETA~10165s
+[progress] 20400/300000 (6.8%) episode=21 sim_step=477 SAC_updates=0 risk_updates=0 elapsed=741s ETA~10160s
+[progress] 20500/300000 (6.8%) episode=21 sim_step=577 SAC_updates=0 risk_updates=0 elapsed=745s ETA~10158s
+[progress] 20600/300000 (6.9%) episode=21 sim_step=677 SAC_updates=0 risk_updates=0 elapsed=749s ETA~10162s
+[progress] 20700/300000 (6.9%) episode=21 sim_step=777 SAC_updates=0 risk_updates=0 elapsed=753s ETA~10163s
+[progress] 20800/300000 (6.9%) episode=21 sim_step=877 SAC_updates=0 risk_updates=0 elapsed=757s ETA~10165s
+[progress] 20900/300000 (7.0%) episode=21 sim_step=977 SAC_updates=0 risk_updates=0 elapsed=761s ETA~10169s
+[progress] 21000/300000 (7.0%) episode=21 sim_step=1077 SAC_updates=0 risk_updates=0 elapsed=766s ETA~10181s
+[resetting] Resetting common training scenario
+[progress] 21100/300000 (7.0%) episode=22 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=769s ETA~10165s
+[progress] 21200/300000 (7.1%) episode=22 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=772s ETA~10147s
+[progress] 21300/300000 (7.1%) episode=22 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=775s ETA~10134s
+[progress] 21400/300000 (7.1%) episode=22 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=778s ETA~10129s
+[progress] 21500/300000 (7.2%) episode=22 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=782s ETA~10128s
+[progress] 21600/300000 (7.2%) episode=22 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=786s ETA~10130s
+[progress] 21700/300000 (7.2%) episode=22 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=790s ETA~10133s
+[progress] 21800/300000 (7.3%) episode=22 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=794s ETA~10136s
+[progress] 21900/300000 (7.3%) episode=22 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=798s ETA~10138s
+[progress] 22000/300000 (7.3%) episode=22 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=803s ETA~10146s
+[resetting] Resetting common training scenario
+[progress] 22100/300000 (7.4%) episode=23 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=806s ETA~10129s
+[progress] 22200/300000 (7.4%) episode=23 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=808s ETA~10112s
+[progress] 22300/300000 (7.4%) episode=23 sim_step=375 SAC_updates=0 risk_updates=0 elapsed=811s ETA~10102s
+[progress] 22400/300000 (7.5%) episode=23 sim_step=476 SAC_updates=0 risk_updates=0 elapsed=815s ETA~10097s
+[progress] 22500/300000 (7.5%) episode=23 sim_step=576 SAC_updates=0 risk_updates=0 elapsed=819s ETA~10095s
+[progress] 22600/300000 (7.5%) episode=23 sim_step=676 SAC_updates=0 risk_updates=0 elapsed=823s ETA~10099s
+[progress] 22700/300000 (7.6%) episode=23 sim_step=776 SAC_updates=0 risk_updates=0 elapsed=827s ETA~10102s
+[progress] 22800/300000 (7.6%) episode=23 sim_step=876 SAC_updates=0 risk_updates=0 elapsed=831s ETA~10105s
+[progress] 22900/300000 (7.6%) episode=23 sim_step=976 SAC_updates=0 risk_updates=0 elapsed=835s ETA~10108s
+[progress] 23000/300000 (7.7%) episode=23 sim_step=1076 SAC_updates=0 risk_updates=0 elapsed=840s ETA~10117s
+[resetting] Resetting common training scenario
+[progress] 23100/300000 (7.7%) episode=24 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=843s ETA~10103s
+[progress] 23200/300000 (7.7%) episode=24 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=845s ETA~10085s
+[progress] 23300/300000 (7.8%) episode=24 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=848s ETA~10073s
+[progress] 23400/300000 (7.8%) episode=24 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=852s ETA~10068s
+[progress] 23500/300000 (7.8%) episode=24 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=856s ETA~10068s
+[progress] 23600/300000 (7.9%) episode=24 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=860s ETA~10069s
+[progress] 23700/300000 (7.9%) episode=24 sim_step=773 SAC_updates=0 risk_updates=0 elapsed=864s ETA~10070s
+[progress] 23800/300000 (7.9%) episode=24 sim_step=873 SAC_updates=0 risk_updates=0 elapsed=868s ETA~10073s
+[progress] 23900/300000 (8.0%) episode=24 sim_step=973 SAC_updates=0 risk_updates=0 elapsed=872s ETA~10073s
+[progress] 24000/300000 (8.0%) episode=24 sim_step=1073 SAC_updates=0 risk_updates=0 elapsed=876s ETA~10078s
+[resetting] Resetting common training scenario
+[progress] 24100/300000 (8.0%) episode=25 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=879s ETA~10063s
+[progress] 24200/300000 (8.1%) episode=25 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=881s ETA~10045s
+[progress] 24300/300000 (8.1%) episode=25 sim_step=371 SAC_updates=0 risk_updates=0 elapsed=884s ETA~10034s
+[progress] 24400/300000 (8.1%) episode=25 sim_step=471 SAC_updates=0 risk_updates=0 elapsed=888s ETA~10029s
+[progress] 24500/300000 (8.2%) episode=25 sim_step=571 SAC_updates=0 risk_updates=0 elapsed=892s ETA~10026s
+[progress] 24600/300000 (8.2%) episode=25 sim_step=672 SAC_updates=0 risk_updates=0 elapsed=896s ETA~10029s
+[progress] 24700/300000 (8.2%) episode=25 sim_step=772 SAC_updates=0 risk_updates=0 elapsed=900s ETA~10032s
+[progress] 24800/300000 (8.3%) episode=25 sim_step=872 SAC_updates=0 risk_updates=0 elapsed=904s ETA~10033s
+[progress] 24900/300000 (8.3%) episode=25 sim_step=972 SAC_updates=0 risk_updates=0 elapsed=908s ETA~10034s
+[progress] 25000/300000 (8.3%) episode=25 sim_step=1072 SAC_updates=0 risk_updates=0 elapsed=913s ETA~10040s
+[resetting] Resetting common training scenario
+[progress] 25100/300000 (8.4%) episode=26 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=915s ETA~10026s
+[progress] 25200/300000 (8.4%) episode=26 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=918s ETA~10009s
+[progress] 25300/300000 (8.4%) episode=26 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=921s ETA~9998s
+[progress] 25400/300000 (8.5%) episode=26 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=924s ETA~9992s
+[progress] 25500/300000 (8.5%) episode=26 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=928s ETA~9989s
+[progress] 25600/300000 (8.5%) episode=26 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=932s ETA~9990s
+[progress] 25700/300000 (8.6%) episode=26 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=936s ETA~9991s
+[progress] 25800/300000 (8.6%) episode=26 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=940s ETA~9993s
+[progress] 25900/300000 (8.6%) episode=26 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=944s ETA~9993s
+[progress] 26000/300000 (8.7%) episode=26 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=949s ETA~9999s
+[resetting] Resetting common training scenario
+[progress] 26100/300000 (8.7%) episode=27 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=951s ETA~9985s
+[progress] 26200/300000 (8.7%) episode=27 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=954s ETA~9969s
+[progress] 26300/300000 (8.8%) episode=27 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=957s ETA~9960s
+[progress] 26400/300000 (8.8%) episode=27 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=961s ETA~9956s
+[progress] 26500/300000 (8.8%) episode=27 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=964s ETA~9954s
+[progress] 26600/300000 (8.9%) episode=27 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=969s ETA~9957s
+[progress] 26700/300000 (8.9%) episode=27 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=973s ETA~9958s
+[progress] 26800/300000 (8.9%) episode=27 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=977s ETA~9960s
+[progress] 26900/300000 (9.0%) episode=27 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=981s ETA~9960s
+[progress] 27000/300000 (9.0%) episode=27 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=986s ETA~9967s
+[resetting] Resetting common training scenario
+[progress] 27100/300000 (9.0%) episode=28 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=988s ETA~9954s
+[progress] 27200/300000 (9.1%) episode=28 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=991s ETA~9939s
+[progress] 27300/300000 (9.1%) episode=28 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=994s ETA~9928s
+[progress] 27400/300000 (9.1%) episode=28 sim_step=476 SAC_updates=0 risk_updates=0 elapsed=998s ETA~9924s
+[progress] 27500/300000 (9.2%) episode=28 sim_step=576 SAC_updates=0 risk_updates=0 elapsed=1001s ETA~9923s
+[progress] 27600/300000 (9.2%) episode=28 sim_step=676 SAC_updates=0 risk_updates=0 elapsed=1006s ETA~9926s
+[progress] 27700/300000 (9.2%) episode=28 sim_step=776 SAC_updates=0 risk_updates=0 elapsed=1010s ETA~9928s
+[progress] 27800/300000 (9.3%) episode=28 sim_step=876 SAC_updates=0 risk_updates=0 elapsed=1014s ETA~9931s
+[progress] 27900/300000 (9.3%) episode=28 sim_step=976 SAC_updates=0 risk_updates=0 elapsed=1018s ETA~9931s
+[progress] 28000/300000 (9.3%) episode=28 sim_step=1076 SAC_updates=0 risk_updates=0 elapsed=1023s ETA~9938s
+[resetting] Resetting common training scenario
+[progress] 28100/300000 (9.4%) episode=29 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1026s ETA~9926s
+[progress] 28200/300000 (9.4%) episode=29 sim_step=263 SAC_updates=0 risk_updates=0 elapsed=1028s ETA~9910s
+[progress] 28300/300000 (9.4%) episode=29 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=1031s ETA~9901s
+[progress] 28400/300000 (9.5%) episode=29 sim_step=470 SAC_updates=0 risk_updates=0 elapsed=1035s ETA~9896s
+[progress] 28500/300000 (9.5%) episode=29 sim_step=571 SAC_updates=0 risk_updates=0 elapsed=1039s ETA~9894s
+[progress] 28600/300000 (9.5%) episode=29 sim_step=671 SAC_updates=0 risk_updates=0 elapsed=1043s ETA~9896s
+[progress] 28700/300000 (9.6%) episode=29 sim_step=771 SAC_updates=0 risk_updates=0 elapsed=1047s ETA~9897s
+[progress] 28800/300000 (9.6%) episode=29 sim_step=871 SAC_updates=0 risk_updates=0 elapsed=1051s ETA~9900s
+[progress] 28900/300000 (9.6%) episode=29 sim_step=971 SAC_updates=0 risk_updates=0 elapsed=1056s ETA~9902s
+[progress] 29000/300000 (9.7%) episode=29 sim_step=1071 SAC_updates=0 risk_updates=0 elapsed=1060s ETA~9907s
+[resetting] Resetting common training scenario
+[progress] 29100/300000 (9.7%) episode=30 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1063s ETA~9894s
+[progress] 29200/300000 (9.7%) episode=30 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=1065s ETA~9879s
+[progress] 29300/300000 (9.8%) episode=30 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=1068s ETA~9870s
+[progress] 29400/300000 (9.8%) episode=30 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=1072s ETA~9864s
+[progress] 29500/300000 (9.8%) episode=30 sim_step=572 SAC_updates=0 risk_updates=0 elapsed=1076s ETA~9862s
+[progress] 29600/300000 (9.9%) episode=30 sim_step=672 SAC_updates=0 risk_updates=0 elapsed=1080s ETA~9864s
+[progress] 29700/300000 (9.9%) episode=30 sim_step=772 SAC_updates=0 risk_updates=0 elapsed=1084s ETA~9865s
+[progress] 29800/300000 (9.9%) episode=30 sim_step=872 SAC_updates=0 risk_updates=0 elapsed=1088s ETA~9868s
+[progress] 29900/300000 (10.0%) episode=30 sim_step=972 SAC_updates=0 risk_updates=0 elapsed=1092s ETA~9869s
+[progress] 30000/300000 (10.0%) episode=30 sim_step=1072 SAC_updates=0 risk_updates=0 elapsed=1097s ETA~9875s
+[resetting] Resetting common training scenario
+[progress] 30100/300000 (10.0%) episode=31 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1100s ETA~9862s
+[progress] 30200/300000 (10.1%) episode=31 sim_step=263 SAC_updates=0 risk_updates=0 elapsed=1102s ETA~9847s
+[progress] 30300/300000 (10.1%) episode=31 sim_step=369 SAC_updates=0 risk_updates=0 elapsed=1105s ETA~9838s
+[progress] 30400/300000 (10.1%) episode=31 sim_step=469 SAC_updates=0 risk_updates=0 elapsed=1109s ETA~9832s
+[progress] 30500/300000 (10.2%) episode=31 sim_step=569 SAC_updates=0 risk_updates=0 elapsed=1112s ETA~9829s
+[progress] 30600/300000 (10.2%) episode=31 sim_step=669 SAC_updates=0 risk_updates=0 elapsed=1117s ETA~9830s
+[progress] 30700/300000 (10.2%) episode=31 sim_step=769 SAC_updates=0 risk_updates=0 elapsed=1121s ETA~9830s
+[progress] 30800/300000 (10.3%) episode=31 sim_step=869 SAC_updates=0 risk_updates=0 elapsed=1125s ETA~9832s
+[progress] 30900/300000 (10.3%) episode=31 sim_step=969 SAC_updates=0 risk_updates=0 elapsed=1129s ETA~9833s
+[progress] 31000/300000 (10.3%) episode=31 sim_step=1069 SAC_updates=0 risk_updates=0 elapsed=1134s ETA~9840s
+[resetting] Resetting common training scenario
+[progress] 31100/300000 (10.4%) episode=32 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1137s ETA~9827s
+[progress] 31200/300000 (10.4%) episode=32 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=1139s ETA~9814s
+[progress] 31300/300000 (10.4%) episode=32 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=1142s ETA~9804s
+[progress] 31400/300000 (10.5%) episode=32 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=1146s ETA~9799s
+[progress] 31500/300000 (10.5%) episode=32 sim_step=572 SAC_updates=0 risk_updates=0 elapsed=1149s ETA~9796s
+[progress] 31600/300000 (10.5%) episode=32 sim_step=672 SAC_updates=0 risk_updates=0 elapsed=1154s ETA~9798s
+[progress] 31700/300000 (10.6%) episode=32 sim_step=772 SAC_updates=0 risk_updates=0 elapsed=1158s ETA~9799s
+[progress] 31800/300000 (10.6%) episode=32 sim_step=872 SAC_updates=0 risk_updates=0 elapsed=1162s ETA~9800s
+[progress] 31900/300000 (10.6%) episode=32 sim_step=972 SAC_updates=0 risk_updates=0 elapsed=1166s ETA~9802s
+[progress] 32000/300000 (10.7%) episode=32 sim_step=1072 SAC_updates=0 risk_updates=0 elapsed=1171s ETA~9808s
+[resetting] Resetting common training scenario
+[progress] 32100/300000 (10.7%) episode=33 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1174s ETA~9797s
+[progress] 32200/300000 (10.7%) episode=33 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=1176s ETA~9783s
+[progress] 32300/300000 (10.8%) episode=33 sim_step=369 SAC_updates=0 risk_updates=0 elapsed=1179s ETA~9774s
+[progress] 32400/300000 (10.8%) episode=33 sim_step=470 SAC_updates=0 risk_updates=0 elapsed=1183s ETA~9769s
+[progress] 32500/300000 (10.8%) episode=33 sim_step=570 SAC_updates=0 risk_updates=0 elapsed=1187s ETA~9766s
+[progress] 32600/300000 (10.9%) episode=33 sim_step=670 SAC_updates=0 risk_updates=0 elapsed=1191s ETA~9769s
+[progress] 32700/300000 (10.9%) episode=33 sim_step=770 SAC_updates=0 risk_updates=0 elapsed=1195s ETA~9769s
+[progress] 32800/300000 (10.9%) episode=33 sim_step=870 SAC_updates=0 risk_updates=0 elapsed=1200s ETA~9773s
+[progress] 32900/300000 (11.0%) episode=33 sim_step=970 SAC_updates=0 risk_updates=0 elapsed=1204s ETA~9772s
+[progress] 33000/300000 (11.0%) episode=33 sim_step=1070 SAC_updates=0 risk_updates=0 elapsed=1209s ETA~9779s
+[resetting] Resetting common training scenario
+[progress] 33100/300000 (11.0%) episode=34 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1211s ETA~9767s
+[progress] 33200/300000 (11.1%) episode=34 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1214s ETA~9753s
+[progress] 33300/300000 (11.1%) episode=34 sim_step=369 SAC_updates=0 risk_updates=0 elapsed=1217s ETA~9746s
+[progress] 33400/300000 (11.1%) episode=34 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=1220s ETA~9741s
+[progress] 33500/300000 (11.2%) episode=34 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=1224s ETA~9738s
+[progress] 33600/300000 (11.2%) episode=34 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=1228s ETA~9738s
+[progress] 33700/300000 (11.2%) episode=34 sim_step=773 SAC_updates=0 risk_updates=0 elapsed=1232s ETA~9738s
+[progress] 33800/300000 (11.3%) episode=34 sim_step=873 SAC_updates=0 risk_updates=0 elapsed=1237s ETA~9740s
+[progress] 33900/300000 (11.3%) episode=34 sim_step=973 SAC_updates=0 risk_updates=0 elapsed=1241s ETA~9742s
+[progress] 34000/300000 (11.3%) episode=34 sim_step=1073 SAC_updates=0 risk_updates=0 elapsed=1246s ETA~9748s
+[resetting] Resetting common training scenario
+[progress] 34100/300000 (11.4%) episode=35 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1249s ETA~9737s
+[progress] 34200/300000 (11.4%) episode=35 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=1251s ETA~9723s
+[progress] 34300/300000 (11.4%) episode=35 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=1254s ETA~9716s
+[progress] 34400/300000 (11.5%) episode=35 sim_step=474 SAC_updates=0 risk_updates=0 elapsed=1258s ETA~9712s
+[progress] 34500/300000 (11.5%) episode=35 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=1262s ETA~9710s
+[progress] 34600/300000 (11.5%) episode=35 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=1266s ETA~9712s
+[progress] 34700/300000 (11.6%) episode=35 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=1270s ETA~9713s
+[progress] 34800/300000 (11.6%) episode=35 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=1275s ETA~9715s
+[progress] 34900/300000 (11.6%) episode=35 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=1279s ETA~9716s
+[progress] 35000/300000 (11.7%) episode=35 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=1284s ETA~9721s
+[resetting] Resetting common training scenario
+[progress] 35100/300000 (11.7%) episode=36 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1287s ETA~9710s
+[progress] 35200/300000 (11.7%) episode=36 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=1289s ETA~9697s
+[progress] 35300/300000 (11.8%) episode=36 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=1292s ETA~9689s
+[progress] 35400/300000 (11.8%) episode=36 sim_step=475 SAC_updates=0 risk_updates=0 elapsed=1296s ETA~9685s
+[progress] 35500/300000 (11.8%) episode=36 sim_step=575 SAC_updates=0 risk_updates=0 elapsed=1299s ETA~9682s
+[progress] 35600/300000 (11.9%) episode=36 sim_step=675 SAC_updates=0 risk_updates=0 elapsed=1304s ETA~9683s
+[progress] 35700/300000 (11.9%) episode=36 sim_step=775 SAC_updates=0 risk_updates=0 elapsed=1308s ETA~9684s
+[progress] 35800/300000 (11.9%) episode=36 sim_step=875 SAC_updates=0 risk_updates=0 elapsed=1312s ETA~9684s
+[progress] 35900/300000 (12.0%) episode=36 sim_step=975 SAC_updates=0 risk_updates=0 elapsed=1316s ETA~9684s
+[progress] 36000/300000 (12.0%) episode=36 sim_step=1075 SAC_updates=0 risk_updates=0 elapsed=1321s ETA~9688s
+[resetting] Resetting common training scenario
+[progress] 36100/300000 (12.0%) episode=37 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1324s ETA~9677s
+[progress] 36200/300000 (12.1%) episode=37 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=1326s ETA~9664s
+[progress] 36300/300000 (12.1%) episode=37 sim_step=367 SAC_updates=0 risk_updates=0 elapsed=1329s ETA~9656s
+[progress] 36400/300000 (12.1%) episode=37 sim_step=467 SAC_updates=0 risk_updates=0 elapsed=1333s ETA~9650s
+[progress] 36500/300000 (12.2%) episode=37 sim_step=569 SAC_updates=0 risk_updates=0 elapsed=1336s ETA~9648s
+[progress] 36600/300000 (12.2%) episode=37 sim_step=669 SAC_updates=0 risk_updates=0 elapsed=1341s ETA~9648s
+[progress] 36700/300000 (12.2%) episode=37 sim_step=769 SAC_updates=0 risk_updates=0 elapsed=1345s ETA~9649s
+[progress] 36800/300000 (12.3%) episode=37 sim_step=869 SAC_updates=0 risk_updates=0 elapsed=1349s ETA~9649s
+[progress] 36900/300000 (12.3%) episode=37 sim_step=969 SAC_updates=0 risk_updates=0 elapsed=1353s ETA~9650s
+[progress] 37000/300000 (12.3%) episode=37 sim_step=1069 SAC_updates=0 risk_updates=0 elapsed=1358s ETA~9654s
+[resetting] Resetting common training scenario
+[progress] 37100/300000 (12.4%) episode=38 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1361s ETA~9645s
+[progress] 37200/300000 (12.4%) episode=38 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=1363s ETA~9632s
+[progress] 37300/300000 (12.4%) episode=38 sim_step=371 SAC_updates=0 risk_updates=0 elapsed=1366s ETA~9624s
+[progress] 37400/300000 (12.5%) episode=38 sim_step=475 SAC_updates=0 risk_updates=0 elapsed=1370s ETA~9620s
+[progress] 37500/300000 (12.5%) episode=38 sim_step=575 SAC_updates=0 risk_updates=0 elapsed=1374s ETA~9617s
+[progress] 37600/300000 (12.5%) episode=38 sim_step=675 SAC_updates=0 risk_updates=0 elapsed=1378s ETA~9618s
+[progress] 37700/300000 (12.6%) episode=38 sim_step=775 SAC_updates=0 risk_updates=0 elapsed=1382s ETA~9618s
+[progress] 37800/300000 (12.6%) episode=38 sim_step=875 SAC_updates=0 risk_updates=0 elapsed=1387s ETA~9621s
+[progress] 37900/300000 (12.6%) episode=38 sim_step=975 SAC_updates=0 risk_updates=0 elapsed=1391s ETA~9622s
+[progress] 38000/300000 (12.7%) episode=38 sim_step=1075 SAC_updates=0 risk_updates=0 elapsed=1396s ETA~9628s
+[resetting] Resetting common training scenario
+[progress] 38100/300000 (12.7%) episode=39 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1399s ETA~9618s
+[progress] 38200/300000 (12.7%) episode=39 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=1402s ETA~9606s
+[progress] 38300/300000 (12.8%) episode=39 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=1405s ETA~9597s
+[progress] 38400/300000 (12.8%) episode=39 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=1408s ETA~9593s
+[progress] 38500/300000 (12.8%) episode=39 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=1412s ETA~9590s
+[progress] 38600/300000 (12.9%) episode=39 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=1416s ETA~9590s
+[progress] 38700/300000 (12.9%) episode=39 sim_step=773 SAC_updates=0 risk_updates=0 elapsed=1420s ETA~9590s
+[progress] 38800/300000 (12.9%) episode=39 sim_step=873 SAC_updates=0 risk_updates=0 elapsed=1425s ETA~9590s
+[progress] 38900/300000 (13.0%) episode=39 sim_step=973 SAC_updates=0 risk_updates=0 elapsed=1429s ETA~9589s
+[progress] 39000/300000 (13.0%) episode=39 sim_step=1073 SAC_updates=0 risk_updates=0 elapsed=1433s ETA~9591s
+[resetting] Resetting common training scenario
+[progress] 39100/300000 (13.0%) episode=40 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1436s ETA~9580s
+[progress] 39200/300000 (13.1%) episode=40 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=1438s ETA~9569s
+[progress] 39300/300000 (13.1%) episode=40 sim_step=371 SAC_updates=0 risk_updates=0 elapsed=1441s ETA~9561s
+[progress] 39400/300000 (13.1%) episode=40 sim_step=471 SAC_updates=0 risk_updates=0 elapsed=1445s ETA~9556s
+[progress] 39500/300000 (13.2%) episode=40 sim_step=571 SAC_updates=0 risk_updates=0 elapsed=1448s ETA~9552s
+[progress] 39600/300000 (13.2%) episode=40 sim_step=671 SAC_updates=0 risk_updates=0 elapsed=1453s ETA~9552s
+[progress] 39700/300000 (13.2%) episode=40 sim_step=771 SAC_updates=0 risk_updates=0 elapsed=1457s ETA~9553s
+[progress] 39800/300000 (13.3%) episode=40 sim_step=871 SAC_updates=0 risk_updates=0 elapsed=1461s ETA~9553s
+[progress] 39900/300000 (13.3%) episode=40 sim_step=971 SAC_updates=0 risk_updates=0 elapsed=1465s ETA~9553s
+[progress] 40000/300000 (13.3%) episode=40 sim_step=1071 SAC_updates=0 risk_updates=0 elapsed=1471s ETA~9559s
+[resetting] Resetting common training scenario
+[progress] 40100/300000 (13.4%) episode=41 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1473s ETA~9549s
+[progress] 40200/300000 (13.4%) episode=41 sim_step=263 SAC_updates=0 risk_updates=0 elapsed=1476s ETA~9537s
+[progress] 40300/300000 (13.4%) episode=41 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=1479s ETA~9529s
+[progress] 40400/300000 (13.5%) episode=41 sim_step=471 SAC_updates=0 risk_updates=0 elapsed=1482s ETA~9524s
+[progress] 40500/300000 (13.5%) episode=41 sim_step=571 SAC_updates=0 risk_updates=0 elapsed=1486s ETA~9522s
+[progress] 40600/300000 (13.5%) episode=41 sim_step=671 SAC_updates=0 risk_updates=0 elapsed=1490s ETA~9522s
+[progress] 40700/300000 (13.6%) episode=41 sim_step=771 SAC_updates=0 risk_updates=0 elapsed=1495s ETA~9522s
+[progress] 40800/300000 (13.6%) episode=41 sim_step=871 SAC_updates=0 risk_updates=0 elapsed=1499s ETA~9523s
+[progress] 40900/300000 (13.6%) episode=41 sim_step=971 SAC_updates=0 risk_updates=0 elapsed=1503s ETA~9522s
+[progress] 41000/300000 (13.7%) episode=41 sim_step=1071 SAC_updates=0 risk_updates=0 elapsed=1508s ETA~9526s
+[resetting] Resetting common training scenario
+[progress] 41100/300000 (13.7%) episode=42 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1511s ETA~9516s
+[progress] 41200/300000 (13.7%) episode=42 sim_step=261 SAC_updates=0 risk_updates=0 elapsed=1513s ETA~9505s
+[progress] 41300/300000 (13.8%) episode=42 sim_step=365 SAC_updates=0 risk_updates=0 elapsed=1516s ETA~9497s
+[progress] 41400/300000 (13.8%) episode=42 sim_step=465 SAC_updates=0 risk_updates=0 elapsed=1520s ETA~9491s
+[progress] 41500/300000 (13.8%) episode=42 sim_step=565 SAC_updates=0 risk_updates=0 elapsed=1523s ETA~9488s
+[progress] 41600/300000 (13.9%) episode=42 sim_step=665 SAC_updates=0 risk_updates=0 elapsed=1527s ETA~9488s
+[progress] 41700/300000 (13.9%) episode=42 sim_step=765 SAC_updates=0 risk_updates=0 elapsed=1532s ETA~9487s
+[progress] 41800/300000 (13.9%) episode=42 sim_step=865 SAC_updates=0 risk_updates=0 elapsed=1536s ETA~9486s
+[progress] 41900/300000 (14.0%) episode=42 sim_step=965 SAC_updates=0 risk_updates=0 elapsed=1540s ETA~9487s
+[progress] 42000/300000 (14.0%) episode=42 sim_step=1065 SAC_updates=0 risk_updates=0 elapsed=1545s ETA~9492s
+[resetting] Resetting common training scenario
+[progress] 42100/300000 (14.0%) episode=43 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1548s ETA~9481s
+[progress] 42200/300000 (14.1%) episode=43 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1550s ETA~9470s
+[progress] 42300/300000 (14.1%) episode=43 sim_step=368 SAC_updates=0 risk_updates=0 elapsed=1553s ETA~9462s
+[progress] 42400/300000 (14.1%) episode=43 sim_step=468 SAC_updates=0 risk_updates=0 elapsed=1556s ETA~9456s
+[progress] 42500/300000 (14.2%) episode=43 sim_step=568 SAC_updates=0 risk_updates=0 elapsed=1560s ETA~9453s
+[progress] 42600/300000 (14.2%) episode=43 sim_step=668 SAC_updates=0 risk_updates=0 elapsed=1564s ETA~9452s
+[progress] 42700/300000 (14.2%) episode=43 sim_step=768 SAC_updates=0 risk_updates=0 elapsed=1569s ETA~9451s
+[progress] 42800/300000 (14.3%) episode=43 sim_step=868 SAC_updates=0 risk_updates=0 elapsed=1573s ETA~9452s
+[progress] 42900/300000 (14.3%) episode=43 sim_step=968 SAC_updates=0 risk_updates=0 elapsed=1577s ETA~9452s
+[progress] 43000/300000 (14.3%) episode=43 sim_step=1068 SAC_updates=0 risk_updates=0 elapsed=1582s ETA~9454s
+[resetting] Resetting common training scenario
+[progress] 43100/300000 (14.4%) episode=44 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1584s ETA~9444s
+[progress] 43200/300000 (14.4%) episode=44 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1587s ETA~9433s
+[progress] 43300/300000 (14.4%) episode=44 sim_step=369 SAC_updates=0 risk_updates=0 elapsed=1590s ETA~9425s
+[progress] 43400/300000 (14.5%) episode=44 sim_step=469 SAC_updates=0 risk_updates=0 elapsed=1593s ETA~9421s
+[progress] 43500/300000 (14.5%) episode=44 sim_step=569 SAC_updates=0 risk_updates=0 elapsed=1597s ETA~9418s
+[progress] 43600/300000 (14.5%) episode=44 sim_step=669 SAC_updates=0 risk_updates=0 elapsed=1602s ETA~9418s
+[progress] 43700/300000 (14.6%) episode=44 sim_step=769 SAC_updates=0 risk_updates=0 elapsed=1606s ETA~9417s
+[progress] 43800/300000 (14.6%) episode=44 sim_step=869 SAC_updates=0 risk_updates=0 elapsed=1610s ETA~9417s
+[progress] 43900/300000 (14.6%) episode=44 sim_step=969 SAC_updates=0 risk_updates=0 elapsed=1614s ETA~9418s
+[progress] 44000/300000 (14.7%) episode=44 sim_step=1069 SAC_updates=0 risk_updates=0 elapsed=1620s ETA~9423s
+[resetting] Resetting common training scenario
+[progress] 44100/300000 (14.7%) episode=45 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=1622s ETA~9413s
+[progress] 44200/300000 (14.7%) episode=45 sim_step=270 SAC_updates=0 risk_updates=0 elapsed=1625s ETA~9403s
+[progress] 44300/300000 (14.8%) episode=45 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=1628s ETA~9395s
+[progress] 44400/300000 (14.8%) episode=45 sim_step=475 SAC_updates=0 risk_updates=0 elapsed=1631s ETA~9390s
+[progress] 44500/300000 (14.8%) episode=45 sim_step=575 SAC_updates=0 risk_updates=0 elapsed=1635s ETA~9387s
+[progress] 44600/300000 (14.9%) episode=45 sim_step=676 SAC_updates=0 risk_updates=0 elapsed=1639s ETA~9386s
+[progress] 44700/300000 (14.9%) episode=45 sim_step=776 SAC_updates=0 risk_updates=0 elapsed=1643s ETA~9386s
+[progress] 44800/300000 (14.9%) episode=45 sim_step=876 SAC_updates=0 risk_updates=0 elapsed=1648s ETA~9385s
+[progress] 44900/300000 (15.0%) episode=45 sim_step=976 SAC_updates=0 risk_updates=0 elapsed=1652s ETA~9384s
+[progress] 45000/300000 (15.0%) episode=45 sim_step=1076 SAC_updates=0 risk_updates=0 elapsed=1656s ETA~9387s
+[resetting] Resetting common training scenario
+[progress] 45100/300000 (15.0%) episode=46 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1659s ETA~9377s
+[progress] 45200/300000 (15.1%) episode=46 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=1662s ETA~9367s
+[progress] 45300/300000 (15.1%) episode=46 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=1665s ETA~9360s
+[progress] 45400/300000 (15.1%) episode=46 sim_step=470 SAC_updates=0 risk_updates=0 elapsed=1668s ETA~9354s
+[progress] 45500/300000 (15.2%) episode=46 sim_step=570 SAC_updates=0 risk_updates=0 elapsed=1672s ETA~9351s
+[progress] 45600/300000 (15.2%) episode=46 sim_step=670 SAC_updates=0 risk_updates=0 elapsed=1676s ETA~9350s
+[progress] 45700/300000 (15.2%) episode=46 sim_step=770 SAC_updates=0 risk_updates=0 elapsed=1680s ETA~9350s
+[progress] 45800/300000 (15.3%) episode=46 sim_step=870 SAC_updates=0 risk_updates=0 elapsed=1685s ETA~9350s
+[progress] 45900/300000 (15.3%) episode=46 sim_step=970 SAC_updates=0 risk_updates=0 elapsed=1689s ETA~9350s
+[progress] 46000/300000 (15.3%) episode=46 sim_step=1070 SAC_updates=0 risk_updates=0 elapsed=1694s ETA~9352s
+[resetting] Resetting common training scenario
+[progress] 46100/300000 (15.4%) episode=47 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1696s ETA~9342s
+[progress] 46200/300000 (15.4%) episode=47 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=1699s ETA~9332s
+[progress] 46300/300000 (15.4%) episode=47 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=1702s ETA~9324s
+[progress] 46400/300000 (15.5%) episode=47 sim_step=471 SAC_updates=0 risk_updates=0 elapsed=1705s ETA~9319s
+[progress] 46500/300000 (15.5%) episode=47 sim_step=571 SAC_updates=0 risk_updates=0 elapsed=1709s ETA~9316s
+[progress] 46600/300000 (15.5%) episode=47 sim_step=671 SAC_updates=0 risk_updates=0 elapsed=1713s ETA~9315s
+[progress] 46700/300000 (15.6%) episode=47 sim_step=771 SAC_updates=0 risk_updates=0 elapsed=1717s ETA~9314s
+[progress] 46800/300000 (15.6%) episode=47 sim_step=871 SAC_updates=0 risk_updates=0 elapsed=1721s ETA~9313s
+[progress] 46900/300000 (15.6%) episode=47 sim_step=971 SAC_updates=0 risk_updates=0 elapsed=1726s ETA~9312s
+[progress] 47000/300000 (15.7%) episode=47 sim_step=1071 SAC_updates=0 risk_updates=0 elapsed=1730s ETA~9315s
+[resetting] Resetting common training scenario
+[progress] 47100/300000 (15.7%) episode=48 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1733s ETA~9306s
+[progress] 47200/300000 (15.7%) episode=48 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=1735s ETA~9295s
+[progress] 47300/300000 (15.8%) episode=48 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=1738s ETA~9288s
+[progress] 47400/300000 (15.8%) episode=48 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=1742s ETA~9284s
+[progress] 47500/300000 (15.8%) episode=48 sim_step=572 SAC_updates=0 risk_updates=0 elapsed=1746s ETA~9281s
+[progress] 47600/300000 (15.9%) episode=48 sim_step=672 SAC_updates=0 risk_updates=0 elapsed=1750s ETA~9280s
+[progress] 47700/300000 (15.9%) episode=48 sim_step=772 SAC_updates=0 risk_updates=0 elapsed=1754s ETA~9279s
+[progress] 47800/300000 (15.9%) episode=48 sim_step=872 SAC_updates=0 risk_updates=0 elapsed=1759s ETA~9278s
+[progress] 47900/300000 (16.0%) episode=48 sim_step=972 SAC_updates=0 risk_updates=0 elapsed=1763s ETA~9278s
+[progress] 48000/300000 (16.0%) episode=48 sim_step=1072 SAC_updates=0 risk_updates=0 elapsed=1768s ETA~9279s
+[resetting] Resetting common training scenario
+[progress] 48100/300000 (16.0%) episode=49 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=1770s ETA~9270s
+[progress] 48200/300000 (16.1%) episode=49 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=1773s ETA~9260s
+[progress] 48300/300000 (16.1%) episode=49 sim_step=365 SAC_updates=0 risk_updates=0 elapsed=1775s ETA~9252s
+[progress] 48400/300000 (16.1%) episode=49 sim_step=465 SAC_updates=0 risk_updates=0 elapsed=1779s ETA~9247s
+[progress] 48500/300000 (16.2%) episode=49 sim_step=565 SAC_updates=0 risk_updates=0 elapsed=1783s ETA~9244s
+[progress] 48600/300000 (16.2%) episode=49 sim_step=665 SAC_updates=0 risk_updates=0 elapsed=1787s ETA~9243s
+[progress] 48700/300000 (16.2%) episode=49 sim_step=765 SAC_updates=0 risk_updates=0 elapsed=1791s ETA~9242s
+[progress] 48800/300000 (16.3%) episode=49 sim_step=865 SAC_updates=0 risk_updates=0 elapsed=1795s ETA~9242s
+[progress] 48900/300000 (16.3%) episode=49 sim_step=965 SAC_updates=0 risk_updates=0 elapsed=1800s ETA~9241s
+[progress] 49000/300000 (16.3%) episode=49 sim_step=1065 SAC_updates=0 risk_updates=0 elapsed=1804s ETA~9243s
+[resetting] Resetting common training scenario
+[progress] 49100/300000 (16.4%) episode=50 sim_step=160 SAC_updates=0 risk_updates=0 elapsed=1807s ETA~9234s
+[progress] 49200/300000 (16.4%) episode=50 sim_step=265 SAC_updates=0 risk_updates=0 elapsed=1809s ETA~9223s
+[progress] 49300/300000 (16.4%) episode=50 sim_step=373 SAC_updates=0 risk_updates=0 elapsed=1812s ETA~9217s
+[progress] 49400/300000 (16.5%) episode=50 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=1816s ETA~9212s
+[progress] 49500/300000 (16.5%) episode=50 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=1820s ETA~9209s
+[progress] 49600/300000 (16.5%) episode=50 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=1824s ETA~9208s
+[progress] 49700/300000 (16.6%) episode=50 sim_step=773 SAC_updates=0 risk_updates=0 elapsed=1828s ETA~9207s
+[progress] 49800/300000 (16.6%) episode=50 sim_step=873 SAC_updates=0 risk_updates=0 elapsed=1833s ETA~9207s
+[progress] 49900/300000 (16.6%) episode=50 sim_step=973 SAC_updates=0 risk_updates=0 elapsed=1837s ETA~9206s
+[progress] 50000/300000 (16.7%) episode=50 sim_step=1073 SAC_updates=0 risk_updates=0 elapsed=1842s ETA~9208s
+[resetting] Resetting common training scenario
+[progress] 50100/300000 (16.7%) episode=51 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=1844s ETA~9199s
+[progress] 50200/300000 (16.7%) episode=51 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1847s ETA~9189s
+[progress] 50300/300000 (16.8%) episode=51 sim_step=367 SAC_updates=0 risk_updates=0 elapsed=1850s ETA~9182s
+[progress] 50400/300000 (16.8%) episode=51 sim_step=467 SAC_updates=0 risk_updates=0 elapsed=1853s ETA~9177s
+[progress] 50500/300000 (16.8%) episode=51 sim_step=567 SAC_updates=0 risk_updates=0 elapsed=1857s ETA~9174s
+[progress] 50600/300000 (16.9%) episode=51 sim_step=667 SAC_updates=0 risk_updates=0 elapsed=1861s ETA~9174s
+[progress] 50700/300000 (16.9%) episode=51 sim_step=767 SAC_updates=0 risk_updates=0 elapsed=1866s ETA~9175s
+[progress] 50800/300000 (16.9%) episode=51 sim_step=867 SAC_updates=0 risk_updates=0 elapsed=1871s ETA~9176s
+[progress] 50900/300000 (17.0%) episode=51 sim_step=967 SAC_updates=0 risk_updates=0 elapsed=1875s ETA~9176s
+[progress] 51000/300000 (17.0%) episode=51 sim_step=1067 SAC_updates=0 risk_updates=0 elapsed=1880s ETA~9179s
+[resetting] Resetting common training scenario
+[progress] 51100/300000 (17.0%) episode=52 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=1883s ETA~9170s
+[progress] 51200/300000 (17.1%) episode=52 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1885s ETA~9160s
+[progress] 51300/300000 (17.1%) episode=52 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=1888s ETA~9154s
+[progress] 51400/300000 (17.1%) episode=52 sim_step=470 SAC_updates=0 risk_updates=0 elapsed=1892s ETA~9149s
+[progress] 51500/300000 (17.2%) episode=52 sim_step=570 SAC_updates=0 risk_updates=0 elapsed=1895s ETA~9146s
+[progress] 51600/300000 (17.2%) episode=52 sim_step=670 SAC_updates=0 risk_updates=0 elapsed=1900s ETA~9145s
+[progress] 51700/300000 (17.2%) episode=52 sim_step=770 SAC_updates=0 risk_updates=0 elapsed=1904s ETA~9144s
+[progress] 51800/300000 (17.3%) episode=52 sim_step=870 SAC_updates=0 risk_updates=0 elapsed=1908s ETA~9144s
+[progress] 51900/300000 (17.3%) episode=52 sim_step=970 SAC_updates=0 risk_updates=0 elapsed=1913s ETA~9145s
+[progress] 52000/300000 (17.3%) episode=52 sim_step=1071 SAC_updates=0 risk_updates=0 elapsed=1918s ETA~9146s
+[resetting] Resetting common training scenario
+[progress] 52100/300000 (17.4%) episode=53 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=1920s ETA~9137s
+[progress] 52200/300000 (17.4%) episode=53 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1923s ETA~9127s
+[progress] 52300/300000 (17.4%) episode=53 sim_step=367 SAC_updates=0 risk_updates=0 elapsed=1926s ETA~9120s
+[progress] 52400/300000 (17.5%) episode=53 sim_step=467 SAC_updates=0 risk_updates=0 elapsed=1929s ETA~9115s
+[progress] 52500/300000 (17.5%) episode=53 sim_step=567 SAC_updates=0 risk_updates=0 elapsed=1933s ETA~9112s
+[progress] 52600/300000 (17.5%) episode=53 sim_step=667 SAC_updates=0 risk_updates=0 elapsed=1937s ETA~9111s
+[progress] 52700/300000 (17.6%) episode=53 sim_step=767 SAC_updates=0 risk_updates=0 elapsed=1941s ETA~9110s
+[progress] 52800/300000 (17.6%) episode=53 sim_step=867 SAC_updates=0 risk_updates=0 elapsed=1946s ETA~9110s
+[progress] 52900/300000 (17.6%) episode=53 sim_step=967 SAC_updates=0 risk_updates=0 elapsed=1950s ETA~9109s
+[progress] 53000/300000 (17.7%) episode=53 sim_step=1067 SAC_updates=0 risk_updates=0 elapsed=1955s ETA~9111s
+[resetting] Resetting common training scenario
+[progress] 53100/300000 (17.7%) episode=54 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=1958s ETA~9102s
+[progress] 53200/300000 (17.7%) episode=54 sim_step=262 SAC_updates=0 risk_updates=0 elapsed=1960s ETA~9092s
+[progress] 53300/300000 (17.8%) episode=54 sim_step=366 SAC_updates=0 risk_updates=0 elapsed=1963s ETA~9085s
+[progress] 53400/300000 (17.8%) episode=54 sim_step=466 SAC_updates=0 risk_updates=0 elapsed=1966s ETA~9081s
+[progress] 53500/300000 (17.8%) episode=54 sim_step=566 SAC_updates=0 risk_updates=0 elapsed=1970s ETA~9077s
+[progress] 53600/300000 (17.9%) episode=54 sim_step=666 SAC_updates=0 risk_updates=0 elapsed=1974s ETA~9076s
+[progress] 53700/300000 (17.9%) episode=54 sim_step=766 SAC_updates=0 risk_updates=0 elapsed=1978s ETA~9074s
+[progress] 53800/300000 (17.9%) episode=54 sim_step=866 SAC_updates=0 risk_updates=0 elapsed=1983s ETA~9073s
+[progress] 53900/300000 (18.0%) episode=54 sim_step=966 SAC_updates=0 risk_updates=0 elapsed=1987s ETA~9071s
+[progress] 54000/300000 (18.0%) episode=54 sim_step=1066 SAC_updates=0 risk_updates=0 elapsed=1992s ETA~9073s
+[resetting] Resetting common training scenario
+[progress] 54100/300000 (18.0%) episode=55 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=1994s ETA~9064s
+[progress] 54200/300000 (18.1%) episode=55 sim_step=263 SAC_updates=0 risk_updates=0 elapsed=1997s ETA~9055s
+[progress] 54300/300000 (18.1%) episode=55 sim_step=365 SAC_updates=0 risk_updates=0 elapsed=1999s ETA~9047s
+[progress] 54400/300000 (18.1%) episode=55 sim_step=467 SAC_updates=0 risk_updates=0 elapsed=2003s ETA~9042s
+[progress] 54500/300000 (18.2%) episode=55 sim_step=568 SAC_updates=0 risk_updates=0 elapsed=2007s ETA~9040s
+[progress] 54600/300000 (18.2%) episode=55 sim_step=668 SAC_updates=0 risk_updates=0 elapsed=2011s ETA~9038s
+[progress] 54700/300000 (18.2%) episode=55 sim_step=768 SAC_updates=0 risk_updates=0 elapsed=2015s ETA~9037s
+[progress] 54800/300000 (18.3%) episode=55 sim_step=868 SAC_updates=0 risk_updates=0 elapsed=2019s ETA~9036s
+[progress] 54900/300000 (18.3%) episode=55 sim_step=968 SAC_updates=0 risk_updates=0 elapsed=2024s ETA~9035s
+[progress] 55000/300000 (18.3%) episode=55 sim_step=1068 SAC_updates=0 risk_updates=0 elapsed=2028s ETA~9036s
+[resetting] Resetting common training scenario
+[progress] 55100/300000 (18.4%) episode=56 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=2031s ETA~9027s
+[progress] 55200/300000 (18.4%) episode=56 sim_step=268 SAC_updates=0 risk_updates=0 elapsed=2034s ETA~9018s
+[progress] 55300/300000 (18.4%) episode=56 sim_step=371 SAC_updates=0 risk_updates=0 elapsed=2037s ETA~9011s
+[progress] 55400/300000 (18.5%) episode=56 sim_step=471 SAC_updates=0 risk_updates=0 elapsed=2040s ETA~9007s
+[progress] 55500/300000 (18.5%) episode=56 sim_step=571 SAC_updates=0 risk_updates=0 elapsed=2044s ETA~9004s
+[progress] 55600/300000 (18.5%) episode=56 sim_step=671 SAC_updates=0 risk_updates=0 elapsed=2048s ETA~9003s
+[progress] 55700/300000 (18.6%) episode=56 sim_step=771 SAC_updates=0 risk_updates=0 elapsed=2053s ETA~9003s
+[progress] 55800/300000 (18.6%) episode=56 sim_step=871 SAC_updates=0 risk_updates=0 elapsed=2057s ETA~9003s
+[progress] 55900/300000 (18.6%) episode=56 sim_step=971 SAC_updates=0 risk_updates=0 elapsed=2061s ETA~9001s
+[progress] 56000/300000 (18.7%) episode=56 sim_step=1071 SAC_updates=0 risk_updates=0 elapsed=2066s ETA~9003s
+[resetting] Resetting common training scenario
+[progress] 56100/300000 (18.7%) episode=57 sim_step=161 SAC_updates=0 risk_updates=0 elapsed=2069s ETA~8995s
+[progress] 56200/300000 (18.7%) episode=57 sim_step=269 SAC_updates=0 risk_updates=0 elapsed=2071s ETA~8986s
+[progress] 56300/300000 (18.8%) episode=57 sim_step=370 SAC_updates=0 risk_updates=0 elapsed=2074s ETA~8979s
+[progress] 56400/300000 (18.8%) episode=57 sim_step=472 SAC_updates=0 risk_updates=0 elapsed=2078s ETA~8974s
+[progress] 56500/300000 (18.8%) episode=57 sim_step=572 SAC_updates=0 risk_updates=0 elapsed=2082s ETA~8971s
+[progress] 56600/300000 (18.9%) episode=57 sim_step=672 SAC_updates=0 risk_updates=0 elapsed=2086s ETA~8970s
+[progress] 56700/300000 (18.9%) episode=57 sim_step=772 SAC_updates=0 risk_updates=0 elapsed=2090s ETA~8968s
+[progress] 56800/300000 (18.9%) episode=57 sim_step=872 SAC_updates=0 risk_updates=0 elapsed=2094s ETA~8967s
+[progress] 56900/300000 (19.0%) episode=57 sim_step=972 SAC_updates=0 risk_updates=0 elapsed=2099s ETA~8966s
+[progress] 57000/300000 (19.0%) episode=57 sim_step=1072 SAC_updates=0 risk_updates=0 elapsed=2103s ETA~8967s
+[resetting] Resetting common training scenario
+[progress] 57100/300000 (19.0%) episode=58 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=2106s ETA~8959s
+[progress] 57200/300000 (19.1%) episode=58 sim_step=264 SAC_updates=0 risk_updates=0 elapsed=2109s ETA~8950s
+[progress] 57300/300000 (19.1%) episode=58 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=2112s ETA~8944s
+[progress] 57400/300000 (19.1%) episode=58 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=2115s ETA~8939s
+[progress] 57500/300000 (19.2%) episode=58 sim_step=574 SAC_updates=0 risk_updates=0 elapsed=2119s ETA~8936s
+[progress] 57600/300000 (19.2%) episode=58 sim_step=674 SAC_updates=0 risk_updates=0 elapsed=2123s ETA~8935s
+[progress] 57700/300000 (19.2%) episode=58 sim_step=774 SAC_updates=0 risk_updates=0 elapsed=2127s ETA~8933s
+[progress] 57800/300000 (19.3%) episode=58 sim_step=874 SAC_updates=0 risk_updates=0 elapsed=2132s ETA~8932s
+[progress] 57900/300000 (19.3%) episode=58 sim_step=974 SAC_updates=0 risk_updates=0 elapsed=2136s ETA~8932s
+[progress] 58000/300000 (19.3%) episode=58 sim_step=1074 SAC_updates=0 risk_updates=0 elapsed=2141s ETA~8934s
+[resetting] Resetting common training scenario
+[progress] 58100/300000 (19.4%) episode=59 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=2144s ETA~8926s
+[progress] 58200/300000 (19.4%) episode=59 sim_step=263 SAC_updates=0 risk_updates=0 elapsed=2146s ETA~8917s
+[progress] 58300/300000 (19.4%) episode=59 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=2149s ETA~8910s
+[progress] 58400/300000 (19.5%) episode=59 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=2153s ETA~8906s
+[progress] 58500/300000 (19.5%) episode=59 sim_step=575 SAC_updates=0 risk_updates=0 elapsed=2157s ETA~8903s
+[progress] 58600/300000 (19.5%) episode=59 sim_step=675 SAC_updates=0 risk_updates=0 elapsed=2161s ETA~8901s
+[progress] 58700/300000 (19.6%) episode=59 sim_step=775 SAC_updates=0 risk_updates=0 elapsed=2165s ETA~8900s
+[progress] 58800/300000 (19.6%) episode=59 sim_step=875 SAC_updates=0 risk_updates=0 elapsed=2170s ETA~8900s
+[progress] 58900/300000 (19.6%) episode=59 sim_step=975 SAC_updates=0 risk_updates=0 elapsed=2174s ETA~8899s
+[progress] 59000/300000 (19.7%) episode=59 sim_step=1075 SAC_updates=0 risk_updates=0 elapsed=2179s ETA~8902s
+[resetting] Resetting common training scenario
+[progress] 59100/300000 (19.7%) episode=60 sim_step=159 SAC_updates=0 risk_updates=0 elapsed=2182s ETA~8894s
+[progress] 59200/300000 (19.7%) episode=60 sim_step=269 SAC_updates=0 risk_updates=0 elapsed=2184s ETA~8885s
+[progress] 59300/300000 (19.8%) episode=60 sim_step=372 SAC_updates=0 risk_updates=0 elapsed=2187s ETA~8879s
+[progress] 59400/300000 (19.8%) episode=60 sim_step=473 SAC_updates=0 risk_updates=0 elapsed=2191s ETA~8875s
+[progress] 59500/300000 (19.8%) episode=60 sim_step=573 SAC_updates=0 risk_updates=0 elapsed=2195s ETA~8871s
+[progress] 59600/300000 (19.9%) episode=60 sim_step=673 SAC_updates=0 risk_updates=0 elapsed=2199s ETA~8869s
+[progress] 59700/300000 (19.9%) episode=60 sim_step=773 SAC_updates=0 risk_updates=0 elapsed=2203s ETA~8868s
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              

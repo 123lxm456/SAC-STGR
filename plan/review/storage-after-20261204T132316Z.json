@@ -1,0 +1,157 @@
+{
+  "root": "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/m1-s0-300ep-20261203T090407826661977",
+  "apparent_bytes": {
+    "other": 10258341,
+    "physical_journals": 94838583,
+    "rewards": 151004460,
+    "scenario_or_sumo_xml": 16425815,
+    "weights": 10436565,
+    "training_telemetry": 129816226,
+    "risk_events": 167341392,
+    "risk_samples": 1223062292
+  },
+  "allocated_bytes": {
+    "other": 22573056,
+    "physical_journals": 104271872,
+    "rewards": 151031808,
+    "scenario_or_sumo_xml": 16449536,
+    "weights": 10481664,
+    "training_telemetry": 129851392,
+    "risk_events": 167362560,
+    "risk_samples": 1223081984
+  },
+  "counts": {
+    "other": 3666,
+    "physical_journals": 1806,
+    "rewards": 12,
+    "scenario_or_sumo_xml": 8,
+    "weights": 21,
+    "training_telemetry": 6,
+    "risk_events": 3,
+    "risk_samples": 3
+  },
+  "total_bytes": 1803183674,
+  "largest": [
+    [
+      410622088,
+      "online/m1/11/online-data/samples.jsonl.xz"
+    ],
+    [
+      406459708,
+      "online/m1/23/online-data/samples.jsonl.xz"
+    ],
+    [
+      405980496,
+      "online/m1/37/online-data/samples.jsonl.xz"
+    ],
+    [
+      56472952,
+      "online/m1/11/online-data/events.jsonl.xz"
+    ],
+    [
+      55518584,
+      "online/m1/23/online-data/events.jsonl.xz"
+    ],
+    [
+      55349856,
+      "online/m1/37/online-data/events.jsonl.xz"
+    ],
+    [
+      28567065,
+      "online/m1/37/training.jsonl"
+    ],
+    [
+      28550972,
+      "online/m1/23/training.jsonl"
+    ],
+    [
+      28550236,
+      "online/m1/11/training.jsonl"
+    ],
+    [
+      27441730,
+      "online/m1/37/rewards.jsonl.gz"
+    ],
+    [
+      27298027,
+      "online/m1/11/rewards.jsonl.gz"
+    ],
+    [
+      27062803,
+      "online/m1/23/rewards.jsonl.gz"
+    ],
+    [
+      22893010,
+      "online/s0/37/rewards.jsonl.gz"
+    ],
+    [
+      22824490,
+      "online/s0/23/rewards.jsonl.gz"
+    ],
+    [
+      22798957,
+      "online/s0/11/rewards.jsonl.gz"
+    ],
+    [
+      14716739,
+      "online/s0/23/training.jsonl"
+    ],
+    [
+      14716465,
+      "online/s0/11/training.jsonl"
+    ],
+    [
+      14714749,
+      "online/s0/37/training.jsonl"
+    ],
+    [
+      5347597,
+      "scenarios/validation/routes.xml"
+    ],
+    [
+      4797011,
+      "scenarios/test/routes.xml"
+    ],
+    [
+      4797011,
+      "scenarios/test-nominal/routes.xml"
+    ],
+    [
+      1481069,
+      "scenarios/train/routes.xml"
+    ],
+    [
+      1283492,
+      "online/m1/11/result.json"
+    ],
+    [
+      1283322,
+      "online/m1/37/result.json"
+    ],
+    [
+      1277732,
+      "online/m1/23/result.json"
+    ],
+    [
+      736627,
+      "online/s0/37/critic.pth"
+    ],
+    [
+      736627,
+      "online/s0/23/critic.pth"
+    ],
+    [
+      736627,
+      "online/s0/11/critic.pth"
+    ],
+    [
+      736627,
+      "online/m1/37/critic.pth"
+    ],
+    [
+      736627,
+      "online/m1/23/critic.pth"
+    ]
+  ],
+  "lfs_pointers": []
+}

@@ -1,0 +1,278 @@
+{
+  "root": "/home/lab2439/Work/LXM/SAC-STGR/plan/p5/runs/m1-s0-300ep-20261203T090407826661977",
+  "apparent_bytes": {
+    "other": 10256877,
+    "physical_journals": 94838583,
+    "rewards": 1584,
+    "scenario_or_sumo_xml": 16425815,
+    "weights": 10436565,
+    "training_telemetry": 129816226,
+    "risk_events": 399,
+    "risk_samples": 7279477393
+  },
+  "allocated_bytes": {
+    "other": 22568960,
+    "physical_journals": 104271872,
+    "rewards": 49152,
+    "scenario_or_sumo_xml": 16449536,
+    "weights": 10481664,
+    "training_telemetry": 129851392,
+    "risk_events": 12288,
+    "risk_samples": 7279493120
+  },
+  "counts": {
+    "other": 3666,
+    "physical_journals": 1806,
+    "rewards": 12,
+    "scenario_or_sumo_xml": 8,
+    "weights": 21,
+    "training_telemetry": 6,
+    "risk_events": 3,
+    "risk_samples": 3
+  },
+  "total_bytes": 7541253442,
+  "largest": [
+    [
+      2452408745,
+      "online/m1/11/online-data/samples.jsonl.gz"
+    ],
+    [
+      2425913100,
+      "online/m1/23/online-data/samples.jsonl.gz"
+    ],
+    [
+      2401155548,
+      "online/m1/37/online-data/samples.jsonl.gz"
+    ],
+    [
+      28567065,
+      "online/m1/37/training.jsonl"
+    ],
+    [
+      28550972,
+      "online/m1/23/training.jsonl"
+    ],
+    [
+      28550236,
+      "online/m1/11/training.jsonl"
+    ],
+    [
+      14716739,
+      "online/s0/23/training.jsonl"
+    ],
+    [
+      14716465,
+      "online/s0/11/training.jsonl"
+    ],
+    [
+      14714749,
+      "online/s0/37/training.jsonl"
+    ],
+    [
+      5347597,
+      "scenarios/validation/routes.xml"
+    ],
+    [
+      4797011,
+      "scenarios/test/routes.xml"
+    ],
+    [
+      4797011,
+      "scenarios/test-nominal/routes.xml"
+    ],
+    [
+      1481069,
+      "scenarios/train/routes.xml"
+    ],
+    [
+      1283492,
+      "online/m1/11/result.json"
+    ],
+    [
+      1283322,
+      "online/m1/37/result.json"
+    ],
+    [
+      1277732,
+      "online/m1/23/result.json"
+    ],
+    [
+      736627,
+      "online/s0/37/critic.pth"
+    ],
+    [
+      736627,
+      "online/s0/23/critic.pth"
+    ],
+    [
+      736627,
+      "online/s0/11/critic.pth"
+    ],
+    [
+      736627,
+      "online/m1/37/critic.pth"
+    ],
+    [
+      736627,
+      "online/m1/23/critic.pth"
+    ],
+    [
+      736627,
+      "online/m1/11/critic.pth"
+    ],
+    [
+      528341,
+      "online/m1/37/risk.pth"
+    ],
+    [
+      528341,
+      "online/m1/23/risk.pth"
+    ],
+    [
+      528341,
+      "online/m1/11/risk.pth"
+    ],
+    [
+      444123,
+      "train-m1-37.log"
+    ],
+    [
+      443692,
+      "train-m1-23.log"
+    ],
+    [
+      443577,
+      "train-m1-11.log"
+    ],
+    [
+      432543,
+      "train-s0-37.log"
+    ],
+    [
+      432123,
+      "train-s0-23.log"
+    ]
+  ],
+  "lfs_pointers": [
+    {
+      "path": "closed-loop/m1/23/nominal/23/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:4675341e741ed373a9fbd4c9927ac0c8480bf06dff3f87f8eabbf4fc2bacb346",
+        "size 112950"
+      ]
+    },
+    {
+      "path": "closed-loop/m1/11/nominal/11/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:31778827430af828cc93f5a7b6d57eb6219afb715a35a27185d9969ff963f018",
+        "size 115070"
+      ]
+    },
+    {
+      "path": "closed-loop/m1/37/nominal/37/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:dd51370c55abf575db36dfdd729904f931d7a95c555ee475c69c5e37f442506c",
+        "size 117025"
+      ]
+    },
+    {
+      "path": "closed-loop/s0/23/nominal/23/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:dec95be9d7ac7c42c12f255930ed348f9deb91608484d9109ef49723f95bbcfd",
+        "size 113870"
+      ]
+    },
+    {
+      "path": "closed-loop/s0/11/nominal/11/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:efc06784005b487f3df39e602a81229d0b11f6ac1cd4cb33f8e30fdfd77f4fb1",
+        "size 112859"
+      ]
+    },
+    {
+      "path": "closed-loop/s0/37/nominal/37/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:a532610664fcf0d00e731b26fc33e23964cce88a6764790a73ab9e9f20d99ea8",
+        "size 113669"
+      ]
+    },
+    {
+      "path": "online/m1/23/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:e7c956c80e79b86bed81dd5a541e05d5e373b20417dde47c61461c4757ea8c7e",
+        "size 27062803"
+      ]
+    },
+    {
+      "path": "online/m1/23/online-data/events.jsonl.xz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:a9d00347f08ed4fe45b2a53cb97b9083f7538d773c974d4779cfecba8bf86734",
+        "size 55518584"
+      ]
+    },
+    {
+      "path": "online/m1/11/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:dbaeea5e907e1e7377290ab2c3bd84e83b13b03f72c9b209b37197b39d8e7bac",
+        "size 27298027"
+      ]
+    },
+    {
+      "path": "online/m1/11/online-data/events.jsonl.xz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:5f17e5d70d5669907b45b57394b73773aed7cf930cc7127cef9713f4d90f2217",
+        "size 56472952"
+      ]
+    },
+    {
+      "path": "online/m1/37/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:ab4f64f87c6f04fb918d5b7855bddbfb5015924861d60a9a831c07134fbd00da",
+        "size 27441730"
+      ]
+    },
+    {
+      "path": "online/m1/37/online-data/events.jsonl.xz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:c6fc4246dabe9e14d4f9692c1207dbce9d2974f5bb5bcc735056329e7889ea11",
+        "size 55349856"
+      ]
+    },
+    {
+      "path": "online/s0/23/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:44bbe01f14f00af2a7cbd92638f8ba058f8b1ca01c45251c2df49fa5442b0e36",
+        "size 22824490"
+      ]
+    },
+    {
+      "path": "online/s0/11/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:58720bd3912b0960c917355406f2e19aa9028134151fdc1a53172b49d49dd66f",
+        "size 22798957"
+      ]
+    },
+    {
+      "path": "online/s0/37/rewards.jsonl.gz",
+      "pointer": [
+        "version https://git-lfs.github.com/spec/v1",
+        "oid sha256:d27a28f06117480f9d00986afbc41bbf2e918175464a01bbbb28c33873ea370f",
+        "size 22893010"
+      ]
+    }
+  ]
+}
