@@ -1,0 +1,73 @@
+{
+  "version": "original-v1",
+  "implementation_revision": "joint-progress-20261208",
+  "metric_schema": "reference-cr-v1",
+  "research_run": true,
+  "main_variant": "m1",
+  "risk_variants": [
+    "m1"
+  ],
+  "policy_variants": [
+    "m1",
+    "ppo"
+  ],
+  "training_seeds": [
+    11,
+    23,
+    37
+  ],
+  "online": {
+    "decision_steps": 200000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 3e-05,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500,
+    "episodes": 200,
+    "sac_updates_per_trigger": 1
+  },
+  "evaluation": {
+    "simulation_steps": 1000,
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "densities": {
+      "nominal": 1.0
+    }
+  },
+  "label_protocol": "p4-h10-v1",
+  "reward_version": "physical-progress-v4",
+  "risk_training": "Balanced real H10 labels; event grouping; prior-aware excess-risk shaping; prequential diagnostics",
+  "checkpoint_selection": "fixed final budget; no test selection",
+  "acceptance": "M1/PPO 200x1000 decisions; FCFS no training; three paired 1000 simulation-step tests per method",
+  "storage": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "system_references_required": [
+    "fcfs",
+    "ppo"
+  ],
+  "experiments": [
+    "m1",
+    "fcfs",
+    "ppo"
+  ],
+  "profile": "m1-fcfs-ppo-200-v1",
+  "risk_training_mode": "balanced-retained-v1",
+  "ppo_numerics_version": "latent-kl-v4",
+  "ppo": {
+    "rollout_decisions": 1000,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "epochs": 10,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "target_kl": 0.01
+  }
+}

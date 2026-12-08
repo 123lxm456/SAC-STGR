@@ -1,0 +1,85 @@
+{
+  "version": "original-v1",
+  "implementation_revision": "source-aligned-20261202",
+  "metric_schema": "reference-cr-v1",
+  "research_run": true,
+  "main_variant": "m1",
+  "risk_variants": [
+    "m1",
+    "b0",
+    "a_b"
+  ],
+  "policy_variants": [
+    "m1",
+    "b0",
+    "a_b",
+    "s0",
+    "ppo",
+    "mixed"
+  ],
+  "training_seeds": [
+    11,
+    23,
+    37
+  ],
+  "online": {
+    "decision_steps": 100000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 1e-05,
+    "risk_positive_prior_floor": 0.02,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500
+  },
+  "evaluation": {
+    "simulation_steps": 3600,
+    "seeds": [
+      3000,
+      3001,
+      3002
+    ],
+    "densities": {
+      "nominal": 1.0
+    }
+  },
+  "label_protocol": "p4-h10-v1",
+  "reward_version": "source-reward-v1",
+  "risk_training": "natural-prior-weighted BCE; single chronological 10000-label window; balanced batch 128; min 8 positive and 64 negative windows; positive replacement when fewer than 64; reward uses excess score above the effective class prior",
+  "checkpoint_selection": "fixed final budget; no test selection",
+  "acceptance": "Only the seven original experiments; paired training seeds and frozen common test flow; missing author mixed adapter blocks full acceptance",
+  "storage": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "system_references_required": [
+    "ppo",
+    "fcfs",
+    "mixed"
+  ],
+  "experiments": [
+    "m1",
+    "b0",
+    "a_b",
+    "s0",
+    "ppo",
+    "fcfs",
+    "mixed"
+  ],
+  "ppo": {
+    "rollout_decisions": 1000,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "epochs": 10,
+    "batch_size": 256,
+    "learning_rate": 0.0003
+  },
+  "mixed": {
+    "status": "requires_author_adapter",
+    "algorithm": "Rainbow DQN",
+    "doi": "10.1177/02783649241284069",
+    "observation_dim": 96
+  }
+}

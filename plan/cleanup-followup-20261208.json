@@ -1,0 +1,65 @@
+{
+  "scope": "local SAC-STGR",
+  "deleted_analysis_documents": [
+    "plan/review/p5-storage-implementation-20261126.md",
+    "plan/review/main-name-change.md",
+    "plan/task-packets/m1-optimization-20261203.md",
+    "plan/task-packets/metrics-source-alignment.md"
+  ],
+  "old_run_paths_removed": [
+    "plan/p0/remote-run",
+    "plan/p0/transfer",
+    "plan/p3/runs",
+    "plan/p4/runs",
+    "plan/p5/runs",
+    "plan/acceptance/20261120T104147769112Z",
+    "plan/review",
+    "plan/task-packets",
+    "plan/outline.md"
+  ],
+  "source_configuration_files_hash_verified": 664,
+  "source_config_relocations": [
+    [
+      "plan/p0/remote-run",
+      "plan/source_config_archive/p0/remote-run"
+    ],
+    [
+      "plan/p0/transfer",
+      "plan/source_config_archive/p0/transfer"
+    ],
+    [
+      "plan/p3/runs",
+      "plan/source_config_archive/p3/runs"
+    ],
+    [
+      "plan/p4/runs",
+      "plan/source_config_archive/p4/runs"
+    ],
+    [
+      "plan/p5/runs",
+      "plan/source_config_archive/p5/runs"
+    ],
+    [
+      "plan/acceptance/20261120T104147769112Z",
+      "plan/source_config_archive/acceptance/20261120T104147769112Z"
+    ],
+    [
+      "plan/review",
+      "plan/source_config_archive/review"
+    ],
+    [
+      "plan/task-packets",
+      "plan/source_config_archive/task-design"
+    ],
+    [
+      "plan/outline.md",
+      "plan/source_config_archive/design-outline.md"
+    ]
+  ],
+  "remaining_experiment_artifacts": [],
+  "protected_method_drafts": "chapters/*historical.docx contain methods/design, no result tables",
+  "protected_literature_figures": "tmp/pdfs/*.png are original-paper screenshots",
+  "fresh_entry_prepare_only_passed": true,
+  "formal_experiments_started": false,
+  "reference_project_untouched": true
+}

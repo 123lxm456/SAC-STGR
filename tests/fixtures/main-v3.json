@@ -1,0 +1,53 @@
+{
+  "version": "main-v3",
+  "research_run": false,
+  "main_variant": "m1",
+  "risk_variants": [
+    "b0",
+    "a_fixed_bias",
+    "a_b",
+    "m1"
+  ],
+  "policy_variants": [
+    "b0",
+    "a_fixed_bias",
+    "a_b",
+    "m1",
+    "s0"
+  ],
+  "training_seeds": [
+    41
+  ],
+  "online": {
+    "decision_steps": 100000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 3e-05,
+    "risk_minimum_updates": 100,
+    "risk_ramp_updates": 200
+  },
+  "evaluation": {
+    "simulation_steps": 3600,
+    "seeds": [
+      3000,
+      3001,
+      3002
+    ],
+    "densities": {
+      "low": 0.5,
+      "nominal": 1.0,
+      "high": 1.5
+    }
+  },
+  "label_protocol": "p4-h10-v1",
+  "reward_version": "physical-progress-v3",
+  "risk_training": "natural-prior-weighted BCE; single chronological 10000-label window; balanced batch 128; min 8 positive and 64 negative windows; positive replacement when fewer than 64",
+  "checkpoint_selection": "fixed final budget; no test selection",
+  "acceptance": "single seed is engineering only; rerun all comparison groups under common v3 reward and training; no performance claim before paired multi-seed evaluation",
+  "storage": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  }
+}

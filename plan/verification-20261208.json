@@ -1,0 +1,36 @@
+{
+  "suites": [
+    "test_fresh_experiments",
+    "test_storage_archive",
+    "test_reward_logging",
+    "test_tensorboard_live",
+    "test_metric_epoch_alignment"
+  ],
+  "tests_run": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    [
+      "test_sumo_native_gzip_preserves_all_simulation_rows (test_storage_archive.StorageArchiveTests.test_sumo_native_gzip_preserves_all_simulation_rows)",
+      "SUMO unavailable"
+    ]
+  ],
+  "passed": true,
+  "temporary_storage": "native Windows temp with canonical path case; WSL UNC strict realpath unavailable",
+  "final_prepare_only_passed": true,
+  "formal_training_started": false,
+  "formal_sumo_test_started": false,
+  "reference_hash_check": {
+    "files_checked": 117,
+    "mismatches": [],
+    "pdf_excluded_from_windows_filename_check": true
+  },
+  "recovery_patch_apply_checked": true,
+  "recovery_patch_core_files_matched": 14,
+  "restored_files_present": true,
+  "source_ast_checks_passed": 10,
+  "historical_artifacts_verified_absent": 8291,
+  "source_and_configuration_files_preserved": 612,
+  "atomic_test_tensorboard_checks": true,
+  "current_artifact_scan_empty": true
+}

@@ -1,0 +1,39 @@
+{
+  "version": "original-v1",
+  "implementation_revision": "source-aligned-20261202",
+  "metric_schema": "reference-cr-v1",
+  "research_run": true,
+  "main_variant": "ppo",
+  "risk_variants": [],
+  "policy_variants": ["ppo"],
+  "training_seeds": [11, 23, 37],
+  "online": {
+    "decision_steps": 300000,
+    "episode_decisions": 1000,
+    "episodes": 300
+  },
+  "evaluation": {
+    "simulation_steps": 1500,
+    "seeds": [11, 23, 37],
+    "densities": {"nominal": 1.0}
+  },
+  "label_protocol": "p4-h10-v1",
+  "reward_version": "source-reward-v1",
+  "checkpoint_selection": "fixed final budget; no test selection",
+  "acceptance": "PPO only; historical M1/S0 seeds; one same-seed frozen evaluation per trained model; sample SD ddof=1",
+  "storage": {"journal_compression": "gzip", "replay_storage": "memmap"},
+  "system_references_required": ["ppo"],
+  "experiments": ["ppo"],
+  "profile": "ppo-paired-v1",
+  "ppo_numerics_version": "latent-kl-v4",
+  "ppo": {
+    "rollout_decisions": 1000,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "epochs": 10,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "target_kl": 0.01
+  }
+}

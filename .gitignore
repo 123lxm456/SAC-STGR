@@ -1,0 +1,36 @@
+# Local reference copies and remote P0 run artifacts
+/references/
+
+
+
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+.local-test-deps/
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+/tmp/validation-deps/
+
+.DS_Store
+Thumbs.db
+
+
+
+
+# Temporary disk-mapped replay is not an experiment result or resume checkpoint.
+replay-cache/
+
+/plan/p5/runs/m1-s0-300ep-20261203T090407826661977/online/m1/*/online-data/samples.jsonl.gz
+
+# Fresh experiment outputs
+/experiments/
+/tensorboard_logs/

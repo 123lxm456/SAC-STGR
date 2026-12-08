@@ -1,0 +1,17 @@
+[
+  "D:\\Anaconda3\\python.exe",
+  "-u",
+  "-B",
+  "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\scripts\\p5_worker.py",
+  "train",
+  "--plan",
+  "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\plan\\review\\efficient-storage-final-preflight\\20261130T075629650430Z-m1-41\\plan.json",
+  "--variant",
+  "m1",
+  "--seed",
+  "41",
+  "--output",
+  "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\plan\\review\\efficient-storage-final-preflight\\20261130T075629650430Z-m1-41\\online\\m1\\41",
+  "--device",
+  "cuda"
+]
