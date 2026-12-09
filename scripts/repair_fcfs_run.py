@@ -18,7 +18,9 @@ BASELINE = 'src/sac_rwb/algos/system_baselines.py'
 RUNNER = 'scripts/run_fresh_experiments.py'
 SELF = 'scripts/repair_fcfs_run.py'
 OLD_BASELINE = '302e06d4b7c3d1f126318e4c3b860dcca6efb936638c3289e0600a1bf439282e'
-FIXED_BASELINE = 'cd16c6b38f167bf3fbc3ccde670b0a7ab548a0db72a1528f8a1f6429766aef9c'
+V1_BASELINE = 'cd16c6b38f167bf3fbc3ccde670b0a7ab548a0db72a1528f8a1f6429766aef9c'
+V1_REPAIR = '126bd95568e6a5a6ae3ab30b5b138f1b4491e61ab4f081da73956b9d7e7efbf1'
+FIXED_BASELINE = '2a7fc573e4a93bdca12272431b515d8ab3473336e5aa99026b13552dbe39c4a8'
 FIXED_RUNNER = 'bdd28a327e2b3e640f876d755e3d7e75aed19d7bf03e704e55fbe1da1669ce76'
 OLD_RUNNER = 'b6185a252b4c1ace3b9ffd78d1cfd5a2240111d14bb2280233f9d5a644aa6b55'
 
@@ -56,14 +58,16 @@ def repair(run, tensorboard):
     run, tensorboard = Path(run).resolve(), Path(tensorboard).resolve()
     plan_path = run / 'plan.json'
     plan = json.loads(plan_path.read_text(encoding='utf-8'))
-    backup = run / 'plan-before-fcfs-movement-fix.json'
-    audit = run / 'fcfs-movement-fix.json'
+    backup = run / 'plan-before-fcfs-movement-v2-fix.json'
+    audit = run / 'fcfs-movement-v2-fix.json'
     if plan['protocol'].get('profile') != 'm1-fcfs-ppo-200-v1':
         raise ValueError('FCFS repair requires the frozen fresh profile')
     # Retain an exact original plan, including the previous logging migration.
     original = backup.read_bytes() if backup.exists() else plan_path.read_bytes()
     old = json.loads(original.decode('utf-8'))
-    if (old['source_sha256'].get(BASELINE) != OLD_BASELINE
+    if (old['source_sha256'].get(BASELINE) not in (OLD_BASELINE, V1_BASELINE)
+            or (old['source_sha256'].get(BASELINE) == V1_BASELINE
+                and old['source_sha256'].get(SELF) != V1_REPAIR)
             or old['source_sha256'].get(RUNNER) not in (OLD_RUNNER, FIXED_RUNNER)
             or digest((ROOT / BASELINE).read_bytes()) != FIXED_BASELINE
             or digest((ROOT / RUNNER).read_bytes()) != FIXED_RUNNER):
@@ -80,7 +84,7 @@ def repair(run, tensorboard):
     device = first_args[first_args.index('--device') + 1]
     if jobs != jobs_for(run, old['protocol'], device, tensorboard):
         raise ValueError('Frozen job paths/device/Python/TensorBoard root changed')
-    archive = run / 'superseded-attempts/fcfs-movement-v1'
+    archive = run / 'superseded-attempts/fcfs-movement-v2'
     allowed = []
     for job in jobs:
         if job['variant'] != 'fcfs':
@@ -110,7 +114,7 @@ def repair(run, tensorboard):
     else:
         moves = [dict(source=str(source), target=str(target), files=inventory(source))
                  for source, target in allowed if source.exists()]
-        record = dict(reason='FCFS route/lane transition resolved using SUMO upcoming link',
+        record = dict(reason='FCFS route/lane mapping and unsupported SUMO 0x33 capability fallback',
                       previous_plan_sha256=digest(original), current_plan_sha256=digest(replacement),
                       protocol_sha256=old['protocol_sha256'],
                       unchanged='M1/PPO code, models and results; protocol, inputs, metrics and rewards',
@@ -148,7 +152,7 @@ def repair(run, tensorboard):
         if source.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             source.rename(target)
-    temporary = run / 'plan.fcfs-movement-fix.tmp'
+    temporary = run / 'plan.fcfs-movement-v2-fix.tmp'
     exact_file(temporary, replacement)
     temporary.replace(plan_path)
     print('FCFS repair complete; old FCFS attempts retained in ' + str(archive), flush=True)

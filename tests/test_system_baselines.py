@@ -5,6 +5,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock
 
 import numpy as np
 import torch
@@ -333,6 +334,31 @@ class SystemBaselineTests(unittest.TestCase):
         best[0] = ('229357869#5_1', 30., 0., 2, False, ())
         with self.assertRaisesRegex(ValueError, 'cannot resolve SUMO upcoming link'):
             controller.network.vehicle_movement(env, 'v')
+
+    def test_fcfs_new_client_old_server_unsupported_0x33_is_cached(self):
+        from traci.exceptions import TraCIException, FatalTraCIError
+        network = ROOT / 'src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml'
+        controller = FCFSController(network)
+        tc = SimpleNamespace(getRoute=lambda _: ['229357869#5', '978613917#1'],
+                             getRouteIndex=lambda _: 0,
+                             getBestLanes=lambda _: [
+                                 ('229357869#5_1', 30., 0., 1, False, ()),
+                                 ('229357869#5_2', 100., 0., 0, True,
+                                  ('229357869#5_2', '978613917#1_1'))])
+        tc.getNextLinks = Mock(side_effect=TraCIException(
+            'Get Vehicle Variable: unsupported variable 0x33 specified', 0xa4, 'Error'))
+        env = SimpleNamespace(vehicles={'v': SimpleNamespace(road_id='229357869#5', lane_index=1)},
+                              sumo_interface=SimpleNamespace(tc=SimpleNamespace(vehicle=tc)))
+        for _ in range(2):
+            self.assertEqual(controller.network.vehicle_movement(env, 'v'),
+                             ('229', 2, '978613917#1', 1))
+        self.assertEqual(tc.getNextLinks.call_count, 1)
+        for error in (TraCIException("Vehicle 'v' is not known", 0xa4, 'Error'),
+                      FatalTraCIError('Connection closed by SUMO')):
+            other = FCFSController(network)
+            tc.getNextLinks = Mock(side_effect=error)
+            with self.assertRaises(type(error)):
+                other.network.vehicle_movement(env, 'v')
 
     def test_fcfs_multiple_destination_lanes_follow_sumo_choice_and_keep_conflicts(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:

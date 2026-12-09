@@ -33,6 +33,28 @@ class FCFSRepairTests(unittest.TestCase):
                 (run / (job['name'] + '.log')).write_text('original failure traceback')
         return run, tb, plan, jobs
 
+    def test_completed_v1_repair_and_second_failed_attempt_migrate_to_v2(self):
+        from repair_fcfs_run import V1_BASELINE, V1_REPAIR, FIXED_BASELINE
+        with tempfile.TemporaryDirectory() as name:
+            run, tb, plan, jobs = self.setup_run(Path(name))
+            plan['source_sha256'][BASELINE] = V1_BASELINE
+            plan['source_sha256'][SELF] = V1_REPAIR
+            (run / 'plan.json').write_text(json.dumps(plan), encoding='utf-8')
+            old_archive = run / 'superseded-attempts/fcfs-movement-v1'
+            old_archive.mkdir(parents=True)
+            (old_archive / 'first.log').write_bytes(b'original movement error')
+            old_audit = run / 'fcfs-movement-fix.json'
+            old_audit.write_bytes(b'previous v1 audit')
+            updated = repair(run, tb)
+            verify_plan(updated)
+            self.assertEqual(updated['source_sha256'][BASELINE], FIXED_BASELINE)
+            self.assertEqual((old_archive / 'first.log').read_bytes(), b'original movement error')
+            self.assertEqual(old_audit.read_bytes(), b'previous v1 audit')
+            self.assertEqual(json.loads((run / 'plan-before-fcfs-movement-v2-fix.json').read_text()), plan)
+            self.assertTrue((run / 'superseded-attempts/fcfs-movement-v2/'
+                             'evaluate-fcfs-11/worker.log').is_file())
+            repair(run, tb)
+
     def test_only_fcfs_attempts_and_old_summary_are_archived_models_preserved(self):
         with tempfile.TemporaryDirectory() as name:
             run, tb, old, jobs = self.setup_run(Path(name))
@@ -55,9 +77,9 @@ class FCFSRepairTests(unittest.TestCase):
             updated = repair(run, tb); verify_plan(updated)
             self.assertEqual(updated['protocol'], old['protocol'])
             self.assertEqual(updated['protocol_sha256'], old['protocol_sha256'])
-            self.assertEqual((run / 'plan-before-fcfs-movement-fix.json').read_bytes(), original)
+            self.assertEqual((run / 'plan-before-fcfs-movement-v2-fix.json').read_bytes(), original)
             self.assertEqual([p.read_bytes() for p in protected], before)
-            archive = run / 'superseded-attempts/fcfs-movement-v1'
+            archive = run / 'superseded-attempts/fcfs-movement-v2'
             self.assertEqual((archive / 'evaluate-fcfs-11/worker.log').read_text(),
                              'original failure traceback')
             self.assertTrue((archive / 'evaluate-fcfs-23/tensorboard/events').is_file())
@@ -83,7 +105,7 @@ class FCFSRepairTests(unittest.TestCase):
                     repair(run, tb)
             self.assertEqual(json.loads((run / 'plan.json').read_text()), old)
             updated = repair(run, tb); verify_plan(updated)
-            self.assertTrue((run / 'superseded-attempts/fcfs-movement-v1/'
+            self.assertTrue((run / 'superseded-attempts/fcfs-movement-v2/'
                              'evaluate-fcfs-11/output/physical.jsonl.gz').is_file())
 
     def test_unrelated_source_change_rejected_before_any_archival(self):
@@ -94,7 +116,7 @@ class FCFSRepairTests(unittest.TestCase):
                 (run / 'plan.json').write_text(json.dumps(bad), encoding='utf-8')
                 with self.assertRaises(ValueError):
                     repair(run, tb)
-                self.assertFalse((run / 'fcfs-movement-fix.json').exists())
+                self.assertFalse((run / 'fcfs-movement-v2-fix.json').exists())
                 self.assertTrue((run / 'evaluate-fcfs-11.exitcode').is_file())
 
     def test_different_tensorboard_root_rejected_before_mutation(self):
@@ -102,7 +124,7 @@ class FCFSRepairTests(unittest.TestCase):
             run, tb, old, jobs = self.setup_run(Path(name))
             with self.assertRaisesRegex(ValueError, 'Frozen job paths'):
                 repair(run, tb / 'wrong')
-            self.assertFalse((run / 'fcfs-movement-fix.json').exists())
+            self.assertFalse((run / 'fcfs-movement-v2-fix.json').exists())
 
 
 if __name__ == '__main__':

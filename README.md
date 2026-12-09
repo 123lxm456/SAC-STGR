@@ -82,7 +82,7 @@ ssh -N -L 16006:127.0.0.1:6006 USER@SERVER
 
 ## FCFS 路线与车道映射异常恢复
 
-旧 FCFS 假设当前车道与下一路线边始终对应唯一连接。真实网络 `229357869#5` 的 0/1 车道直行、2/3 车道左转；换道尚未完成时，该查表可能为空，多出口连接也可能不唯一。修复优先保留原有唯一映射，在不能唯一映射时查询 SUMO 首个 upcoming link，严格核对内部 via、下游车道和路线边；旧版 TraCI 使用明确的 best-lane offset 与 continuation。无法验证仍报出带上下文的错误，不随意选择连接。先到先服务、占用冲突、合流冲突和加速度规则不变。
+旧 FCFS 假设当前车道与下一路线边始终对应唯一连接。真实网络 `229357869#5` 的 0/1 车道直行、2/3 车道左转；换道尚未完成时，该查表可能为空，多出口连接也可能不唯一。修复优先保留原有唯一映射，在不能唯一映射时查询 SUMO 首个 upcoming link，严格核对内部 via、下游车道和路线边；旧版 TraCI 使用明确的 best-lane offset 与 continuation。若客户端有 getNextLinks 但旧版 SUMO 服务端拒绝变量 0x33，则只在该明确的不支持响应下切换到 best-lane 查询，并缓存能力检查结果；其他 TraCI 错误继续抛出。无法验证仍报出带上下文的错误，不随意选择连接。先到先服务、占用冲突、合流冲突和加速度规则不变。
 
 先停止旧进程，在同一 conda 环境、项目路径和 TensorBoard 根目录中执行：
 
@@ -97,8 +97,8 @@ python -u -B scripts/repair_fcfs_run.py --run-dir "$RUN" --tensorboard-root "$PW
 python -u -B scripts/run_fresh_experiments.py --phase all --run-dir "$RUN" --device cuda --tensorboard-root "$PWD/tensorboard_logs/fresh"
 ```
 
-恢复工具仅接受已知发布版本的源码哈希，验证其他源码、协议、场景和冻结任务均未变化；备份原计划并记录 `fcfs-movement-fix.json`。只迁移 FCFS 映射及已知 runner 兼容修复，训练预算、奖励、指标与模型不改。已有 FCFS 尝试（含可能成功的旧版测试）、对应日志/退出码/TensorBoard 和依赖它们的汇总，全部原样保存在本次运行内 `superseded-attempts/fcfs-movement-v1/`；不删除失败证据，不混用两版 FCFS 结果。归档中断可重复执行恢复工具，迁移完成后重复执行不会归档新的测试结果。
+恢复工具兼容原始版本及已完成第一版 FCFS 修复的运行，保留第一版备份、审计和归档；第二版单独保存原计划与归档，不覆盖两次失败证据。工具仅接受已知发布版本的源码哈希，验证其他源码、协议、场景和冻结任务均未变化；备份原计划并记录 `fcfs-movement-v2-fix.json`。只迁移 FCFS 映射及已知 runner 兼容修复，训练预算、奖励、指标与模型不改。已有 FCFS 尝试（含可能成功的旧版测试）、对应日志/退出码/TensorBoard 和依赖它们的汇总，全部原样保存在本次运行内 `superseded-attempts/fcfs-movement-v2/`；不删除失败证据，不混用两版 FCFS 结果。归档中断可重复执行恢复工具，迁移完成后重复执行不会归档新的测试结果。
 
 随后 `--phase all` 审计并复用已完成的 M1/PPO 训练和测试，重跑 FCFS，继续未开始的 PPO 任务，最终重建三方案汇总。训练中断仍不支持从部分权重续训，不能用本工具跳过训练审计。新运行不需要恢复步骤，直接执行上方正常运行命令。
 
-本次回归验证见 `plan/verification-fcfs-movement-20261209.json`。本地仅运行功能与审计测试，不启动正式训练或 1000 步实验；服务器恢复后的结果才是新的 FCFS 测试证据。
+本次服务端兼容回归验证见 `plan/verification-fcfs-server-compat-20261209.json`。本地仅运行功能与审计测试，不启动正式训练或 1000 步实验；服务器恢复后的结果才是新的 FCFS 测试证据。

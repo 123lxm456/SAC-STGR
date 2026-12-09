@@ -1,0 +1,29 @@
+{
+  "suites": [
+    "test_system_baselines",
+    "test_fcfs_repair",
+    "test_fresh_experiments",
+    "test_storage_archive",
+    "test_reward_logging",
+    "test_tensorboard_live",
+    "test_metric_epoch_alignment"
+  ],
+  "tests_run": 65,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    "test_sumo_native_gzip_preserves_all_simulation_rows (test_storage_archive.StorageArchiveTests.test_sumo_native_gzip_preserves_all_simulation_rows)"
+  ],
+  "successful": true,
+  "formal_training_started": false,
+  "formal_sumo_test_started": false,
+  "native_python37_tested": false,
+  "unchanged_AST_except_NetworkConflicts": true,
+  "python37_syntax_checked": true,
+  "skip_reason": "SUMO executable unavailable locally; no native integration claim",
+  "reproduced_server_error": "TraCIException: Get Vehicle Variable: unsupported variable 0x33 specified",
+  "capability_probe_cached": true,
+  "preserves_v1_and_v2_failure_evidence": true,
+  "baseline_sha256": "2a7fc573e4a93bdca12272431b515d8ab3473336e5aa99026b13552dbe39c4a8",
+  "repair_tool_sha256": "92531b2197afa038f766324f55d6f8bbc877861d55240f3098bcf81f6dd8a761"
+}

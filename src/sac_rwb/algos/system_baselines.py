@@ -318,6 +318,7 @@ class NetworkConflicts:
         root = ET.parse(str(network_path)).getroot()
         self.foes, self.internal, self.connections = {}, {}, {}
         self.route_connections = {}
+        self._next_links_supported = None
         selected = None if junction_ids is None else set(junction_ids)
         junctions = {j.get('id'): j for j in root.findall('junction')
                      if selected is None or j.get('id') in selected}
@@ -400,7 +401,19 @@ class NetworkConflicts:
         # getNextLinks also returns links beyond this junction: ONLY the first
         # link is eligible, and both its via and destination must match our net.
         get_links = getattr(tc, 'getNextLinks', None)
-        links = get_links(real_id) if get_links is not None else ()
+        links = ()
+        if get_links is not None and self._next_links_supported is not False:
+            from traci.exceptions import TraCIException
+            try:
+                links = get_links(real_id)
+                self._next_links_supported = True
+            except TraCIException as error:
+                # Client API availability does not imply server support. Only
+                # this specific unsupported-variable response is recoverable;
+                # unknown vehicles and other TraCI failures must still stop.
+                if 'unsupported variable 0x33 specified' not in str(error).lower():
+                    raise
+                self._next_links_supported = False
         candidates = self.route_connections.get((vehicle.road_id, route[index + 1]), set())
         if links:
             downstream, via = links[0][:2]
