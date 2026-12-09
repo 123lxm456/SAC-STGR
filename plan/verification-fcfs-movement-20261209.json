@@ -1,0 +1,32 @@
+{
+  "suites": [
+    "test_system_baselines",
+    "test_fcfs_repair",
+    "test_fresh_experiments",
+    "test_storage_archive",
+    "test_reward_logging",
+    "test_tensorboard_live",
+    "test_metric_epoch_alignment"
+  ],
+  "tests_run": 63,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    "test_sumo_native_gzip_preserves_all_simulation_rows (test_storage_archive.StorageArchiveTests.test_sumo_native_gzip_preserves_all_simulation_rows)"
+  ],
+  "successful": true,
+  "formal_training_started": false,
+  "formal_sumo_test_started": false,
+  "native_python37_tested": false,
+  "unchanged_AST_except_NetworkConflicts": true,
+  "preserved_AST_sha256": "925bbe8ca052a7d0b5231a5d29440fd7baff269102953d87b1c14e4931276817",
+  "python37_syntax_checked": [
+    "scripts/repair_fcfs_run.py",
+    "src/sac_rwb/algos/system_baselines.py",
+    "tests/test_system_baselines.py",
+    "tests/test_fcfs_repair.py"
+  ],
+  "skip_reason": "SUMO executable unavailable locally; no native SUMO integration claim",
+  "baseline_sha256": "cd16c6b38f167bf3fbc3ccde670b0a7ab548a0db72a1528f8a1f6429766aef9c",
+  "repair_tool_sha256": "126bd95568e6a5a6ae3ab30b5b138f1b4491e61ab4f081da73956b9d7e7efbf1"
+}

@@ -317,6 +317,7 @@ class NetworkConflicts:
     def __init__(self, network_path, junction_ids=None):
         root = ET.parse(str(network_path)).getroot()
         self.foes, self.internal, self.connections = {}, {}, {}
+        self.route_connections = {}
         selected = None if junction_ids is None else set(junction_ids)
         junctions = {j.get('id'): j for j in root.findall('junction')
                      if selected is None or j.get('id') in selected}
@@ -367,6 +368,7 @@ class NetworkConflicts:
                 raise ValueError('SUMO connection lacks a request foes row: ' + via)
             key = (source, int(conn.get('fromLane')), conn.get('to'))
             self.connections.setdefault(key, []).append(movement)
+            self.route_connections.setdefault((source, conn.get('to')), set()).add(movement)
             self.internal.setdefault(via, set()).add(movement)
         # A movement can have a second internal lane after a yielding point.
         for _ in range(len(connections)):
@@ -389,9 +391,47 @@ class NetworkConflicts:
         if index < 0 or index + 1 >= len(route):
             raise ValueError('FCFS cannot resolve upcoming movement for ' + real_id)
         options = self.connections.get((vehicle.road_id, int(vehicle.lane_index), route[index + 1]), [])
-        if len(options) != 1:
-            raise ValueError('FCFS movement is missing or ambiguous for ' + real_id)
-        return options[0]
+        if len(options) == 1:
+            return options[0]
+        # Lane-changing vehicles can still be on a lane which does not connect
+        # to their next route edge. Multiple destination lanes are legal too.
+        # Ask SUMO for its upcoming link (including its best-lane continuation),
+        # rather than choosing the first XML connection or all possible turns.
+        # getNextLinks also returns links beyond this junction: ONLY the first
+        # link is eligible, and both its via and destination must match our net.
+        get_links = getattr(tc, 'getNextLinks', None)
+        links = get_links(real_id) if get_links is not None else ()
+        candidates = self.route_connections.get((vehicle.road_id, route[index + 1]), set())
+        if links:
+            downstream, via = links[0][:2]
+            resolved = [movement for movement in candidates
+                        if movement in self.internal.get(via, ())
+                        and downstream == movement[2] + '_' + str(movement[3])]
+            if len(resolved) == 1:
+                return resolved[0]
+        else:
+            # Older SUMO clients have getBestLanes but no getNextLinks. Use
+            # their explicit best-lane offset and continuation, never a guessed
+            # adjacent lane or a signal linkIndex (which is not a request ID).
+            get_best = getattr(tc, 'getBestLanes', None)
+            best = get_best(real_id) if get_best is not None else ()
+            lane_id = vehicle.road_id + '_' + str(vehicle.lane_index)
+            current = [entry for entry in best if entry[0] == lane_id]
+            if len(current) == 1:
+                target_index = int(vehicle.lane_index) + int(current[0][3])
+                target_id = vehicle.road_id + '_' + str(target_index)
+                for entry in best:
+                    if entry[0] != target_id or not entry[4]:
+                        continue
+                    options = self.connections.get((vehicle.road_id, target_index, route[index + 1]), [])
+                    resolved = [movement for movement in options
+                                if movement[2] + '_' + str(movement[3]) in entry[5]]
+                    if len(resolved) == 1:
+                        return resolved[0]
+        raise ValueError('FCFS cannot resolve SUMO upcoming link for {}: road={}, lane={}, '
+                         'next_edge={}, lane_options={}, next_links={}'.format(
+                             real_id, vehicle.road_id, vehicle.lane_index,
+                             route[index + 1], options, links[:1]))
 
     def conflicts(self, first, second):
         if first[0] != second[0]:

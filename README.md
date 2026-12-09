@@ -78,7 +78,13 @@ ssh -N -L 16006:127.0.0.1:6006 USER@SERVER
 
 如果旧版本在 `pending.rename(event_dir)` 后由 `TemporaryDirectory.cleanup()` 报 `FileNotFoundError`，这是 Python 3.7 对已重命名临时目录的清理兼容问题。修复版显式创建临时目录，仅在原临时路径仍存在时清理，不删除已经发布的 TensorBoard 目录。
 
-该报错发生在对应模型训练和冻结测试成功后。保留原运行目录，更新此脚本后继续同一次运行；不要新建 RUN，不要删除模型或测试结果。例如：
+该报错发生在对应模型训练和冻结测试成功后。当前版本同时包含下述 FCFS 修复；从已发布旧版恢复时，统一使用下方 `repair_fcfs_run.py`，可兼容原始 runner 及已经执行过日志修复的 runner。不要再次新建 RUN，也不要删除模型。旧的 `--resume-logging-fix` 只处理 runner 哈希，不能单独迁移 FCFS 源码。
+
+## FCFS 路线与车道映射异常恢复
+
+旧 FCFS 假设当前车道与下一路线边始终对应唯一连接。真实网络 `229357869#5` 的 0/1 车道直行、2/3 车道左转；换道尚未完成时，该查表可能为空，多出口连接也可能不唯一。修复优先保留原有唯一映射，在不能唯一映射时查询 SUMO 首个 upcoming link，严格核对内部 via、下游车道和路线边；旧版 TraCI 使用明确的 best-lane offset 与 continuation。无法验证仍报出带上下文的错误，不随意选择连接。先到先服务、占用冲突、合流冲突和加速度规则不变。
+
+先停止旧进程，在同一 conda 环境、项目路径和 TensorBoard 根目录中执行：
 
 ```bash
 conda activate SAC_RWB
@@ -86,7 +92,13 @@ cd ~/Work/LXM/SAC-STGR
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
 RUN="$PWD/experiments/joint-20261208T141950408833973"
-python -u -B scripts/run_fresh_experiments.py --phase all --run-dir "$RUN" --device cuda --tensorboard-root "$PWD/tensorboard_logs/fresh" --resume-logging-fix
+git -c http.proxy= -c http.version=HTTP/1.1 pull --ff-only origin main &&
+python -u -B scripts/repair_fcfs_run.py --run-dir "$RUN" --tensorboard-root "$PWD/tensorboard_logs/fresh" &&
+python -u -B scripts/run_fresh_experiments.py --phase all --run-dir "$RUN" --device cuda --tensorboard-root "$PWD/tensorboard_logs/fresh"
 ```
 
-`--resume-logging-fix` 只接受已发布旧脚本的已知 SHA256，并先验证其他源码、协议和场景均未变化；保存 `plan-before-py37-logging-fix.json` 与 `py37-logging-fix.json` 后，只迁移 runner 的源码哈希。训练参数、奖励、场景和已有模型不改。成功任务经正常哈希与物理日志审计后复用，再继续尚未完成的任务；该参数不是通用的源码哈希检查绕过开关。新建运行不需要此参数。
+恢复工具仅接受已知发布版本的源码哈希，验证其他源码、协议、场景和冻结任务均未变化；备份原计划并记录 `fcfs-movement-fix.json`。只迁移 FCFS 映射及已知 runner 兼容修复，训练预算、奖励、指标与模型不改。已有 FCFS 尝试（含可能成功的旧版测试）、对应日志/退出码/TensorBoard 和依赖它们的汇总，全部原样保存在本次运行内 `superseded-attempts/fcfs-movement-v1/`；不删除失败证据，不混用两版 FCFS 结果。归档中断可重复执行恢复工具，迁移完成后重复执行不会归档新的测试结果。
+
+随后 `--phase all` 审计并复用已完成的 M1/PPO 训练和测试，重跑 FCFS，继续未开始的 PPO 任务，最终重建三方案汇总。训练中断仍不支持从部分权重续训，不能用本工具跳过训练审计。新运行不需要恢复步骤，直接执行上方正常运行命令。
+
+本次回归验证见 `plan/verification-fcfs-movement-20261209.json`。本地仅运行功能与审计测试，不启动正式训练或 1000 步实验；服务器恢复后的结果才是新的 FCFS 测试证据。

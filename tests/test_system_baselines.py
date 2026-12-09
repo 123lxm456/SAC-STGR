@@ -287,6 +287,69 @@ class SystemBaselineTests(unittest.TestCase):
         self.assertGreater(len(controller.network.connections), 0)
         self.assertGreater(len(controller.network.internal), 0)
 
+    def test_fcfs_route_lane_change_uses_sumo_link_on_actual_network(self):
+        network = ROOT / 'src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml'
+        controller = FCFSController(network)
+        # The reported vehicle has a left-turn route. Lanes 0/1 on this edge
+        # only connect straight; SUMO may not have completed the lane change.
+        car = SimpleNamespace(road_id='229357869#5', lane_index=1)
+        tc = SimpleNamespace(getRoute=lambda _: ['229357869#5', '978613917#1'],
+                             getRouteIndex=lambda _: 0,
+                             getNextLinks=lambda _: [('978613917#1_1', ':229_2_0')])
+        env = SimpleNamespace(vehicles={'v': car}, sumo_interface=SimpleNamespace(
+            tc=SimpleNamespace(vehicle=tc)))
+        movement = controller.network.vehicle_movement(env, 'v')
+        self.assertEqual(movement, ('229', 2, '978613917#1', 1))
+        # Once aligned, use the exact current-lane connection as before.
+        car.lane_index = 3
+        self.assertEqual(controller.network.vehicle_movement(env, 'v'),
+                         ('229', 3, '978613917#1', 2))
+        car.lane_index = 1
+        # A later link, mismatched downstream lane, or missing link is not a
+        # license to select an arbitrary movement or silently accelerate.
+        for links in ([], [('bad_0', ':229_2_0')],
+                      [('bad_0', ':bad_0_0'), ('978613917#1_1', ':229_2_0')]):
+            tc.getNextLinks = lambda _, links=links: links
+            with self.assertRaisesRegex(ValueError, 'cannot resolve SUMO upcoming link'):
+                controller.network.vehicle_movement(env, 'v')
+
+    def test_fcfs_old_sumo_best_lane_offset_and_continuation(self):
+        network = ROOT / 'src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml'
+        controller = FCFSController(network)
+        car = SimpleNamespace(road_id='229357869#5', lane_index=1)
+        # No getNextLinks method: model an older SUMO TraCI client.
+        tc = SimpleNamespace(getRoute=lambda _: ['229357869#5', '978613917#1'],
+                             getRouteIndex=lambda _: 0)
+        env = SimpleNamespace(vehicles={'v': car}, sumo_interface=SimpleNamespace(
+            tc=SimpleNamespace(vehicle=tc)))
+        best = [('229357869#5_1', 30., 0., 1, False, ('229357869#5_1',)),
+                ('229357869#5_2', 100., 0., 0, True,
+                 ('229357869#5_2', '978613917#1_1'))]
+        tc.getBestLanes = lambda _: best
+        self.assertEqual(controller.network.vehicle_movement(env, 'v'),
+                         ('229', 2, '978613917#1', 1))
+        # Do not pick a different legal lane when the reported offset or
+        # continuation does not identify it.
+        best[0] = ('229357869#5_1', 30., 0., 2, False, ())
+        with self.assertRaisesRegex(ValueError, 'cannot resolve SUMO upcoming link'):
+            controller.network.vehicle_movement(env, 'v')
+
+    def test_fcfs_multiple_destination_lanes_follow_sumo_choice_and_keep_conflicts(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+            network = Path(tmp) / 'network.xml'
+            network.write_text(NETWORK.replace('</junction>', '<request index="2" foes="010"/></junction>')
+                               .replace('</net>', '<connection from="a" fromLane="0" to="x" '
+                                        'toLane="1" via=":j_2_0"/></net>'))
+            controller = FCFSController(network, junction_ids=['j'])
+            env, cars, lanes = self._env()
+            env.sumo_interface.tc.vehicle.getNextLinks = lambda _: [('x_1', ':j_2_0')]
+            movement = controller.network.vehicle_movement(env, 'old')
+            # Incoming a_0 has two links, so b_0 is now request index 2.
+            self.assertEqual(movement, ('j', 1, 'x', 1))
+            self.assertTrue(controller.network.conflicts(movement, ('j', 2, 'y', 0)))
+            lanes['occupied'] = ':j_1_0'
+            self.assertLess(controller.actions(env, {'old': np.zeros(98)})['old'], 0)
+
     def test_fcfs_request_indices_and_foes_match_independent_sumolib_on_actual_network(self):
         # Signal linkIndex and request index differ at junction 334. Check the
         # pure-XML reader against SUMO's independently maintained network reader.
