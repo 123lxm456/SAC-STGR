@@ -1,9 +1,11 @@
 """Synthetic functional checks, never traffic performance evidence."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
 import tempfile
+import shutil
 import unittest
 from unittest.mock import patch
 import numpy as np
@@ -19,6 +21,89 @@ from run_fresh_experiments import jobs_for
 
 
 class FreshTests(unittest.TestCase):
+    def test_python37_strict_temporary_directory_cleanup_regression(self):
+        from run_fresh_experiments import write_test_tensorboard
+        class StrictTemporaryDirectory:
+            def __init__(self, **kwargs):
+                self.name=tempfile.mkdtemp(**kwargs)
+            def __enter__(self):return self.name
+            def __exit__(self,*args):shutil.rmtree(self.name)
+        with tempfile.TemporaryDirectory() as name:
+            folder=Path(name)
+            # Reproduce the Python 3.7 stdlib failure before testing the repair.
+            with self.assertRaises(FileNotFoundError):
+                with StrictTemporaryDirectory(dir=name) as pending:
+                    Path(pending).rename(folder/'published')
+            shutil.rmtree(str(folder/'published'))
+            result=self._test_trajectory(folder)
+            with patch('run_fresh_experiments.tempfile.TemporaryDirectory',StrictTemporaryDirectory):
+                write_test_tensorboard(folder,folder/'tb',result,2)
+            self.assertTrue((folder/'tb/complete.json').is_file())
+
+    def _logging_repair_plan(self, folder):
+        from algos.p5_experiment import make_directory
+        from experiment_plan import build_plan
+        from run_fresh_experiments import PY37_LOGGING_RUNNER_SHA256
+        run=folder/'run';make_directory(run,new=True)
+        protocol=json.loads((ROOT/'plan/fresh_experiments.json').read_text())
+        plan=build_plan(run,protocol)
+        plan['source_sha256']['scripts/run_fresh_experiments.py']=PY37_LOGGING_RUNNER_SHA256
+        (run/'plan.json').write_text(json.dumps(plan),encoding='utf-8')
+        return run,plan
+
+    def test_logging_repair_preserves_protocol_models_and_original_plan(self):
+        from run_fresh_experiments import repair_logging_manifest
+        from experiment_plan import verify_plan
+        with tempfile.TemporaryDirectory() as name:
+            run,plan=self._logging_repair_plan(Path(name))
+            original=(run/'plan.json').read_bytes()
+            (run/'actor.pth').write_bytes(b'unchanged synthetic checkpoint')
+            updated=repair_logging_manifest(run,plan)
+            verify_plan(updated)
+            self.assertEqual(updated['protocol_sha256'],plan['protocol_sha256'])
+            self.assertEqual(updated['protocol'],plan['protocol'])
+            expected=copy.deepcopy(plan)
+            expected['source_sha256']['scripts/run_fresh_experiments.py']=hashlib.sha256((ROOT/'scripts/run_fresh_experiments.py').read_bytes()).hexdigest()
+            self.assertEqual(updated,expected)
+            self.assertEqual((run/'plan-before-py37-logging-fix.json').read_bytes(),original)
+            self.assertEqual((run/'actor.pth').read_bytes(),b'unchanged synthetic checkpoint')
+            before={p.name:p.read_bytes() for p in run.iterdir() if p.is_file()}
+            self.assertEqual(repair_logging_manifest(run,updated),updated)
+            self.assertEqual(before,{p.name:p.read_bytes() for p in run.iterdir() if p.is_file()})
+
+    def test_logging_repair_rejects_unknown_revision_and_other_source_changes(self):
+        from run_fresh_experiments import repair_logging_manifest
+        with tempfile.TemporaryDirectory() as name:
+            run,plan=self._logging_repair_plan(Path(name))
+            original=(run/'plan.json').read_bytes()
+            unknown=copy.deepcopy(plan)
+            unknown['source_sha256']['scripts/run_fresh_experiments.py']='0'*64
+            with self.assertRaisesRegex(ValueError,'known original runner'):
+                repair_logging_manifest(run,unknown)
+            plan['source_sha256']['src/sac_rwb/sac/SAC.py']='0'*64
+            with self.assertRaisesRegex(ValueError,'Frozen experiment input changed'):
+                repair_logging_manifest(run,plan)
+            self.assertEqual((run/'plan.json').read_bytes(),original)
+            self.assertFalse((run/'plan-before-py37-logging-fix.json').exists())
+
+    def test_completed_training_and_test_are_audited_and_reused(self):
+        import run_fresh_experiments as runner
+        protocol=json.loads((ROOT/'plan/fresh_experiments.json').read_text())
+        model=dict(actor_sha256='actor',risk_sha256='risk')
+        tested=dict(model,evaluation_seed=11,physical_sha256='physical',metrics={},rewards={})
+        with tempfile.TemporaryDirectory() as name:
+            run=Path(name);jobs=[]
+            for mode in ('train','evaluate'):
+                job=dict(name=mode+'-m1-11',mode=mode,variant='m1',seed=11,output=str(run/mode))
+                jobs.append(job);(run/(job['name']+'.exitcode')).write_text('0\n')
+            plan=dict(protocol=protocol,scenarios={'test-nominal':{'scenario_id':'synthetic'}})
+            with patch.object(runner,'verify_plan'),patch.object(runner,'audit_training',return_value=model), \
+                 patch.object(runner,'audit_result',side_effect=lambda path,variant,mode,*args:model if mode=='train' else tested), \
+                 patch.object(runner,'run_logged') as spawn,patch.object(runner,'write_test_tensorboard') as logging,patch.object(runner,'summarize'):
+                runner.execute(run,plan,jobs,'all',run/'tb')
+                spawn.assert_not_called()
+                logging.assert_called_once()
+
     def _test_trajectory(self, output):
         from algos.p5_metrics import PhysicalMetrics
         from algos.journal_io import journal_digest_size

@@ -1,0 +1,23 @@
+{
+  "suites": [
+    "test_fresh_experiments",
+    "test_storage_archive",
+    "test_reward_logging",
+    "test_tensorboard_live",
+    "test_metric_epoch_alignment"
+  ],
+  "tests_run": 37,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    [
+      "test_sumo_native_gzip_preserves_all_simulation_rows (test_storage_archive.StorageArchiveTests.test_sumo_native_gzip_preserves_all_simulation_rows)",
+      "SUMO unavailable"
+    ]
+  ],
+  "passed": true,
+  "python37_cleanup_semantics_emulated": true,
+  "native_python37_runtime_tested": false,
+  "formal_training_started": false,
+  "formal_sumo_test_started": false
+}

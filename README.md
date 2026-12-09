@@ -72,3 +72,21 @@ ssh -N -L 16006:127.0.0.1:6006 USER@SERVER
 ```
 
 访问 [TensorBoard](http://127.0.0.1:16006)。本地功能验证见 `plan/verification-20261208.json`，清理记录见 `plan/cleanup-20261208.json`。当前源码与实验配置通过本仓库版本管理恢复，不依赖仓库外的临时恢复目录。当前提交不包含历史训练、测试及模型产物。
+
+
+## Python 3.7 TensorBoard 异常恢复
+
+如果旧版本在 `pending.rename(event_dir)` 后由 `TemporaryDirectory.cleanup()` 报 `FileNotFoundError`，这是 Python 3.7 对已重命名临时目录的清理兼容问题。修复版显式创建临时目录，仅在原临时路径仍存在时清理，不删除已经发布的 TensorBoard 目录。
+
+该报错发生在对应模型训练和冻结测试成功后。保留原运行目录，更新此脚本后继续同一次运行；不要新建 RUN，不要删除模型或测试结果。例如：
+
+```bash
+conda activate SAC_RWB
+cd ~/Work/LXM/SAC-STGR
+unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+RUN="$PWD/experiments/joint-20261208T141950408833973"
+python -u -B scripts/run_fresh_experiments.py --phase all --run-dir "$RUN" --device cuda --tensorboard-root "$PWD/tensorboard_logs/fresh" --resume-logging-fix
+```
+
+`--resume-logging-fix` 只接受已发布旧脚本的已知 SHA256，并先验证其他源码、协议和场景均未变化；保存 `plan-before-py37-logging-fix.json` 与 `py37-logging-fix.json` 后，只迁移 runner 的源码哈希。训练参数、奖励、场景和已有模型不改。成功任务经正常哈希与物理日志审计后复用，再继续尚未完成的任务；该参数不是通用的源码哈希检查绕过开关。新建运行不需要此参数。

@@ -1,12 +1,14 @@
 """M1/PPO 200-epoch trainings and M1/FCFS/PPO paired 1000-step frozen tests."""
 import argparse
 import csv
+import hashlib
 import json
 import math
 from pathlib import Path
 import statistics
 import sys
 import tempfile
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/sac_rwb'))
@@ -16,6 +18,8 @@ from experiment_plan import build_plan, verify_plan
 from run_m1_s0_paired import jobs_for as policy_jobs, audit_training
 from run_candidate import run_logged
 from summarize_experiments import audit_result, METRICS
+
+PY37_LOGGING_RUNNER_SHA256 = 'b6185a252b4c1ace3b9ffd78d1cfd5a2240111d14bb2280233f9d5a644aa6b55'
 
 
 def jobs_for(run, protocol, device, tensorboard):
@@ -37,9 +41,10 @@ def write_test_tensorboard(output, event_dir, result, horizon):
         return
     make_directory(event_dir.parent)
     # Only a completed directory becomes visible under the final run name.
-    # TemporaryDirectory owns and cleans its partial events after an exception.
-    with tempfile.TemporaryDirectory(prefix=event_dir.name+'.pending-', dir=str(event_dir.parent)) as name:
-        pending = Path(name)
+    # Python 3.7 TemporaryDirectory unconditionally removes its original name
+    # on exit, even after a successful rename. Own the temporary path explicitly.
+    pending = Path(tempfile.mkdtemp(prefix=event_dir.name+'.pending-', dir=str(event_dir.parent)))
+    try:
         writer = ScalarWriter(pending)
         metrics = PhysicalMetrics()
         try:
@@ -57,6 +62,60 @@ def write_test_tensorboard(output, event_dir, result, horizon):
             writer.close()
         write_json(pending/'complete.json',signature)
         pending.rename(event_dir)
+    finally:
+        # After publication the old name is absent; never remove event_dir.
+        if pending.exists():
+            shutil.rmtree(str(pending))
+
+
+def repair_logging_manifest(run, plan):
+    """Explicit, audited migration for the published Python 3.7 logging bug.
+
+    Only the orchestration script hash changes. All algorithm, traffic, reward,
+    protocol and other frozen source hashes must still verify before any write.
+    """
+    name = 'scripts/run_fresh_experiments.py'
+    current = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    previous = plan.get('source_sha256', {}).get(name)
+    if previous == current:
+        verify_plan(plan)
+        return plan
+    if (plan.get('protocol', {}).get('profile') != 'm1-fcfs-ppo-200-v1'
+            or previous != PY37_LOGGING_RUNNER_SHA256):
+        raise ValueError('Logging repair only accepts the known original runner; no general source-hash bypass')
+    updated = json.loads(json.dumps(plan))
+    updated['source_sha256'][name] = current
+    verify_plan(updated)
+    original = (run/'plan.json').read_bytes()
+    if json.loads(original.decode('utf-8')) != plan:
+        raise ValueError('Plan changed during logging repair')
+    replacement = json.dumps(updated, ensure_ascii=False, indent=2, allow_nan=False).encode('utf-8')
+    backup = run/'plan-before-py37-logging-fix.json'
+    temporary = run/'plan.py37-logging-fix.tmp'
+    record = dict(reason='Python 3.7 temporary-directory cleanup after TensorBoard publication',
+                  changed_source=name, previous_source_sha256=previous,
+                  current_source_sha256=current,
+                  previous_plan_sha256=hashlib.sha256(original).hexdigest(),
+                  current_plan_sha256=hashlib.sha256(replacement).hexdigest(),
+                  protocol_sha256=plan['protocol_sha256'],
+                  algorithm_reward_traffic_and_model_files_unchanged=True)
+    # Exact existing bytes are reusable after an interrupted migration.
+    for path, data in ((backup, original), (temporary, replacement)):
+        if path.exists():
+            if path.read_bytes() != data:
+                raise ValueError('Conflicting logging repair file: '+str(path))
+        else:
+            with path.open('xb') as stream:
+                stream.write(data)
+    audit = run/'py37-logging-fix.json'
+    if audit.exists():
+        if json.loads(audit.read_text(encoding='utf-8')) != record:
+            raise ValueError('Conflicting logging repair audit')
+    else:
+        write_json(audit, record)
+    temporary.replace(run/'plan.json')
+    print('Applied audited Python 3.7 logging fix; completed models/tests will be verified and reused',flush=True)
+    return updated
 
 
 def summarize(run, plan, jobs):
@@ -146,17 +205,23 @@ def main():
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
     parser.add_argument('--tensorboard-root',type=Path,default=ROOT/'tensorboard_logs/fresh')
     parser.add_argument('--prepare-only',action='store_true')
+    parser.add_argument('--resume-logging-fix',action='store_true',
+                        help='Audit and migrate only the known Python 3.7 TensorBoard runner hash for an existing run')
     args = parser.parse_args()
     run,tb = args.run_dir.resolve(),args.tensorboard_root.resolve()
     if run.exists():
         plan = json.loads((run/'plan.json').read_text())
         if plan['protocol'].get('profile')!='m1-fcfs-ppo-200-v1':
             raise ValueError('This entry only executes the fresh three-method profile')
+        if args.resume_logging_fix:
+            plan = repair_logging_manifest(run,plan)
         verify_plan(plan)
         jobs = jobs_for(run,plan['protocol'],args.device,tb)
         if json.loads((run/'jobs.json').read_text())!=jobs:
             raise ValueError('Frozen jobs/device/TensorBoard path changed')
     else:
+        if args.resume_logging_fix:
+            parser.error('--resume-logging-fix requires an existing run')
         if args.phase=='test':
             parser.error('Testing requires an existing trained run directory')
         protocol = validate_protocol(json.loads((ROOT/'plan/fresh_experiments.json').read_text()))
