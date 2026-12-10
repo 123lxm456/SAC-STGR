@@ -1,0 +1,31 @@
+{
+  "reason": "FCFS route/lane transition resolved using SUMO upcoming link",
+  "previous_plan_sha256": "38c68e486ec3e7d41b4bebf8cdc588ecc04cd2d0e2c11c51e06e93aa21b15eef",
+  "current_plan_sha256": "1340a34d68caff63b3b45c92794b9c91df3974c91126325ca033bf7c68c9c56e",
+  "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+  "unchanged": "M1/PPO code, models and results; protocol, inputs, metrics and rewards",
+  "moves": [
+    {
+      "source": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/closed-loop/fcfs/11/nominal/11",
+      "target": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/superseded-attempts/fcfs-movement-v1/evaluate-fcfs-11/output",
+      "files": {
+        "physical.jsonl.gz": "f1131f5d297be06c802072f5768b15a54132dacacb84b4fd8781db0eaf97aee8",
+        "rewards.jsonl.gz": "e317bf1f555b786ffadd415956091e06f9e808f2f88abd0ca09380749d8baf31"
+      }
+    },
+    {
+      "source": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/evaluate-fcfs-11.exitcode",
+      "target": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/superseded-attempts/fcfs-movement-v1/evaluate-fcfs-11/exitcode",
+      "files": {
+        ".": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    {
+      "source": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/evaluate-fcfs-11.log",
+      "target": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/superseded-attempts/fcfs-movement-v1/evaluate-fcfs-11/worker.log",
+      "files": {
+        ".": "57f584ce665beb2cf985afa27f2ccbefd01dc0e007bb065f57843dfd4a230d07"
+      }
+    }
+  ]
+}

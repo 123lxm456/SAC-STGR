@@ -1,0 +1,52 @@
+['sumo', '--begin', '0', '--no-step-log', 'true', '--time-to-teleport', '-1', '--collision.check-junctions', 'true', '--configuration-file', '/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/scenarios/test-nominal/osm.sumocfg', '--step-length', '1', '--log', 'sumolog', '--seed', '11', '-S', '--no-warnings']
+self.sumo_cmd
+['sumo', '--begin', '0', '--no-step-log', 'true', '--time-to-teleport', '-1', '--collision.check-junctions', 'true', '--configuration-file', '/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/scenarios/test-nominal/osm.sumocfg', '--step-length', '1', '--log', 'sumolog', '--seed', '11', '-S', '--no-warnings']
+ Retrying in 1 seconds
+***Starting server on port 56851 ***
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (622ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+Simulation ended at time: 1.00
+Reason: TraCI issued load command.
+Performance: 
+ Duration: 0.47s
+ TraCI-Duration: 0.46s
+ Real time factor: 2.14133
+ UPS: 0.000000
+Vehicles: 
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Statistics (avg):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+
+Error: Answered with error to command 0xa4: Get Vehicle Variable: unsupported variable 0x33 specified
+Traceback (most recent call last):
+  File "/home/lab2439/Work/LXM/SAC-STGR/scripts/p5_worker.py", line 455, in <module>
+    main()
+  File "/home/lab2439/Work/LXM/SAC-STGR/scripts/p5_worker.py", line 427, in main
+    result = run_system(args, plan)
+  File "/home/lab2439/Work/LXM/SAC-STGR/scripts/original_worker.py", line 286, in run_system
+    args.seed, args.model_dir, args.output, args.device)
+  File "/home/lab2439/Work/LXM/SAC-STGR/scripts/original_worker.py", line 223, in evaluate_system
+    actions = controller.actions(env, state)
+  File "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/algos/system_baselines.py", line 493, in actions
+    movement = self.network.vehicle_movement(env, real_id)
+  File "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/algos/system_baselines.py", line 403, in vehicle_movement
+    links = get_links(real_id) if get_links is not None else ()
+  File "/home/lab2439/anaconda3/envs/SAC_RWB/lib/python3.7/site-packages/traci/_vehicle.py", line 783, in getNextLinks
+    return self._getUniversal(tc.VAR_NEXT_LINKS, vehID)
+  File "/home/lab2439/anaconda3/envs/SAC_RWB/lib/python3.7/site-packages/traci/domain.py", line 152, in _getUniversal
+    return _parse(self._retValFunc, varID, self._getCmd(varID, objectID, format, *values))
+  File "/home/lab2439/anaconda3/envs/SAC_RWB/lib/python3.7/site-packages/traci/domain.py", line 157, in _getCmd
+    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
+  File "/home/lab2439/anaconda3/envs/SAC_RWB/lib/python3.7/site-packages/traci/connection.py", line 232, in _sendCmd
+    return self._sendExact()
+  File "/home/lab2439/anaconda3/envs/SAC_RWB/lib/python3.7/site-packages/traci/connection.py", line 144, in _sendExact
+    raise TraCIException(err, prefix[1], _RESULTS[prefix[2]])
+traci.exceptions.TraCIException: Get Vehicle Variable: unsupported variable 0x33 specified
