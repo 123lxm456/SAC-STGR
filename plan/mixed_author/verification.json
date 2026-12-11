@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "formal_training_started": false,
+  "formal_evaluation_started": false,
+  "unit_tests": 69,
+  "skipped": 0,
+  "sumo_functional": [
+    {
+      "passed": true,
+      "purpose": "functional only; untrained policy; not traffic performance evidence",
+      "execution": "common",
+      "physical_steps": 128,
+      "reset_steps": 25,
+      "policy_updates": 0
+    },
+    {
+      "passed": true,
+      "purpose": "functional only; untrained policy; not traffic performance evidence",
+      "execution": "author",
+      "physical_steps": 128,
+      "reset_steps": 25,
+      "policy_updates": 0
+    }
+  ],
+  "python37_syntax_files": 11,
+  "baseline_reference_files": 20,
+  "historical_source_changes": [
+    "src/sac_rwb/algos/system_baselines.py"
+  ],
+  "protected_git_diff_empty": true,
+  "public_cli_prepare_verify_passed": true,
+  "notes": [
+    "Validation was local Python 3.8/Ray 2.5/Torch 1.13.1/SUMO 1.23.1; server runtime must be checked with preflight.",
+    "No formal run directory was allocated under experiments; functional plans and simulator outputs are under tmp.",
+    "Historical analysis/ was already untracked before this task and was not modified."
+  ]
+}

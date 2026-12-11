@@ -1,0 +1,239 @@
+{
+  "status": "passed",
+  "train_epochs": 1200,
+  "test_runs": 9,
+  "test_steps": 9000,
+  "source_files_checked": 3631,
+  "source_changed": [],
+  "artifact_sha256": {
+    "figures/train_aql.png": "cf7f2934436174b496f629b31efb88a7d08b2d9a7825d92939994d7f035d8051",
+    "figures/training_comparable_overview.png": "2f1c3043347e1130a6d9d33779d80d2bc566effc8bf49997d836f5aa09b15b08",
+    "figures/test_aql.png": "c58f7a85441e309de221acdf943acc05a4caff08da84a913df482a65beb0128b",
+    "figures/train_arrivals_per_1000_steps.png": "6aac8d6571e8604e8e0cf3fee8e2c8abc8a78dcbe59420149e00a02a4d9b8b16",
+    "figures/test_successful_arrivals.png": "1d22d9e794334b6a6c30e03e163c846175ba6459f9c5633c31ae03980954886e",
+    "figures/train_efficiency_reward_mean.png": "8063344cced0e41a11a1ab3a1c934173bb45356bf198556a6b6415405e691aff",
+    "figures/test_overview.png": "ef6590f32eabc44bc8148e9f03d3bca6e23ec982273c35199c192285d0a26077",
+    "figures/train_efficiency_reward_sum.png": "298915a539ddfdb527ef35d9d260a2a750116dbfb2ff4ffb7d93e71d94053d47",
+    "figures/train_reference_cr_percent.png": "9467c6c03689b010fcab585f18151af94b1e1cb71b158740019fb550f740ab2c",
+    "figures/train_reward_sum.png": "cc3ab03735b31bc84cf624886a5cdaf96a3e6d80fd1fb0bcd74751dd0c638ec0",
+    "figures/train_arrived.png": "bd25778a27cd49925da104a9bd7dc394aee5e5658a456a6d47f388b2bfd06f5e",
+    "figures/test_mean_speed.png": "a499c4ced0dd4dea6c7d97aa64082b11a387d6e2ca3122c30f2049e6e8fe5de2",
+    "figures/test_reference_cr_percent.png": "3349afef852648e076b9e4fd781551ecdb3617cc4d4c495da469b1d837b44f3d",
+    "figures/test_arrived.png": "e27683b2bdccbc9e6738b38365811074dee28a2335612b95e7ae99918e0f170c",
+    "figures/train_mean_speed.png": "4415ecd389417c270d0b2157fed86d8b26ef84d9b17760a0b52b558d3a355c21",
+    "figures/train_awt.png": "a5aa696bd016b8ec6654e5447f3f2d4e2462c2978ff1d9a234ad800c4f52ca69",
+    "figures/test_awt.png": "21ccc7bec867ffe7018e1a67206e2bc7c7adb3755d3bd9d35ace4e10787ca3d5",
+    "figures/train_risk_loss.png": "aef730a5d7c3411c807ab78b894861085360ac25dcf16764f511143a405dd4f8",
+    "figures/test_arrived.pdf": "af4d1a3abd32b4ea39c8566243face75dfcec40a1bd08549c92f261dc7626f1f",
+    "figures/test_overview.pdf": "77777f8a5ab2fb3dccdf12c7849cbb2be6cc0722a17eb7d73c3d5635cc368516",
+    "figures/train_arrivals_per_1000_steps.pdf": "34f5fa9cba767864a80f312621d731df7e7c61601955123f04e12bdb3e630ace",
+    "figures/train_awt.pdf": "776725f28c04561f472e6cfb03021294b0bbf746eaba2f3e1373a62013c841d9",
+    "figures/train_aql.pdf": "428aa3784c7c564c41707f3aeecf1ed2f127b6949dd71a0dd93f4c4297ba5c4b",
+    "figures/train_efficiency_reward_sum.pdf": "ad1efc9d712ae5d9b868c3c11afd5e3036d2a2d6af25c803896792f7d21a8d25",
+    "figures/train_arrived.pdf": "7bbd952045b66f2a2da9ae37c9533b429d2dd9494454d445f091cb4b48c2c6f7",
+    "figures/test_reference_cr_percent.pdf": "4a2fc4fe9585e0e9961e4ac78d1ad996951c6d99106addda5e98c7c7565758f8",
+    "figures/training_comparable_overview.pdf": "252ccd8ae21adee4b58f29b20e1f3d6955c03f0852233ca50a10268944ddd7e2",
+    "figures/test_successful_arrivals.pdf": "22e4fa7c42173192caa8410f617e361fda73b549870fccc58e8a356b418241ea",
+    "figures/train_mean_speed.pdf": "ae4822dd7097497c6c32b5041c9e7cdd3de13f7abdb5d79233e6ad4466552aa6",
+    "figures/train_reward_sum.pdf": "be0e55db3f5c00e91fb02f40bff299576e7bf3ecab75ada8b9087a83aa252b44",
+    "figures/train_reference_cr_percent.pdf": "2696bab4ab67c3909921ad1159b7df1ad7226a3e35e5fb2aff5050909c3ce507",
+    "figures/test_aql.pdf": "8fe78fcf03f4dfb15772d1e5f840f243f23073dc1a00e63a8bfc3952e2a54b7c",
+    "figures/train_efficiency_reward_mean.pdf": "910389006c770c1c399ca23c649fa426111747526cb96b2a258748a3bbbb1df8",
+    "figures/test_awt.pdf": "9d2c984456a3df6e05b67ba02f270d611827d978b06bb25bd6505e5d18071fc7",
+    "figures/test_mean_speed.pdf": "0399d9d52513bd7c5d1638ba7dd0ae08e0a767a5d3c314eeaa3069455d793757",
+    "figures/train_risk_loss.pdf": "7cc406af25960951eb41516ddf0b3e9124683138e8619f072ad666fd858f5e0a",
+    "analysis.md": "5269907ba13aa7ff9652538f66b84720e9e584068bbd8beac586e76c88b88e10",
+    "tables/results.md": "00f2d436ebeb1c2ca67b7b017df6e9e22e030478e58812bb39aa5cc9a4ba5793",
+    "analyze.py": "ef5fd83a661573c726eb3bb3492f06f5ea10db904280af05b2f989fb2aa0c3b6",
+    "write_report.py": "3914596dab023cfc4936fd5af510f1c3f3c86dfc21544fa9cf0ce97af549db9c",
+    "verify.py": "efb657617852f623bfd1b842076aa36c1079ed1bcf95bece665cda6468b087b4"
+  },
+  "frozen_implementation_checks": {
+    "src/sac_rwb/Env.py": true,
+    "src/sac_rwb/core/sumo_interface.py": true,
+    "src/sac_rwb/core/physical_reward.py": true,
+    "src/sac_rwb/algos/p5_metrics.py": true,
+    "src/sac_rwb/algos/joint_risk.py": true,
+    "src/sac_rwb/algos/original_models.py": true,
+    "src/sac_rwb/sac/SAC.py": true,
+    "src/sac_rwb/algos/system_baselines.py": true,
+    "scripts/p5_worker.py": true,
+    "scripts/original_worker.py": true
+  },
+  "figures": [
+    {
+      "name": "test_aql",
+      "width": 2786,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_arrived",
+      "width": 2784,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_awt",
+      "width": 2787,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_mean_speed",
+      "width": 2786,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_overview",
+      "width": 5790,
+      "height": 3188,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_reference_cr_percent",
+      "width": 2786,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "test_successful_arrivals",
+      "width": 2786,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_aql",
+      "width": 2786,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_arrivals_per_1000_steps",
+      "width": 2786,
+      "height": 1567,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_arrived",
+      "width": 2919,
+      "height": 2486,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_awt",
+      "width": 2787,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_efficiency_reward_mean",
+      "width": 2788,
+      "height": 1567,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_efficiency_reward_sum",
+      "width": 2785,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_mean_speed",
+      "width": 2786,
+      "height": 1567,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_reference_cr_percent",
+      "width": 2787,
+      "height": 1568,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_reward_sum",
+      "width": 2921,
+      "height": 2486,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "train_risk_loss",
+      "width": 2787,
+      "height": 1566,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    },
+    {
+      "name": "training_comparable_overview",
+      "width": 5802,
+      "height": 3188,
+      "dpi": [
+        450.0118,
+        450.0118
+      ]
+    }
+  ],
+  "checks": [
+    "full raw physical audit in analyze.py",
+    "test raw/storage SHA256",
+    "independent per-seed mean and ddof=1 SD",
+    "all training/test plotted means and SD",
+    "final cumulative endpoint equality",
+    "relative improvement direction and magnitude",
+    "reward component identity",
+    "450 dpi PNG and one-page PDF structure with embedded TrueType",
+    "source content unchanged",
+    "agreement with existing summary; no raw writes"
+  ]
+}

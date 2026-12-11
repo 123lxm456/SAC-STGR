@@ -531,7 +531,7 @@ def require_mixed_adapter(spec=None, device='cpu'):
     Rainbow DQN, 96-field observations, conflict reward/arbitration and checkpoint
     handling, and must use the shared PhysicalObserver/audit_physical contract
     for the five common metrics (the adapter API has no observer argument).
-    No adapter is bundled: a manifest alone is not a method implementation.
+    A configured adapter is required: a manifest alone is not an implementation.
     """
     if not spec or spec.get('status') != 'configured':
         raise NotImplementedError('mixed requires a reviewed Wang et al. author Rainbow DQN adapter; '
@@ -539,6 +539,10 @@ def require_mixed_adapter(spec=None, device='cpu'):
     expected = dict(doi=MIXED_DOI, algorithm='Rainbow DQN', observation_dim=96,
                     action_space='Stop/Go', reward='author conflict-aware reward',
                     conflict_resolution='author waiting-time/queue arbitration')
+    if spec.get('implementation') == 'wang-author-code-v1':
+        # The released Env.flexible is occupancy/max-wait based, unlike the
+        # paper's prose. Do not claim an unimplemented queue-score arbiter.
+        expected['conflict_resolution'] = 'author-code flexible occupancy/wait mechanism'
     for key, value in expected.items():
         if spec.get(key) != value:
             raise ValueError('mixed author adapter metadata mismatch: ' + key)

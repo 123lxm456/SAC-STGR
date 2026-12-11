@@ -1,0 +1,80 @@
+[
+  {
+    "method": "m1",
+    "seed": 11,
+    "training_seconds": 7999.13526265003,
+    "risk_updates": 19801,
+    "policy_updates": 19801,
+    "final_risk_weight": 1.0,
+    "risk_prequential": {
+      "resolved": 10000,
+      "positives": 25.0,
+      "negatives": 9975.0,
+      "brier": 0.0023786520608530567,
+      "log_loss": 0.012103469355151096,
+      "balanced_score_recall": 0.8,
+      "balanced_score_false_alarm": 0.0918295739348371
+    }
+  },
+  {
+    "method": "m1",
+    "seed": 23,
+    "training_seconds": 8740.318018123042,
+    "risk_updates": 19801,
+    "policy_updates": 19801,
+    "final_risk_weight": 1.0,
+    "risk_prequential": {
+      "resolved": 10000,
+      "positives": 30.0,
+      "negatives": 9970.0,
+      "brier": 0.003208868131943208,
+      "log_loss": 0.016789905002740493,
+      "balanced_score_recall": 0.7666666666666667,
+      "balanced_score_false_alarm": 0.09057171514543631
+    }
+  },
+  {
+    "method": "m1",
+    "seed": 37,
+    "training_seconds": 8273.93966678402,
+    "risk_updates": 19801,
+    "policy_updates": 19801,
+    "final_risk_weight": 1.0,
+    "risk_prequential": {
+      "resolved": 10000,
+      "positives": 51.0,
+      "negatives": 9949.0,
+      "brier": 0.00437702782169815,
+      "log_loss": 0.017513786834759695,
+      "balanced_score_recall": 0.9411764705882353,
+      "balanced_score_false_alarm": 0.09026032767112273
+    }
+  },
+  {
+    "method": "ppo",
+    "seed": 11,
+    "training_seconds": 14779.81219519605,
+    "risk_updates": 0,
+    "policy_updates": 11718,
+    "final_risk_weight": null,
+    "risk_prequential": null
+  },
+  {
+    "method": "ppo",
+    "seed": 23,
+    "training_seconds": 17808.01107417897,
+    "risk_updates": 0,
+    "policy_updates": 9906,
+    "final_risk_weight": null,
+    "risk_prequential": null
+  },
+  {
+    "method": "ppo",
+    "seed": 37,
+    "training_seconds": 20190.624084794952,
+    "risk_updates": 0,
+    "policy_updates": 10007,
+    "final_risk_weight": null,
+    "risk_prequential": null
+  }
+]
