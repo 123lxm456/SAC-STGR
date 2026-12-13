@@ -1,0 +1,27 @@
+{
+  "protocol_version": "original-v1",
+  "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+  "metric_schema": "reference-cr-v1",
+  "reward_version": "physical-progress-v4",
+  "implementation_revision": "wang-author-code-v1",
+  "variant": "mixed",
+  "algorithm": "Rainbow DQN",
+  "method_label": "Wang author-code adaptation (mechanism on)",
+  "execution": "common",
+  "mechanism": "flexible",
+  "source_revision": "sha256:9393b8897f887fa9f2f0f77000f00823d834ce7e1fd1e9a6acb521356c016d7d",
+  "completed": true,
+  "seed": 37,
+  "decision_steps": 200000,
+  "agent_steps": 996600,
+  "policy_updates": 199000,
+  "target_updates": 398,
+  "sac_updates": 0,
+  "ppo_updates": 0,
+  "risk_updates": 0,
+  "checkpoint_files": {
+    "checkpoint.pkl": "be449ad41b06286d91a5084ad8652123328aa30a44d0da128241c60237dca27f"
+  },
+  "completed_epochs": 200,
+  "elapsed_this_attempt_seconds": 10143.678063863888
+}
