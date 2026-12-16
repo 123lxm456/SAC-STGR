@@ -36,7 +36,7 @@ def log_training(writer, row):
         if key != 'updates' and value is not None:
             writer.add_scalar('loss/' + key, value, step)
     # These are training-batch / sampler diagnostics, not held-out validation
-    # scores or calibrated collision probabilities. Missing S0 fields stay absent.
+    # scores or calibrated collision probabilities. Missing w/o risk predictor fields stay absent.
     for group, field in (('training_batch', 'risk_batch_diagnostics'),
                          ('prequential', 'risk_prequential'),
                          ('sampling', 'risk_update_status')):

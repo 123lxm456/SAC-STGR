@@ -117,7 +117,7 @@ def audit(run, require_full=True):
         expected_paths, strict_common_audit = common_corpus()
         require([str(p) for p in expected_paths] == plan['common_corpus'] and
                 strict_common_audit == read(run / 'common-corpus-audit.json'),
-                'Common corpus is not the accepted P4 B0 data')
+                'Common corpus is not the accepted P4 w/o spatial interaction data')
     online, offline, closed = {}, {}, {}
     missing_learning = []
     expected_labels = {'validation': [], 'test': []}
@@ -149,7 +149,7 @@ def audit(run, require_full=True):
                 require(sha_file(folder / filename) == result[key], 'Changed online checkpoint')
             initial_actors.add(result['initial_actor_sha256'])
             if variant == 's0':
-                require(result['risk_updates'] == result['risk_update_attempts'] == 0, 'S0 learned a risk penalty')
+                require(result['risk_updates'] == result['risk_update_attempts'] == 0, 'w/o risk predictor learned a risk penalty')
             elif result['risk_updates'] < 1:
                 missing_learning.append([variant, seed])
             require(result['risk_updates'] <= result['risk_update_attempts'] <=

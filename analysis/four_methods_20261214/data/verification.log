@@ -1,0 +1,19 @@
+Verified input hashes: 0 / 4884
+Verified input hashes: 1000 / 4884
+Verified input hashes: 2000 / 4884
+Verified input hashes: 3000 / 4884
+Verified input hashes: 4000 / 4884
+{
+  "status": "pass",
+  "check_count": 6079,
+  "input_files_verified": 4884,
+  "source_hashes_unchanged": true,
+  "undefined_test_points": {
+    "aql": 0,
+    "awt": 0,
+    "reference_cr_percent": 336,
+    "mean_speed": 12,
+    "arrived": 0
+  },
+  "note": "Descriptive statistics only; no significance claim. Simulator and learners were never executed."
+}

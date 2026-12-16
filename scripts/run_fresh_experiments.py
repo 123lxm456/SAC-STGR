@@ -135,6 +135,9 @@ def summarize(run, plan, jobs):
         rows.append(dict(method=j['variant'], seed=j['seed'], **r['metrics'],
                          evaluation_reward_sum=r['rewards']['reward_sum'],
                          evaluation_reward_mean=r['rewards']['reward_mean']))
+        if 'experiment_name' in p:
+            rows[-1].update(experiment_name=p['experiment_name'],
+                            predictor_architecture=p['predictor_architecture'])
     summary = {}
     for method in p['experiments']:
         selected = [r for r in rows if r['method']==method]
@@ -154,6 +157,7 @@ def summarize(run, plan, jobs):
         writer.writeheader()
         writer.writerows(rows)
     write_json(run/'summary.json', dict(completed=True, methods=summary,
+        **{k: p[k] for k in ('experiment_name', 'predictor_architecture') if k in p},
         protocol_sha256=plan['protocol_sha256'], reward_version=p['reward_version'],
         metric_schema=p['metric_schema'], implementation_revision=p['implementation_revision'],
         paired_seeds=p['training_seeds'],

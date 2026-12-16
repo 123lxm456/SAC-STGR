@@ -1,0 +1,233 @@
+{
+  "pptx": "SAC-STGR时空风险预测框架.pptx",
+  "pptx_sha256": "e1eb11340f18064f142ff68c0b2918fb8623a75a75d4f1a5df44761019e0e35e",
+  "slides": 1,
+  "native_shapes": 109,
+  "native_connectors": 40,
+  "embedded_images": 0,
+  "notes_characters": 3608,
+  "notes_exactly_match_text_backup": true,
+  "notes_main_and_qa_present": true,
+  "native_powerpoint_render_checked": true,
+  "attached_connector_endpoints": 24,
+  "ppt_layout": "Compact native layout for 14 pt text in left half; orthogonal connectors and 22 px encoder gaps",
+  "all_elements_inside_left_half": true,
+  "rightmost_element_emu": 9077325,
+  "slide_midpoint_emu": 9144000,
+  "all_text_font_size_pt": 14,
+  "chinese_font": "SimSun",
+  "latin_and_numerals_font": "Times New Roman",
+  "font_runs_checked": 59,
+  "native_diagram_groups": 1,
+  "grouping_restrictions_removed": true,
+  "native_powerpoint_ungroup_and_regroup_tested": true,
+  "all_outputs_upright_text": true,
+  "pdf_font_italic_angles": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "diagram_height_px": 627.0,
+  "height_reduction_approx": 0.3333333333333333,
+  "all_connectors_axis_aligned": true,
+  "encoder_arrow_gap_px": 22,
+  "png_dimensions": [
+    4800,
+    2700
+  ],
+  "ppt_preview_dimensions": [
+    1920,
+    1080
+  ],
+  "editable_svg_text_nodes": 31,
+  "source_hashes": {
+    "src/sac_rwb/algos/spatiotemporal_risk_model.py": "be3f341bb1e5a0de2da2ca817d3f2a09e5d6f39bba655cd19918cb6a7ac781b0",
+    "src/sac_rwb/algos/original_models.py": "ac6fdcde6a607bd102ad5cab355cfaee23d3b2ab1597c99127990724618a90d2",
+    "src/sac_rwb/algos/p5_models.py": "061d9109fcdc5156c835d139797a7fc83d20508ebf0e21045a8837e9b5336798"
+  },
+  "pptx_finalizer": {
+    "schemaVersion": "presentation-finalization.v1",
+    "finalSha256": "e1eb11340f18064f142ff68c0b2918fb8623a75a75d4f1a5df44761019e0e35e",
+    "byteCount": 33049,
+    "packageIntegrity": {
+      "chart_count": 0,
+      "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+      "finding_count": 0,
+      "findings": [],
+      "notes_parts_skipped": 1,
+      "relationship_part_count": 12,
+      "slide_count": 1,
+      "status": "pass",
+      "exitCode": 0,
+      "findingCount": 0,
+      "warnings": []
+    },
+    "presentationLayout": {
+      "finding_count": 0,
+      "findings": [],
+      "font_policy": {
+        "checked_text_script_count": 59,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "SimSun",
+          "Times New Roman"
+        ],
+        "observed_font_use_counts": {
+          "SimSun": 29,
+          "Times New Roman": 30
+        },
+        "passed": true,
+        "performed": true
+      },
+      "slide_count": 1,
+      "slide_size_in": [
+        20,
+        11.25
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "exitCode": 0,
+      "findingCount": 0,
+      "fontPolicy": {
+        "checked_text_script_count": 59,
+        "native_font_rendering_verified": false,
+        "observed_font_families": [
+          "SimSun",
+          "Times New Roman"
+        ],
+        "observed_font_use_counts": {
+          "SimSun": 29,
+          "Times New Roman": 30
+        },
+        "passed": true,
+        "performed": true
+      }
+    },
+    "fontSelection": {
+      "basis": "design",
+      "approvedFamilies": [
+        "SimSun",
+        "Times New Roman"
+      ],
+      "scriptFonts": {},
+      "referenceSha256": null,
+      "referenceFontsVerifiedInEncodedText": false,
+      "checked_text_script_count": 59,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "SimSun",
+        "Times New Roman"
+      ],
+      "observed_font_use_counts": {
+        "SimSun": 29,
+        "Times New Roman": 30
+      },
+      "passed": true,
+      "performed": true
+    },
+    "firstPartyImport": {
+      "performed": true,
+      "passed": true,
+      "slideCount": 1,
+      "sha256": "e1eb11340f18064f142ff68c0b2918fb8623a75a75d4f1a5df44761019e0e35e",
+      "runtimeNodeModules": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules",
+      "nodeExecutable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe"
+    },
+    "nativeTableArithmetic": {
+      "performed": true,
+      "checked_column_count": 0,
+      "checks": [],
+      "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+      "eligible_table_count": 0,
+      "finding_count": 0,
+      "findings": [],
+      "native_table_count": 0,
+      "passed": true,
+      "schema_version": "presentation-native-table-arithmetic.v1",
+      "skipped_tables": [],
+      "slide_count": 1,
+      "warning_count": 0,
+      "warnings": []
+    },
+    "nativeChartTitles": {
+      "performed": true,
+      "checks": [],
+      "finding_count": 0,
+      "findings": [],
+      "native_chart_count": 0,
+      "native_powerpoint_verified": false,
+      "passed": true,
+      "presentation_sha256": "e1eb11340f18064f142ff68c0b2918fb8623a75a75d4f1a5df44761019e0e35e",
+      "schema_version": "presentation-native-chart-titles.v1",
+      "slide_count": 1,
+      "source_text_emitted": false,
+      "unresolved_linked_title_count": 0
+    },
+    "sourceDerivedPolicyFlags": [
+      "--expected-slide-size-emu",
+      "18288000,10287000",
+      "--validate-heading-fit",
+      "--cover-role",
+      "none",
+      "--expected-slide-count",
+      "1",
+      "--approved-font-family",
+      "SimSun",
+      "--approved-font-family",
+      "Times New Roman"
+    ],
+    "nativeChartValidation": {
+      "detectedOwnerSlides": [],
+      "detectedChartCount": 0,
+      "targetApplication": "portable",
+      "sourceChartOwnersExplicitlyDeclared": true,
+      "validatorRan": false,
+      "passed": true
+    }
+  },
+  "independent_review": "Source, spoken narrative and native PowerPoint preview reviewed; no unresolved findings",
+  "cloud_fallback": "Artifact Session unavailable; local native editable PPTX produced. Temporary empty cloud Page moved to Trash.",
+  "cleanup": {
+    "status": "complete",
+    "scope": "\\\\wsl.localhost\\Ubuntu\\home\\lxm\\codes\\SAC-STGR\\analysis\\stgr_risk_module_20261212",
+    "retained": "final",
+    "removed_entries": [
+      "_render_deps",
+      "plan",
+      "redesign_v2",
+      "redesign_v3",
+      "redesign_v4",
+      "redesign_v5",
+      "references",
+      "artifact_verification.json",
+      "audit_sources.py",
+      "checksums.json",
+      "collect_references.py",
+      "design_plan.md",
+      "draw_framework.py",
+      "file_review.md",
+      "final_review.md",
+      "font_fit_log.json",
+      "inventory_summary.json",
+      "package_outputs.py",
+      "pdf_render_verification.png",
+      "preview_v1.png",
+      "preview.png",
+      "project_inventory.json",
+      "python_structure.json",
+      "README.md",
+      "SAC-STGR_risk_module_delivery.zip",
+      "SAC-STGR_risk_module_outlined.svg",
+      "SAC-STGR_risk_module.pdf",
+      "SAC-STGR_risk_module.png",
+      "SAC-STGR_risk_module.svg",
+      "source_analysis.md",
+      "source_test_log.txt",
+      "source_test_result.json",
+      "text_geometry.json",
+      "verify_artifacts.py",
+      "verify_source.py"
+    ]
+  }
+}

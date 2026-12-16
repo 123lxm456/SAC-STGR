@@ -1,4 +1,4 @@
-"""Run M1/S0: 100 x 1,000 training decisions, then 1,000 frozen test steps.
+"""Run M1/w/o risk predictor: 100 x 1,000 training decisions, then 1,000 frozen test steps.
 
 This single-seed entry is separate from the multi-seed research matrix.
 Each successful training job is immediately followed by its own frozen test.
@@ -168,7 +168,7 @@ def main():
         run = args.resume.resolve(strict=True)
         plan = json.loads((run / 'plan.json').read_text(encoding='utf-8'))
         if plan.get('protocol', {}).get('profile') != 'm1-s0-single-v1':
-            parser.error('Only an existing M1/S0 single-seed run can be resumed')
+            parser.error('Only an existing M1/w/o risk predictor single-seed run can be resumed')
         plan, path = continuation_plan(run, plan)
         jobs = json.loads((run / 'jobs.json').read_text(encoding='utf-8'))
         for job in jobs:

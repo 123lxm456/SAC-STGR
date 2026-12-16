@@ -234,7 +234,7 @@ def check_migration(allow_code_change=False):
         p = safe_path(ROOT, row['path'])
         require(sha(p) == row['gzip_sha256'], 'Compressed object changed')
     # Exercise the public reader for every original alias, including all three
-    # reuse links and S0 hard links; do not trust manifest hashes alone.
+    # reuse links and w/o risk predictor hard links; do not trust manifest hashes alone.
     data = read(ROOT / INDEX)
     require(data['journals'] == plan['journals'] and data['relocations'] == plan['relocations'],
             'Storage mapping changed after preparation')

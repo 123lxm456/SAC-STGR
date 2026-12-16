@@ -115,7 +115,7 @@ def review(run):
             require(actors.setdefault(seed, result['initial_actor_sha256']) == result['initial_actor_sha256'],
                     'Initial actors not paired')
             if variant == 's0':
-                require(result['risk_updates'] == result['risk_update_attempts'] == 0, 'S0 optimized risk')
+                require(result['risk_updates'] == result['risk_update_attempts'] == 0, 'w/o risk predictor optimized risk')
             require(result['risk_updates'] <= result['risk_update_attempts'] <=
                     protocol['online']['decision_steps'] // protocol['online']['update_every'] *
                     protocol['online']['risk_updates_per_trigger'], 'Risk update budget mismatch')

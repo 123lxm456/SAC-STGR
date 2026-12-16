@@ -42,7 +42,7 @@
   "reward_version": "source-reward-v1",
   "risk_training": "50:50 unweighted BCE on retained real positive/negative H10 labels; independent RNG; centered bounded excess score; natural window diagnostic only",
   "checkpoint_selection": "fixed final budget; no test selection",
-  "acceptance": "Only M1 and S0; three paired training/test RNG seeds; one evaluation per trained model; sample standard deviation across three seeds",
+  "acceptance": "Only M1 and w/o risk predictor; three paired training/test RNG seeds; one evaluation per trained model; sample standard deviation across three seeds",
   "storage": {
     "journal_compression": "gzip",
     "replay_storage": "memmap"

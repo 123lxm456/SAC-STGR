@@ -1,0 +1,13 @@
+{
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    [
+      "test_cuda_forward_and_backward (test_p2.P2Tests)",
+      "CUDA is unavailable"
+    ]
+  ],
+  "successful": true,
+  "environment": "/home/lxm/miniconda3/envs/risk_ltl/bin/python"
+}

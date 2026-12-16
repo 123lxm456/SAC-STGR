@@ -29,7 +29,7 @@ $$Q^{S,h}_t=X_tW_Q^{S,h},\qquad K^{S,h}_t=X_tW_K^{S,h},\qquad V^{S,h}_t=X_tW_V^{
 
 $$A^{S,h}_{t,i,j}=\operatorname{softmax}_{j=0}^{8}\left(\frac{(Q^{S,h}_{t,i})^\top K^{S,h}_{t,j}}{\sqrt{16}}\right),\qquad z^{S,h}_{t,i}=\sum_{j=0}^{8}A^{S,h}_{t,i,j}V^{S,h}_{t,j},\qquad H^S_t=\operatorname{Encoder}_S(X_t)\in\mathbb R^{9\times64}.$$
 
-空间编码后的九个位置 $k=0,\ldots,8$ 分别形成长度为十的序列，记加入时间位置编码后的序列为 $U_{:,k}=[H^S_{1,k}+P_1;\ldots;H^S_{T,k}+P_T]\in\mathbb R^{10\times64}$。各位置共用一套两层四头时间 Transformer Encoder 参数。下式展示第一层的查询、键和值；第二层以第一层输出为输入，采用相同形式。令 $M_j=0$ 表示有效历史步，$M_j=-\infty$ 表示填充步；完整模型 M1 的近期偏置系数固定为 $\beta=0.2$，A-B 保持其余结构和参数完全相同，仅令 $\beta=0$：
+空间编码后的九个位置 $k=0,\ldots,8$ 分别形成长度为十的序列，记加入时间位置编码后的序列为 $U_{:,k}=[H^S_{1,k}+P_1;\ldots;H^S_{T,k}+P_T]\in\mathbb R^{10\times64}$。各位置共用一套两层四头时间 Transformer Encoder 参数。下式展示第一层的查询、键和值；第二层以第一层输出为输入，采用相同形式。令 $M_j=0$ 表示有效历史步，$M_j=-\infty$ 表示填充步；完整模型 M1 的近期偏置系数固定为 $\beta=0.2$，w/o biased attention 保持其余结构和参数完全相同，仅令 $\beta=0$：
 
 $$Q^{T,h}_{k}=U_{:,k}W_Q^{T,h},\qquad K^{T,h}_{k}=U_{:,k}W_K^{T,h},\qquad V^{T,h}_{k}=U_{:,k}W_V^{T,h}\in\mathbb R^{10\times16}.$$
 
@@ -42,7 +42,7 @@ p_t=\sigma\!\left(\operatorname{MLP}_{128\to64\to1}([h_e;c])\right).$$
 
 风险预测器的主要张量流为 $[10,99]\to[10,9,64]\to[10,9,64]\to[10,9,64]\to[9,64]\to[128]\to[1]$。其中，空间层输出保持九个位置，时间层按位置共享参数，末步读出才将八组信息汇总。
 
-M1、B0 与 A-B 采用共同的 p4-h10-v1 监督：实际动作后未来10仿真步内的物理碰撞记正例，提前到达记负例，离开控制区不当作安全终局；观测不足、车辆缺失和重置记删失。训练和推理均左侧补零并传递有效步掩码。八组旋转及上下文重置沿用已核验的共同修复。
+M1、w/o spatial interaction 与 w/o biased attention 采用共同的 p4-h10-v1 监督：实际动作后未来10仿真步内的物理碰撞记正例，提前到达记负例，离开控制区不当作安全终局；观测不足、车辆缺失和重置记删失。训练和推理均左侧补零并传递有效步掩码。八组旋转及上下文重置沿用已核验的共同修复。
 
 在线风险训练从同一时间窗口保留最近10,000条未删失样本，以其自然正例比例$\pi$校正平衡批次。每批128条、正负各64条；负例不足64或正例不足8时不更新；正例不足64时有放回采样。损失为
 
@@ -54,7 +54,7 @@ $$L=\frac1B\sum_b w(y_b)\operatorname{BCE}(p_b,y_b),\qquad w(1)=2\pi,\quad w(0)=
 
 $$r=\operatorname{clip}(\Delta s/10,0,1)-1-3g(u)p-10C.$$
 
-M1、B0、A-B 与 S0 共享状态、动作、效率与物理碰撞奖励、SAC 更新调度及测试流，S0 不使用风险预测器与风险奖励。无风险 PPO 与 S0 使用相同基础奖励、状态动作及训练决策预算，其 on-policy 更新次数单独记录。FCFS 与混合交通方法按各自控制机制进入同一物理评价流程。B0 保留相同字段投影、两层 64 维时间编码及固定近期偏置，移除同刻空间编码和自车查询读出，以末步八组表示的算术均值作为上下文；因此该对照检验整个空间交互分支，而不单独归因于空间 Encoder。A-B 对齐原文 “w/o biased attention”的消融因素，但作为新方案消融，除 beta=0 外全部空间—时间框架和训练参数均与 M1 相同。动作条件风险是观测策略下的预测，不能解释为未执行动作的因果反事实。
+M1、w/o spatial interaction、w/o biased attention 与 w/o risk predictor 共享状态、动作、效率与物理碰撞奖励、SAC 更新调度及测试流，w/o risk predictor 不使用风险预测器与风险奖励。无风险 PPO 与 w/o risk predictor 使用相同基础奖励、状态动作及训练决策预算，其 on-policy 更新次数单独记录。FCFS 与混合交通方法按各自控制机制进入同一物理评价流程。w/o spatial interaction 使用 SAC-RWB 适配版，以两层 128 维时间编码器处理拼接的状态与动作，保留近期偏置，采用末步分类。该对照同时改变输入表示、网络容量和读出结构，比较两种风险架构的整体效果。w/o biased attention 仅将 M1 的近期偏置系数置零。动作条件风险是观测策略下的预测，不能解释为未执行动作的因果反事实。
 
 ## 3.4 实验设计
 

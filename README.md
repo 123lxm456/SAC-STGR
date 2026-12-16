@@ -1,12 +1,12 @@
 # SAC-STGR：M1 / FCFS / PPO 新一轮实验
 
-当前唯一入口为 `scripts/run_fresh_experiments.py`，正本为 `plan/fresh_experiments.json`，算法版本 `joint-progress-20261208`。历史入口和协议只供源码兼容，不用于本轮实验。
+M1、FCFS、PPO 的入口为 `scripts/run_fresh_experiments.py`，正本为 `plan/fresh_experiments.json`，算法版本 `joint-progress-20261208`。后续 w/o risk predictor、w/o spatial interaction、w/o biased attention 使用 [三项消融协议和独立运行命令](plan/experiment-protocol.md)，入口为 `scripts/ablation.sh`。
 
 M1、PPO 各用 11、23、37 三个随机种子从零训练，每种子 200 Epoch×1000 环境决策步，共 200000 决策步。三方案各用同号种子测试一次，每次 1000 仿真步，共 6 次训练、9 次测试。FCFS 不训练。reset 和空观测等待也推进仿真，训练决策步与测试仿真步不混用。
 
 ## 根因与优化依据
 
-证据边界：STGR旧原始实验产物已按本次对话前序授权删除。下述判断结合删除前已核查的训练/测试汇总与曲线、当前源码、仍保留的SAC-RWB实验及此前已核查的旧M1/S0报告；本轮没有重新计算已删除的原始轨迹，也没有把旧数据写回新实验目录。
+证据边界：STGR旧原始实验产物已按本次对话前序授权删除。下述判断结合删除前已核查的训练/测试汇总与曲线、当前源码、仍保留的SAC-RWB实验及此前已核查的旧M1 与 w/o risk predictor报告；本轮没有重新计算已删除的原始轨迹，也没有把旧数据写回新实验目录。
 
 既有代码、结果汇总和训练/测试曲线显示，旧 M1 较低的参考 CR 伴随明显等待、速度及吞吐代价。不能从单项 CR、AQL 或总奖励推导全面优势。
 

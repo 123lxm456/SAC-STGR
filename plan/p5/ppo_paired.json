@@ -20,7 +20,7 @@
   "label_protocol": "p4-h10-v1",
   "reward_version": "source-reward-v1",
   "checkpoint_selection": "fixed final budget; no test selection",
-  "acceptance": "PPO only; historical M1/S0 seeds; one same-seed frozen evaluation per trained model; sample SD ddof=1",
+  "acceptance": "PPO only; historical M1/w/o risk predictor seeds; one same-seed frozen evaluation per trained model; sample SD ddof=1",
   "storage": {"journal_compression": "gzip", "replay_storage": "memmap"},
   "system_references_required": ["ppo"],
   "experiments": ["ppo"],

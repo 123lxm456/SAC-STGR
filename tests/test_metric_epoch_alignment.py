@@ -93,17 +93,17 @@ class MetricEpochAlignmentTests(unittest.TestCase):
             original_close(fig)
         rows = [dict(epoch=1, risk_loss=.2), dict(epoch=2, risk_loss=.1)]
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp, patch.object(plt, 'close', side_effect=inspect):
-            render([(name, rows) for name in ['M1', 'S0', 'B0', 'A-B', 'custom-method']],
+            render([(name, rows) for name in ['M1', 'w/o risk predictor', 'w/o spatial interaction', 'w/o biased attention', 'custom-method']],
                    [('risk_loss', 'Measured loss')], 'epoch', Path(tmp) / 'all', 'All methods')
-            render([(name, rows) for name in ['custom-method', 'A-B', 'B0', 'M1']],
+            render([(name, rows) for name in ['custom-method', 'w/o biased attention', 'w/o spatial interaction', 'M1']],
                    [('risk_loss', 'Measured loss')], 'epoch', Path(tmp) / 'risk', 'Risk methods')
         with_s0, without_s0 = captured[-2:]
-        for name in ['M1', 'B0', 'A-B', 'custom-method']:
+        for name in ['M1', 'w/o spatial interaction', 'w/o biased attention', 'custom-method']:
             self.assertEqual(with_s0[name], without_s0[name])
         self.assertEqual(with_s0['M1'], '#0077BB')
-        self.assertEqual(with_s0['S0'], '#EE7733')
-        self.assertEqual(with_s0['B0'], '#009988')
-        self.assertEqual(with_s0['A-B'], '#CC3311')
+        self.assertEqual(with_s0['w/o risk predictor'], '#EE7733')
+        self.assertEqual(with_s0['w/o spatial interaction'], '#009988')
+        self.assertEqual(with_s0['w/o biased attention'], '#CC3311')
 
     def test_same_poll_summary_race_reads_final_telemetry_before_epoch_completion(self):
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:

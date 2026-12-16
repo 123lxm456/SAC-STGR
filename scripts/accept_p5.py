@@ -124,10 +124,10 @@ def common_corpus():
         if path.suffix == '.json':
             hashes.append(hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest())
         if expected_hash not in hashes:
-            raise ValueError('Frozen P4 B0 evaluation changed: ' + str(path))
+            raise ValueError('Frozen P4 w/o spatial interaction evaluation changed: ' + str(path))
         checked += 1
     if checked != 8:
-        raise ValueError('Incomplete frozen B0 evaluation fingerprint inventory')
+        raise ValueError('Incomplete frozen w/o spatial interaction evaluation fingerprint inventory')
     audit = audit_datasets(paths)
     expected = read(ROOT / 'plan/p4/runs/20261121T150247686103Z-train-extension/b0-audit.json')
     if audit != expected or not audit['data_ready']:

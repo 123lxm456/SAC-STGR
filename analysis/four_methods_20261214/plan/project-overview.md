@@ -1,0 +1,2 @@
+# Existing-results analysis
+M1, FCFS, PPO and Wang, seeds 11/23/37. Read only raw logs/config/source; write this directory only. No training/testing or changes to references. English Times New Roman, 600 DPI PNG and vector PDF. Installed scientific Python used; no environment installation.

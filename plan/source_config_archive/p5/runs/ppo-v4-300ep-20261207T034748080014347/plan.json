@@ -33,7 +33,7 @@
     "label_protocol": "p4-h10-v1",
     "reward_version": "source-reward-v1",
     "checkpoint_selection": "fixed final budget; no test selection",
-    "acceptance": "PPO only; historical M1/S0 seeds; one same-seed frozen evaluation per trained model; sample SD ddof=1",
+    "acceptance": "PPO only; historical M1 and w/o risk predictor seeds; one same-seed frozen evaluation per trained model; sample SD ddof=1",
     "storage": {
       "journal_compression": "gzip",
       "replay_storage": "memmap"
@@ -57,7 +57,8 @@
       "target_kl": 0.01
     }
   },
-  "protocol_sha256": "0972772fe79cbcd920b1590c9d17dc0c46eb3525d30e5abf59f9aaefab645586",
+  "original_protocol_sha256": "0972772fe79cbcd920b1590c9d17dc0c46eb3525d30e5abf59f9aaefab645586",
+  "protocol_sha256": "cb8ec0d7efca00c5ae1b4e2522424ac1e7593c0c5f79697fdffae3c0e9b5274e",
   "scenarios": {
     "train": {
       "split": "train",

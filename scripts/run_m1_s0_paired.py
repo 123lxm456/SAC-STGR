@@ -1,4 +1,4 @@
-"""Six paired M1/S0 trainings (300 epochs) and six frozen 1500-step tests."""
+"""Six paired M1/w/o risk predictor trainings (300 epochs) and six frozen 1500-step tests."""
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
-from algos.experiment_scope import validate_protocol
+from algos.experiment_scope import ABLATION_PROFILE, validate_protocol
 from experiment_plan import build_plan, verify_plan
 from run_candidate import run_logged
 from run_m1_s0 import write_commands
@@ -30,7 +30,7 @@ def align_reference_routes(plan, run, reference):
     reference = Path(reference).resolve(strict=True)
     historical = json.loads((reference / 'plan.json').read_text(encoding='utf-8'))
     if historical['input_sha256'] != plan['input_sha256']:
-        raise ValueError('Traffic network, route source or SUMO configuration changed from M1/S0')
+        raise ValueError('Traffic network, route source or SUMO configuration changed from M1/w/o risk predictor')
 
     def content(node):
         return (node.tag, sorted(node.attrib.items()), (node.text or '').strip(),
@@ -43,7 +43,7 @@ def align_reference_routes(plan, run, reference):
         if sha_file(source) != historical['scenarios'][split]['scenario_id']:
             raise ValueError('Historical route file changed: ' + split)
         if content(ET.parse(str(source)).getroot()) != content(ET.parse(str(destination)).getroot()):
-            raise ValueError('Generated traffic differs from historical M1/S0: ' + split)
+            raise ValueError('Generated traffic differs from historical M1/w/o risk predictor: ' + split)
         routes.append((split, source, destination))
     for split, source, destination in routes:
         destination.write_bytes(source.read_bytes())
@@ -58,14 +58,14 @@ def align_reference_routes(plan, run, reference):
 
 
 def verify_comparison_reference(plan, reference):
-    """Require PPO's common scenario/reward/budget to match the completed M1/S0 run."""
+    """Require PPO's common scenario/reward/budget to match the completed M1/w/o risk predictor run."""
     from algos.p4_data import sha_file
     reference = Path(reference).resolve(strict=True)
     historical = json.loads((reference / 'plan.json').read_text(encoding='utf-8'))
     summary = json.loads((reference / 'summary.json').read_text(encoding='utf-8'))
     old, new = historical['protocol'], plan['protocol']
     if old.get('profile') != 'm1-s0-paired-v1' or not summary.get('completed'):
-        raise ValueError('Comparison reference must be a completed M1/S0 paired run')
+        raise ValueError('Comparison reference must be a completed M1/w/o risk predictor paired run')
     for key in ('training_seeds', 'evaluation', 'metric_schema', 'reward_version', 'storage'):
         if old.get(key) != new.get(key):
             raise ValueError('PPO comparison reference differs in ' + key)
@@ -73,7 +73,7 @@ def verify_comparison_reference(plan, reference):
         if old['online'].get(key) != new['online'].get(key):
             raise ValueError('PPO comparison reference differs in online.' + key)
     if historical['input_sha256'] != plan['input_sha256']:
-        raise ValueError('Traffic network, route source or SUMO configuration changed from M1/S0')
+        raise ValueError('Traffic network, route source or SUMO configuration changed from M1/w/o risk predictor')
     for split in ('train', 'test-nominal'):
         for key in ('scenario_id', 'route_hashes'):
             if historical['scenarios'][split][key] != plan['scenarios'][split][key]:
@@ -120,6 +120,17 @@ def audit_training(job, protocol, scene):
     result = audit_result(model, job['variant'], 'train', protocol, scene)
     if result.get('seed') != job['seed']:
         raise ValueError('Training seed differs from paired test seed')
+    if protocol.get('profile') == ABLATION_PROFILE:
+        if (result.get('sac_updates') != 19801 or not result.get('initialized_from_scratch')
+                or result.get('online_hyperparameters') != protocol['online']
+                or result.get('reward_version') != protocol['reward_version']):
+            raise ValueError('Training differs from the completed M1 budget or settings')
+        if job['variant'] == 's0':
+            if (result['risk_updates'] or result['risk_update_attempts'] or result['risk_sha256']
+                    or result['inference']['calls'] or result['rewards']['risk_reward_sum'] != 0):
+                raise ValueError('Unexpected risk feedback in w/o risk predictor')
+        elif result['risk_update_attempts'] != 19801:
+            raise ValueError('Risk update schedule differs from M1')
     expected = protocol['online']['episodes']
     if any(len(list(model.glob(prefix + '-episode-*.json'))) != expected
            for prefix in ('metrics', 'reward')):
@@ -241,7 +252,7 @@ def main(profile='m1-s0-paired-v1', protocol_name='m1_s0_paired.json'):
     if profile == 'ppo-paired-v1':
         parser.add_argument('--reference-run', type=Path, default=ROOT / 'plan/p5/runs' /
                             'm1-s0-300ep-20261203T090407826661977',
-                            help='Completed historical M1/S0 run used to audit comparison fairness')
+                            help='Completed historical M1/w/o risk predictor run used to audit comparison fairness')
     args = parser.parse_args()
     if args.phase == 'test' and (args.run_dir is None or args.prepare_only):
         parser.error('Standalone test requires --run-dir and cannot use --prepare-only')

@@ -1,6 +1,6 @@
 # SAC-RWB 工作副本
 
-当前训练入口使用共同修复后的 B0 时间风险器，P2 时空风险器保持独立，P3 未开始。只读原始版本位于项目根目录 `references/SAC-RWB-main/`。
+当前训练入口使用共同修复后的 w/o spatial interaction 时间风险器，P2 时空风险器保持独立，P3 未开始。只读原始版本位于项目根目录 `references/SAC-RWB-main/`。
 
 目标环境：Ubuntu 22.04.4、RTX4090、驱动 555.42.06、Python 3.7.12、PyTorch 1.13.1+cu117、SUMO 1.12.0。`requirements.txt` 按实际运行依赖统一，完整历史 freeze 在根目录 `plan/p0/environment-lock.txt`。未验证从空环境安装，优先使用原 `SAC_RWB` 环境。
 

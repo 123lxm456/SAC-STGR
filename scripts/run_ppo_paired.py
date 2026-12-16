@@ -1,6 +1,6 @@
 """Three PPO trainings (300 x 1000 decisions) and same-seed frozen 1500-step tests.
 
-Uses the audited paired scheduler; never schedules M1 or S0.
+Uses the audited paired scheduler; never schedules M1 or w/o risk predictor.
 """
 import sys
 

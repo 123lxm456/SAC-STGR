@@ -18,12 +18,12 @@ class AblationPredictor(OnlineSpatioTemporalRiskPredictor):
             raise ValueError('Unknown ablation: ' + variant)
         super().__init__(use_recency_bias=False)
         self.variant = variant
-        # Preserve the existing A-B optimizer and checkpoint layout.
+        # Preserve the existing w/o biased attention optimizer and checkpoint layout.
         self.optimizer = torch.optim.AdamW(self.parameters(), lr=1e-5, weight_decay=1e-5)
 
 
 class NoRiskPredictor(nn.Module):
-    """S0 preserves physical action/history collection, with exactly zero risk."""
+    """w/o risk predictor preserves physical action/history collection, with exactly zero risk."""
     def __init__(self):
         super().__init__()
         self.buffer = RiskExperienceBuffer()

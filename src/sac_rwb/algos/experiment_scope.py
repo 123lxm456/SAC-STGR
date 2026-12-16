@@ -6,6 +6,30 @@ SAC_VARIANTS = ('m1', 'b0', 'a_b', 's0')
 LEARNING_VARIANTS = SAC_VARIANTS + ('ppo', 'mixed')
 SYSTEM_VARIANTS = ('ppo', 'fcfs', 'mixed')
 ALL_VARIANTS = SAC_VARIANTS + SYSTEM_VARIANTS
+ABLATION_PROFILE = 'm1-ablation-200-rwb-v2'
+ABLATION_NAMES = {'s0': 'w/o risk predictor', 'b0': 'w/o spatial interaction',
+                  'a_b': 'w/o biased attention'}
+ABLATIONS = tuple(ABLATION_NAMES)
+M1_PROTOCOL_SHA256 = 'f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763'
+
+
+def ablation_protocol(variant):
+    """Vary only the job matrix of the completed joint M1 protocol."""
+    import hashlib
+    import json
+    from pathlib import Path
+    if variant not in ABLATIONS:
+        raise ValueError('Expected one M1 ablation')
+    path = Path(__file__).resolve().parents[3] / 'plan/fresh_experiments.json'
+    base = validate_fresh_protocol(json.loads(path.read_text(encoding='utf-8')))
+    if hashlib.sha256(json.dumps(base, sort_keys=True).encode()).hexdigest() != M1_PROTOCOL_SHA256:
+        raise ValueError('Fresh protocol differs from completed M1')
+    return dict(base, profile=ABLATION_PROFILE, experiments=[variant], policy_variants=[variant],
+                experiment_name=ABLATION_NAMES[variant],
+                predictor_architecture={'s0': 'none', 'b0': 'sac-rwb-adapted-v1',
+                                        'a_b': 'stgr-beta-zero'}[variant],
+                risk_variants=[] if variant == 's0' else [variant], system_references_required=[],
+                acceptance='One SAC ablation, 3 paired seeds, 200000 decisions and 1000 test steps per seed')
 
 
 def validate_fresh_protocol(p):
@@ -39,6 +63,11 @@ def validate_fresh_protocol(p):
 
 
 def validate_protocol(protocol):
+    if protocol.get('profile') == ABLATION_PROFILE:
+        variants = protocol.get('experiments', [])
+        if len(variants) != 1 or protocol != ablation_protocol(variants[0]):
+            raise ValueError('Ablation differs from frozen M1 controls')
+        return protocol
     if protocol.get('profile') == 'm1-fcfs-ppo-200-v1':
         return validate_fresh_protocol(protocol)
     if protocol.get('version') != VERSION:
@@ -77,13 +106,13 @@ def validate_protocol(protocol):
     if single:
         if (len(seeds) != 1 or test != seeds
                 or type(seeds[0]) is not int or seeds[0] < 0):
-            raise ValueError('M1/S0 single profile requires one common training/test RNG seed')
+            raise ValueError('M1/w/o risk predictor single profile requires one common training/test RNG seed')
         if (protocol['online'].get('episode_decisions') != 1000
                 or protocol['online'].get('episodes') != 100):
             raise ValueError('The single profile requires exactly 100 episodes of 1,000 decisions')
     elif paired:
         if ppo_paired and seeds != [11, 23, 37]:
-            raise ValueError('PPO must retain the historical M1/S0 seeds 11, 23, 37')
+            raise ValueError('PPO must retain the historical M1/w/o risk predictor seeds 11, 23, 37')
         if (len(seeds) != 3 or len(set(seeds)) != 3 or test != seeds
                 or any(type(s) is not int or s < 0 for s in seeds)):
             raise ValueError('Three unique common training/test seeds in matching order are required')

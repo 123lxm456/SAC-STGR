@@ -15,6 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
 from algos.p4_data import sha_file
+from algos.experiment_scope import ABLATION_NAMES
 from algos.p5_metrics import audit_physical
 from export_test_curves import export
 
@@ -87,10 +88,16 @@ def risk_loss_epochs(episodes, losses):
     return curve, measured
 
 
+def display_name(label):
+    key = label.strip().lower().replace('-', '_')
+    return ABLATION_NAMES.get(key, label)
+
+
 def series_color(label):
     """Keep a method's color across panels, subsets, input order and processes."""
-    key = label.strip().upper().replace('_', '-')
-    known = {'M1': '#0077BB', 'S0': '#EE7733', 'B0': '#009988', 'A-B': '#CC3311'}
+    key = display_name(label).strip().upper().replace('_', '-')
+    known = {'M1': '#0077BB', ABLATION_NAMES['s0'].upper(): '#EE7733',
+             ABLATION_NAMES['b0'].upper(): '#009988', ABLATION_NAMES['a_b'].upper(): '#CC3311'}
     if key in known:
         return known[key]
     # Python's hash() is randomized between processes. Use a content digest
@@ -109,13 +116,14 @@ def render(series, fields, xkey, output, title):
     fig, axes = plt.subplots(len(fields), 1, figsize=(7, 2.25 * len(fields)), squeeze=False)
     for axis, (field, label) in zip(axes[:, 0], fields):
         for name, rows in series:
+            name = display_name(name)
             measured = [r for r in rows if r.get(field) is not None]
             if measured:
                 # Keep absent observations as gaps rather than joining across
                 # an epoch with no actual model update or undefined CR.
                 axis.plot([r[xkey] for r in rows],
                           [r[field] if r.get(field) is not None else np.nan for r in rows],
-                          color=series_color(name), linestyle='--' if name.strip().upper() == 'S0' else '-',
+                          color=series_color(name), linestyle='--' if name == ABLATION_NAMES['s0'] else '-',
                           label=name, linewidth=1.15)
         axis.set_ylabel(label)
         axis.grid(alpha=.2)
@@ -142,6 +150,7 @@ def plot(model_dirs, test_dirs, output):
         target.mkdir()
         for i, item in enumerate(inputs):
             label, separator, source = item.partition('=')
+            label = display_name(label)
             if not separator or not label or not source:
                 raise ValueError('Each input must have LABEL=/absolute/path format')
             directory = Path(source).resolve(strict=True)

@@ -130,7 +130,7 @@ class SourceAlignmentTests(unittest.TestCase):
             self.assertEqual(metrics['reference_cr_percent'], 0.)
             self.assertEqual(json.loads((tested / 'result.json').read_text())['inference']['calls'], 0)
             figures = Path(tmp) / 'synthetic-figures'
-            plot(['S0=' + str(directory)], ['S0=' + str(tested)], figures)
+            plot(['w/o risk predictor=' + str(directory)], ['w/o risk predictor=' + str(tested)], figures)
             self.assertTrue((figures / 'training/metrics.png').is_file())
             self.assertTrue((figures / 'test/metrics.svg').is_file())
             self.assertFalse((figures / 'training/risk-loss.png').exists())

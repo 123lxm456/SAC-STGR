@@ -18,9 +18,9 @@ if [[ "$mode" == single ]]; then
     --output-root "$batch/runs" --tensorboard-root "$batch/tensorboard"
   run=$(python -c 'from pathlib import Path; import sys; plans=list(Path(sys.argv[1]).glob("*/plan.json")); assert len(plans)==1, plans; print(plans[0].parent)' "$batch/runs")
   python -B scripts/plot_run_metrics.py \
-    --model-dir "M1=$run/online/m1/11" --model-dir "S0=$run/online/s0/11" \
+    --model-dir "M1=$run/online/m1/11" --model-dir "w/o risk predictor=$run/online/s0/11" \
     --test-dir "M1=$run/closed-loop/m1/11/nominal/11" \
-    --test-dir "S0=$run/closed-loop/s0/11/nominal/11" --output "$batch/figures"
+    --test-dir "w/o risk predictor=$run/closed-loop/s0/11/nominal/11" --output "$batch/figures"
 else
   extra=()
   if [[ "$mode" == four ]]; then extra=(--execute); fi

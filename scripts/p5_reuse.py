@@ -1,6 +1,6 @@
 """Task-level P5 continuation: copy verified completed jobs, never resume SGD.
 
-Original evidence is read-only. Missing command proof (including old S0) means
+Original evidence is read-only. Missing command proof (including old w/o risk predictor) means
 that task is rerun from scratch in the new run. Raw training streams are linked
 on Linux, not copied or deleted. Default CLI only inspects the proposed reuse.
 """

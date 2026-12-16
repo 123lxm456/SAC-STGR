@@ -81,7 +81,7 @@ trace = read("plan/review/method-experiment-traceability.md")
 check("technical specification has connected spatiotemporal pipeline",
       all(term in spec for term in
           ("[B,10,9,64]", "Encoder_S", "Encoder_T",
-           "末步读出", "有效步掩码", "M1", "B0", "A-B", "S0")))
+           "末步读出", "有效步掩码", "M1", "w/o spatial interaction", "w/o biased attention", "w/o risk predictor")))
 from algos.experiment_scope import validate_protocol, ALL_VARIANTS
 protocol = json.loads(read('plan/p5/protocol.json'))
 try:
@@ -94,7 +94,7 @@ check('active documents identify original-v1 and the three system references',
           for item in (readme, stage, spec)))
 check("method claims map to experiments",
       all(term in trace for term in
-          ("M1", "B0", "S0", "A-B", "PPO", "FCFS", "mixed")))
+          ("M1", "w/o spatial interaction", "w/o risk predictor", "w/o biased attention", "PPO", "FCFS", "mixed")))
 check("required project planning files",
       all((ROOT / rel).is_file() for rel in
           ("plan/project-overview.md", "plan/outline.md",

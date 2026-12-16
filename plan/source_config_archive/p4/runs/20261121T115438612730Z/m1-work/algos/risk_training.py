@@ -1,4 +1,4 @@
-"""Shared legacy BCE training schedule for B0 and the online P3 adapter."""
+"""Shared legacy BCE training schedule for w/o spatial interaction and the online P3 adapter."""
 
 import torch
 from torch import nn

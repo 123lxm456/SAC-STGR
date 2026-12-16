@@ -10,7 +10,7 @@ conda activate SAC_RWB
 python -B scripts/extend_p4_train.py
 ```
 
-默认使用此前未用过的 train 种子 101、102、103，B0/M1 各采集三次、每次 2,000 个决策。复用原训练数据与被冻结的验证/测试数据。预算预先固定，不以凑够正例数提前停止；正例不足时仍返回 2。
+默认使用此前未用过的 train 种子 101、102、103，w/o spatial interaction 与 M1 各采集三次、每次 2,000 个决策。复用原训练数据与被冻结的验证/测试数据。预算预先固定，不以凑够正例数提前停止；正例不足时仍返回 2。
 
 入口复用 `collect_p4.py` 和 `audit_datasets()`，检查继承的工程代码、锁定环境及冻结检查点。新数据只写 `plan/p4/runs/<UTC时间>-train-extension/`；原始 JSONL 必须仍保存在服务器。开始/结束核对验证测试数据 SHA-256，合并审计要求验证/测试结果与原审计一致；新 JSONL 必须已被 Git 忽略。原数据和模型不修改。
 

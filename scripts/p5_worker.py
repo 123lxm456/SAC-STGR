@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -12,7 +13,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
 from algos.p5_experiment import seed_all, write_json, fit_offline, load_corpus, balanced_update, corpus_fingerprint, make_directory
-from algos.p5_models import create_p5_predictor
+from algos.ablation_models import worker_predictor
+from algos.experiment_scope import ABLATION_PROFILE
 from algos.online_risk import OnlineRiskRuntime
 from algos.horizon_risk import HorizonRiskBuffer
 from algos.p4_data import sha_file
@@ -49,9 +51,9 @@ def train(protocol, scene, variant, seed, output, device, tensorboard_root=None)
 def _train(protocol, scene, variant, seed, output, device, tensorboard_root, progress):
     started = time.monotonic()
     seed_all(seed)
-    predictor = create_p5_predictor(variant, protocol_version=protocol.get('version')).to(device)
+    predictor = worker_predictor(variant, protocol).to(device)
     hp = protocol['online']
-    joint = protocol.get('profile') == 'm1-fcfs-ppo-200-v1'
+    joint = protocol.get('profile') in ('m1-fcfs-ppo-200-v1', ABLATION_PROFILE)
     optimized = joint or protocol.get('implementation_revision') == RISK_REVISION
     original = protocol.get('version') == 'original-v1'
     modern = protocol.get('version') in ('main-v3', 'original-v1')
@@ -130,7 +132,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 actions = dict(zip(state, normalized * env.max_acc))
                 normalized = dict(zip(state, normalized))
                 scores = runtime.score(env, state, actions) if runtime is not None else {key: 0.0 for key in state}
-                if modern:
+                if modern and collector is not None:
                     weight = risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates'])
                     if variant != 's0':
                         risk_score_sum += sum(scores.values())
@@ -189,14 +191,14 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                             risk_updates=risk_updates, risk_prevalence=collector.prevalence if collector is not None else None,
                             risk_weight=risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates']),
                             risk_loss=risk_loss, losses=losses)
-                        if optimized:
+                        if optimized and collector is not None:
                             row.update(risk_training_mode=RISK_MODE,
                                 risk_update_status=risk_status,
                                 risk_batch_diagnostics=risk_diagnostics,
                                 risk_reward_input_mean=score_mean,
                                 reward_risk_weight=weight if collector is not None else None,
                                 reward_risk_model_updates=reward_risk_updates if collector is not None else None)
-                        if joint:
+                        if joint and collector is not None:
                             row['risk_prequential'] = collector.diagnostics()
                         telemetry.write(json.dumps(row) + '\n')
                         telemetry.flush()
@@ -266,7 +268,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                       risk_score_fraction_above_half=(risk_score_high / risk_score_count if risk_score_count else None),
                       risk_positive_prior_floor=hp.get('risk_positive_prior_floor', 0.0),
                       online_hyperparameters=hp)
-        if optimized:
+        if optimized and collector is not None:
             report.pop('risk_positive_prior_floor', None)
             report.update(risk_training_mode=RISK_MODE,
                 risk_score_interpretation='50:50 discriminative score, not a natural collision probability',
@@ -274,11 +276,11 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 risk_sampling=collector.sampling_status(128) if collector is not None else None,
                 risk_random_stream='private Python sampler; isolated per-update torch seed')
         report['storage_configuration'] = storage
-        if joint:
+        if joint and collector is not None:
             report.update(risk_reward_mapping='gate * max(0, prior_corrected_score - smoothed_prior); coefficient -3',
                           risk_score_interpretation='balanced score; prior correction assumes stable class-conditionals',
                           risk_prequential=collector.diagnostics())
-        report['effective_journal_storage'] = dict(risk='xz' if compression else None, rewards='gzip')
+        report['effective_journal_storage'] = dict(risk='xz' if compression and collector is not None else None, rewards='gzip')
         if tensorboard_dir is not None:
             report['tensorboard_logdir'] = str(tensorboard_dir.resolve())
     if protocol.get('metric_schema'):
@@ -286,6 +288,9 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
         report.update(metric_schema=protocol['metric_schema'],
                       implementation_revision=protocol['implementation_revision'],
                       protocol_sha256=protocol_hash(protocol))
+    if protocol.get('profile') == ABLATION_PROFILE:
+        report.update(experiment_name=protocol['experiment_name'],
+                      predictor_architecture=protocol['predictor_architecture'])
     write_json(output / 'result.json', report)
 
 
@@ -315,7 +320,10 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
             raise ValueError('Frozen model changed after training: ' + path.name)
     actor = Actor(98, 1, (256, 256)).to(device).eval()
     actor.load_state_dict(torch.load(str(actor_path), map_location=device))
-    predictor = create_p5_predictor(variant, protocol_version=protocol.get('version')).to(device).eval()
+    predictor = worker_predictor(variant, protocol).to(device).eval()
+    if protocol.get('profile') == ABLATION_PROFILE and (
+            trained.get('seed') != seed or trained.get('network_config') != predictor.network_config):
+        raise ValueError('Ablation seed or network differs from the training checkpoint')
     if (risk_path, 'risk_sha256') in checkpoints:
         predictor.load_state_dict(torch.load(str(risk_path), map_location=device))
     # The reference test_sac.py disables the safety predictor and evaluates the
@@ -383,6 +391,9 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
         report.update(metric_schema=protocol['metric_schema'],
                       implementation_revision=protocol['implementation_revision'],
                       protocol_sha256=protocol_hash(protocol))
+    if protocol.get('profile') == ABLATION_PROFILE:
+        report.update(experiment_name=protocol['experiment_name'],
+                      predictor_architecture=protocol['predictor_architecture'])
     write_json(output / 'result.json', report)
 
 
@@ -440,6 +451,9 @@ def main():
             raise ValueError('Common corpus changed during fitting')
         return
     make_directory(args.output, new=True)
+    if protocol.get('profile') == ABLATION_PROFILE:
+        # SUMO writes a relative "sumolog". All planned paths are absolute.
+        os.chdir(str(args.output))
     if args.mode == 'train':
         train(protocol, plan['scenarios']['train'], args.variant, args.seed, args.output, args.device,
               tensorboard_root=args.tensorboard_root)
