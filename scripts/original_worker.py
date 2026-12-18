@@ -200,7 +200,7 @@ def evaluate_system(protocol, scene, variant, seed, model_dir, output, device):
         controller = FCFSController(scene['network'])
     else:
         raise ValueError('Unknown common system reference: ' + variant)
-    horizon = protocol['evaluation']['simulation_steps']
+    horizon = scene.get('evaluation_steps', protocol['evaluation']['simulation_steps'])
     compression = protocol.get('storage', {}).get('journal_compression', 'gzip')
     observer = PhysicalObserver(output / 'physical.jsonl', compression=compression)
     calls = 0

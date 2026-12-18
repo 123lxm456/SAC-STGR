@@ -1,4 +1,8 @@
-# SAC-STGR：M1 / FCFS / PPO 新一轮实验
+# SAC-STGR 跨交通需求泛化测试
+
+当前使用 [七方案冻结测试协议与命令](plan/flow-tests.md)。仅运行 `scripts/run_flow_tests.py`，每个方案在三个场景、三个种子下各测试 2,000 个仿真步。以下为历史训练说明，其中旧测试和恢复命令不适用于本轮。
+
+## 历史 M1 / FCFS / PPO 实验
 
 M1、FCFS、PPO 的入口为 `scripts/run_fresh_experiments.py`，正本为 `plan/fresh_experiments.json`，算法版本 `joint-progress-20261208`。后续 w/o risk predictor、w/o spatial interaction、w/o biased attention 使用 [三项消融协议和独立运行命令](plan/experiment-protocol.md)，入口为 `scripts/ablation.sh`。
 

@@ -1,4 +1,6 @@
-# 当前实验说明
+# 原消融训练协议
+
+当前测试使用 [三档交通需求冻结测试协议](flow-tests.md)。以下命令仅供追溯历史训练。
 
 M1、FCFS、PPO 和 Wang 已完成。三项消融以 `experiments/joint-20261208T141950408833973` 的 M1 为参照，由 [fresh_experiments.json](fresh_experiments.json) 派生单方案任务。运行前核对已完成 M1 的协议摘要、场景输入及路线，保留原有结果。旧版 300 轮和 1500 步入口不适用。
 

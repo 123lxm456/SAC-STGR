@@ -243,7 +243,7 @@ class MixedAdapter:
             try:
                 bridge = create_environment(scene, seed, observer, self.spec['execution'])
                 states = bridge.reset()
-                horizon = protocol['evaluation']['simulation_steps']
+                horizon = scene.get('evaluation_steps', protocol['evaluation']['simulation_steps'])
                 if bridge.env.env_step > horizon:
                     raise RuntimeError('Reset exceeded fixed physical evaluation horizon')
                 while bridge.env.env_step < horizon:
@@ -280,7 +280,7 @@ class MixedAdapter:
                     log_episode(writer, cumulative.summary(), cumulative.steps)
         finally:
             writer.close()
-        result = dict(metadata(protocol), completed=True, evaluation_seed=seed, density='nominal',
+        result = dict(metadata(protocol), completed=True, evaluation_seed=seed, density=scene.get('density', 'nominal'),
                       scenario_id=scene['scenario_id'], checkpoint_sha256=before,
                       policy_updates=0, sac_updates=0, ppo_updates=0, risk_updates=0,
                       metrics=metrics, requested_batches=calls, shield_overrides=overrides,

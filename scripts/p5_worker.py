@@ -334,7 +334,7 @@ def evaluate(protocol, scene, variant, seed, model_dir, output, device):
     observer = PhysicalObserver(output / 'physical.jsonl', compression=compression)
     env = None
     reward_log = None
-    horizon = protocol['evaluation']['simulation_steps']
+    horizon = scene.get('evaluation_steps', protocol['evaluation']['simulation_steps'])
     try:
         reward_log = RewardRecorder(output / 'rewards.jsonl', compression='gzip')
         config = env_config(scene, seed, predictor, observer=observer, horizon=horizon)
