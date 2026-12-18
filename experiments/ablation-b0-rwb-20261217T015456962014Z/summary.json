@@ -1,0 +1,109 @@
+{
+  "completed": true,
+  "methods": {
+    "b0": {
+      "reference_cr_percent": {
+        "values": [
+          0.29991431019708653,
+          0.5596190663197683,
+          0.21505376344086022
+        ],
+        "n": 3,
+        "mean": 0.3581957133192384,
+        "sample_std": 0.17952396344060448
+      },
+      "aql": {
+        "values": [
+          0.212875,
+          0.1655625,
+          0.17015625
+        ],
+        "n": 3,
+        "mean": 0.18286458333333333,
+        "sample_std": 0.026091080202740428
+      },
+      "awt": {
+        "values": [
+          3.668851562500002,
+          4.7815182291666645,
+          2.7320864583333315
+        ],
+        "n": 3,
+        "mean": 3.727485416666666,
+        "sample_std": 1.0259732415936056
+      },
+      "mean_speed": {
+        "values": [
+          8.291987991001843,
+          7.920143799919571,
+          8.575305934050492
+        ],
+        "n": 3,
+        "mean": 8.262479241657303,
+        "sample_std": 0.3285763689245699
+      },
+      "arrived": {
+        "values": [
+          833,
+          838,
+          877
+        ],
+        "n": 3,
+        "mean": 849.3333333333334,
+        "sample_std": 24.090108620206205
+      },
+      "collision_pair_events": {
+        "values": [
+          67,
+          138,
+          41
+        ],
+        "n": 3,
+        "mean": 82,
+        "sample_std": 50.20956084253277
+      },
+      "collision_events_per_1000_departed": {
+        "values": [
+          45.57823129251701,
+          93.75,
+          27.87219578518015
+        ],
+        "n": 3,
+        "mean": 55.73347569256572,
+        "sample_std": 34.0927853608366
+      },
+      "evaluation_reward_sum": {
+        "values": [
+          -15670.395842456266,
+          -14255.612864158938,
+          -10647.532994027579
+        ],
+        "n": 3,
+        "mean": -13524.51390021426,
+        "sample_std": 2590.012947813586
+      },
+      "evaluation_reward_mean": {
+        "values": [
+          -0.728923427409818,
+          -0.7129945415704181,
+          -0.6365857344270943
+        ],
+        "n": 3,
+        "mean": -0.6928345678024435,
+        "sample_std": 0.04935970819491341
+      }
+    }
+  },
+  "experiment_name": "w/o spatial interaction",
+  "predictor_architecture": "sac-rwb-adapted-v1",
+  "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+  "reward_version": "physical-progress-v4",
+  "metric_schema": "reference-cr-v1",
+  "implementation_revision": "joint-progress-20261208",
+  "paired_seeds": [
+    11,
+    23,
+    37
+  ],
+  "interpretation": "Three seeds; sample SD ddof=1; same physical-progress-v4 evaluation reward with zero learned risk; descriptive, no superiority claim"
+}

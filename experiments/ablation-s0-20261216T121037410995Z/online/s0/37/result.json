@@ -1,0 +1,75 @@
+{
+  "completed": true,
+  "variant": "s0",
+  "seed": 37,
+  "decision_steps": 200000,
+  "rewards": {
+    "reward_sum": -45516.330695295714,
+    "reward_count": 741948,
+    "reward_mean": -0.06134706299537934,
+    "reward_decisions": 200000,
+    "efficiency_reward_sum": -45286.33069529576,
+    "efficiency_reward_count": 741948,
+    "efficiency_reward_mean": -0.061037068224856404,
+    "risk_reward_sum": 0.0,
+    "risk_reward_count": 741948,
+    "risk_reward_mean": 0.0,
+    "collision_reward_sum": -230.0,
+    "collision_reward_count": 741948,
+    "collision_reward_mean": -0.0003099947705230016
+  },
+  "sac_updates": 19801,
+  "risk_updates": 0,
+  "risk_update_attempts": 0,
+  "safe_pool": 0,
+  "collision_pool": 0,
+  "initial_actor_sha256": "b326f22946fa049fcbd637f75f3794cd55f38e2f1f41d40cc35fd66098ed624e",
+  "actor_sha256": "4336fc4632c8a465e580a65905af687a1d5036147eedba8eae624a5a8fd0ea60",
+  "risk_sha256": null,
+  "risk_supervision": null,
+  "inference": {
+    "calls": 0
+  },
+  "risk_parameter_count": 0,
+  "policy_parameter_count": 91650,
+  "critic_parameter_count": 183298,
+  "training_seconds": 8360.823132683989,
+  "network_config": {
+    "p5_variant": "s0"
+  },
+  "initialized_from_scratch": true,
+  "protocol_version": "original-v1",
+  "reward_version": "physical-progress-v4",
+  "final_risk_weight": 0.0,
+  "natural_window_size": 0,
+  "natural_prevalence": null,
+  "risk_score_mean": null,
+  "risk_score_fraction_above_half": null,
+  "risk_positive_prior_floor": 0.0,
+  "online_hyperparameters": {
+    "decision_steps": 200000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 3e-05,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500,
+    "episodes": 200,
+    "sac_updates_per_trigger": 1
+  },
+  "storage_configuration": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "effective_journal_storage": {
+    "risk": null,
+    "rewards": "gzip"
+  },
+  "tensorboard_logdir": "/home/lab2439/Work/LXM/SAC-STGR/tensorboard_logs/fresh/ablation-s0-20261216T121037410995Z/s0-37",
+  "metric_schema": "reference-cr-v1",
+  "implementation_revision": "joint-progress-20261208",
+  "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+  "experiment_name": "w/o risk predictor",
+  "predictor_architecture": "none"
+}
