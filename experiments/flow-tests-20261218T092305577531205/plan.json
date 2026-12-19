@@ -1,0 +1,823 @@
+{
+  "scenes": {
+    "flow-0": {
+      "split": "test",
+      "seed": 300,
+      "scenario_id": "2f8694d1fc9fbe49d6d0fde1de4d9da1cd1c000566c3c0436ee4f7a3d684b068",
+      "route_hashes": [
+        "10bd9626b17836b8ac535659682a061eedad9d442c46b9ec6944f6f51d3f148f",
+        "1cc0ce4f305efbd740f5c474d2d556901704f5007a972fad28e9f80777a9953d",
+        "2485e95d87e62953aa15686a88443fc161197ba8fa529198693190ed8056fac1",
+        "3243f086455309b2266c57965317e87cf477113ddc216d681988c56daa5101df",
+        "403569697c771d57e876632b7788d662282a5640307e49b7190933158beeba3a",
+        "45cbd301ab22ade177ab953a09e449f0cc2bb8d969a2371ca797a11cf8528273",
+        "583107f806e6d16b12464a69e8efc28e93c8188cf3d29282672f0fbdd332a10f",
+        "5f6f46ff1b246109991876535dbdbc50c93e91cc746ae075efb32fc0465c4663",
+        "608d815e58c993882a1b6c7c135ae4e8c5e58284067d26970c0cfd16cd1b5a3b",
+        "688a2de4b903ac1b15c10a3f4a808da0c27582598061e5e8272150197c155b59",
+        "6a24f9bd6f50b7a695556c707abf1bba69dcd8e73dd49c966470194445c53c24",
+        "885d0626b8b732d6a2ffaf61134f2412a9d2febe20a27ac0edc5bf3fbb450560",
+        "a48b61bf1363b4dcb17c5b9f09241be029e3a39ccc72d3d6483c3ce8e6e8b3ee",
+        "afc5ee9847568c112d7e5e8bb020eee1f0a2630ce0fde2c203c331152431f23a",
+        "bf57e069675d502e3121ffa86c92c2137eb872eafcdc75f4a4508385e5b2983a",
+        "c0ce526a89fdf5e474e553fa24bd47dc35fc549cc2b7aa2b7ec0efcef54dc8f9",
+        "c15b18b41d00daeb77191390a9d5ccaddfb34bb6b3415ed1f1f3b2574eef7832",
+        "c46c1d11504d0a08b1c29129ce3e25e09be7f0216957dc37ba29f68fe8a8e05a",
+        "fbe2165db8539d5b46cef99469c2853ad4acccefe9189057b7ad3d7c13aba95c"
+      ],
+      "demand_elements": 11237,
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/flow-tests-20261218T092305577531205/scenarios/flow-0/osm.sumocfg",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "density": "flow-0",
+      "density_multiplier": 1.0,
+      "density_scope": "periodic and explicit demand",
+      "scheduled": {
+        "explicit": 5921,
+        "periodic": 112,
+        "total": 6033
+      },
+      "evaluation_steps": 2000
+    },
+    "flow-1": {
+      "split": "test",
+      "seed": 300,
+      "scenario_id": "d118e86a7f1ee20ad0b52dcf523f0fc1a9adc5a46f11112e6180d9eaf4c7590e",
+      "route_hashes": [
+        "10bd9626b17836b8ac535659682a061eedad9d442c46b9ec6944f6f51d3f148f",
+        "1cc0ce4f305efbd740f5c474d2d556901704f5007a972fad28e9f80777a9953d",
+        "2485e95d87e62953aa15686a88443fc161197ba8fa529198693190ed8056fac1",
+        "3243f086455309b2266c57965317e87cf477113ddc216d681988c56daa5101df",
+        "403569697c771d57e876632b7788d662282a5640307e49b7190933158beeba3a",
+        "45cbd301ab22ade177ab953a09e449f0cc2bb8d969a2371ca797a11cf8528273",
+        "583107f806e6d16b12464a69e8efc28e93c8188cf3d29282672f0fbdd332a10f",
+        "5f6f46ff1b246109991876535dbdbc50c93e91cc746ae075efb32fc0465c4663",
+        "608d815e58c993882a1b6c7c135ae4e8c5e58284067d26970c0cfd16cd1b5a3b",
+        "688a2de4b903ac1b15c10a3f4a808da0c27582598061e5e8272150197c155b59",
+        "6a24f9bd6f50b7a695556c707abf1bba69dcd8e73dd49c966470194445c53c24",
+        "885d0626b8b732d6a2ffaf61134f2412a9d2febe20a27ac0edc5bf3fbb450560",
+        "a48b61bf1363b4dcb17c5b9f09241be029e3a39ccc72d3d6483c3ce8e6e8b3ee",
+        "afc5ee9847568c112d7e5e8bb020eee1f0a2630ce0fde2c203c331152431f23a",
+        "bf57e069675d502e3121ffa86c92c2137eb872eafcdc75f4a4508385e5b2983a",
+        "c0ce526a89fdf5e474e553fa24bd47dc35fc549cc2b7aa2b7ec0efcef54dc8f9",
+        "c15b18b41d00daeb77191390a9d5ccaddfb34bb6b3415ed1f1f3b2574eef7832",
+        "c46c1d11504d0a08b1c29129ce3e25e09be7f0216957dc37ba29f68fe8a8e05a",
+        "fbe2165db8539d5b46cef99469c2853ad4acccefe9189057b7ad3d7c13aba95c"
+      ],
+      "demand_elements": 8434,
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/flow-tests-20261218T092305577531205/scenarios/flow-1/osm.sumocfg",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "density": "flow-1",
+      "density_multiplier": 0.75,
+      "density_scope": "periodic and explicit demand",
+      "scheduled": {
+        "explicit": 4446,
+        "periodic": 84,
+        "total": 4530
+      },
+      "evaluation_steps": 2000
+    },
+    "flow-2": {
+      "split": "test",
+      "seed": 300,
+      "scenario_id": "b393143234f26659f7e4f70b4d86c754b9d1de25a7dd05514696cdeb9e10549f",
+      "route_hashes": [
+        "10bd9626b17836b8ac535659682a061eedad9d442c46b9ec6944f6f51d3f148f",
+        "1cc0ce4f305efbd740f5c474d2d556901704f5007a972fad28e9f80777a9953d",
+        "2485e95d87e62953aa15686a88443fc161197ba8fa529198693190ed8056fac1",
+        "3243f086455309b2266c57965317e87cf477113ddc216d681988c56daa5101df",
+        "403569697c771d57e876632b7788d662282a5640307e49b7190933158beeba3a",
+        "45cbd301ab22ade177ab953a09e449f0cc2bb8d969a2371ca797a11cf8528273",
+        "583107f806e6d16b12464a69e8efc28e93c8188cf3d29282672f0fbdd332a10f",
+        "5f6f46ff1b246109991876535dbdbc50c93e91cc746ae075efb32fc0465c4663",
+        "608d815e58c993882a1b6c7c135ae4e8c5e58284067d26970c0cfd16cd1b5a3b",
+        "688a2de4b903ac1b15c10a3f4a808da0c27582598061e5e8272150197c155b59",
+        "6a24f9bd6f50b7a695556c707abf1bba69dcd8e73dd49c966470194445c53c24",
+        "885d0626b8b732d6a2ffaf61134f2412a9d2febe20a27ac0edc5bf3fbb450560",
+        "a48b61bf1363b4dcb17c5b9f09241be029e3a39ccc72d3d6483c3ce8e6e8b3ee",
+        "afc5ee9847568c112d7e5e8bb020eee1f0a2630ce0fde2c203c331152431f23a",
+        "bf57e069675d502e3121ffa86c92c2137eb872eafcdc75f4a4508385e5b2983a",
+        "c0ce526a89fdf5e474e553fa24bd47dc35fc549cc2b7aa2b7ec0efcef54dc8f9",
+        "c15b18b41d00daeb77191390a9d5ccaddfb34bb6b3415ed1f1f3b2574eef7832",
+        "c46c1d11504d0a08b1c29129ce3e25e09be7f0216957dc37ba29f68fe8a8e05a",
+        "fbe2165db8539d5b46cef99469c2853ad4acccefe9189057b7ad3d7c13aba95c"
+      ],
+      "demand_elements": 14040,
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/flow-tests-20261218T092305577531205/scenarios/flow-2/osm.sumocfg",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "density": "flow-2",
+      "density_multiplier": 1.25,
+      "density_scope": "periodic and explicit demand",
+      "scheduled": {
+        "explicit": 7398,
+        "periodic": 140,
+        "total": 7538
+      },
+      "evaluation_steps": 2000
+    }
+  },
+  "jobs": [
+    {
+      "method": "m1",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "fde16df72bea8dc358fa97cc0f212a58069358b6389d16814524eec28ba46ebe",
+        "risk.pth": "e69845823bd340fb7a9960ec6b51bf9b207a4c3728b8ec49271c088407d02f77"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/11",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-0/11"
+    },
+    {
+      "method": "m1",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "fde16df72bea8dc358fa97cc0f212a58069358b6389d16814524eec28ba46ebe",
+        "risk.pth": "e69845823bd340fb7a9960ec6b51bf9b207a4c3728b8ec49271c088407d02f77"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/11",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-1/11"
+    },
+    {
+      "method": "m1",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "fde16df72bea8dc358fa97cc0f212a58069358b6389d16814524eec28ba46ebe",
+        "risk.pth": "e69845823bd340fb7a9960ec6b51bf9b207a4c3728b8ec49271c088407d02f77"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/11",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-2/11"
+    },
+    {
+      "method": "m1",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "34b991339b651dfac82475badcb9ccb988019e94355f48206a26e3b32c3ce381",
+        "risk.pth": "58706525563bab0f7a9abaf7a673148870a2fae9b36e39d0f8ae45929fa83267"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/23",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-0/23"
+    },
+    {
+      "method": "m1",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "34b991339b651dfac82475badcb9ccb988019e94355f48206a26e3b32c3ce381",
+        "risk.pth": "58706525563bab0f7a9abaf7a673148870a2fae9b36e39d0f8ae45929fa83267"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/23",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-1/23"
+    },
+    {
+      "method": "m1",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "34b991339b651dfac82475badcb9ccb988019e94355f48206a26e3b32c3ce381",
+        "risk.pth": "58706525563bab0f7a9abaf7a673148870a2fae9b36e39d0f8ae45929fa83267"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/23",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-2/23"
+    },
+    {
+      "method": "m1",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "87108fe1ecbe0dac2b9901e19b7a043724edda66aefa852f191520dc6b54dfb2",
+        "risk.pth": "a007e14ee01f1b4d862f75ca5411a3d913e5f6dc0dec1852aba44a7ec55c7c59"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/37",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-0/37"
+    },
+    {
+      "method": "m1",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "87108fe1ecbe0dac2b9901e19b7a043724edda66aefa852f191520dc6b54dfb2",
+        "risk.pth": "a007e14ee01f1b4d862f75ca5411a3d913e5f6dc0dec1852aba44a7ec55c7c59"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/37",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-1/37"
+    },
+    {
+      "method": "m1",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "87108fe1ecbe0dac2b9901e19b7a043724edda66aefa852f191520dc6b54dfb2",
+        "risk.pth": "a007e14ee01f1b4d862f75ca5411a3d913e5f6dc0dec1852aba44a7ec55c7c59"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/m1/37",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/m1/flow-2/37"
+    },
+    {
+      "method": "ppo",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "f3313e3fc1159134c29eb759f7dd5daf127570ea6efdaed9cd6c29fb9e37dd38"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/11",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-0/11"
+    },
+    {
+      "method": "ppo",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "f3313e3fc1159134c29eb759f7dd5daf127570ea6efdaed9cd6c29fb9e37dd38"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/11",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-1/11"
+    },
+    {
+      "method": "ppo",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "f3313e3fc1159134c29eb759f7dd5daf127570ea6efdaed9cd6c29fb9e37dd38"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/11",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-2/11"
+    },
+    {
+      "method": "ppo",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "3786c4968928d59c37d18cc02a4b3500d752732942b68646e6383cbbed4b9a6e"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/23",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-0/23"
+    },
+    {
+      "method": "ppo",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "3786c4968928d59c37d18cc02a4b3500d752732942b68646e6383cbbed4b9a6e"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/23",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-1/23"
+    },
+    {
+      "method": "ppo",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "3786c4968928d59c37d18cc02a4b3500d752732942b68646e6383cbbed4b9a6e"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/23",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-2/23"
+    },
+    {
+      "method": "ppo",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "564a9dbfba342a3e53516c49c1f734c3a08c3f33bbfea1048ba1e643d4b20a45"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/37",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-0/37"
+    },
+    {
+      "method": "ppo",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "564a9dbfba342a3e53516c49c1f734c3a08c3f33bbfea1048ba1e643d4b20a45"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/37",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-1/37"
+    },
+    {
+      "method": "ppo",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "564a9dbfba342a3e53516c49c1f734c3a08c3f33bbfea1048ba1e643d4b20a45"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/joint-20261208T141950408833973/online/ppo/37",
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/ppo/flow-2/37"
+    },
+    {
+      "method": "fcfs",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-0/11"
+    },
+    {
+      "method": "fcfs",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-1/11"
+    },
+    {
+      "method": "fcfs",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-2/11"
+    },
+    {
+      "method": "fcfs",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-0/23"
+    },
+    {
+      "method": "fcfs",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-1/23"
+    },
+    {
+      "method": "fcfs",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-2/23"
+    },
+    {
+      "method": "fcfs",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-0/37"
+    },
+    {
+      "method": "fcfs",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-1/37"
+    },
+    {
+      "method": "fcfs",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {},
+      "model_dir": null,
+      "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763",
+      "output": "closed-loop/fcfs/flow-2/37"
+    },
+    {
+      "method": "mixed",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {
+        "checkpoint.pkl": "51e70d838b5daf52a34ffe54727d4d1785f7554124bbc68a5eab64f4442764ab"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/11",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-0/11"
+    },
+    {
+      "method": "mixed",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {
+        "checkpoint.pkl": "51e70d838b5daf52a34ffe54727d4d1785f7554124bbc68a5eab64f4442764ab"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/11",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-1/11"
+    },
+    {
+      "method": "mixed",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {
+        "checkpoint.pkl": "51e70d838b5daf52a34ffe54727d4d1785f7554124bbc68a5eab64f4442764ab"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/11",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-2/11"
+    },
+    {
+      "method": "mixed",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {
+        "checkpoint.pkl": "feedb7515520b7656bf7439e2fbaf160dca5fc95ee3ee08d4a0ae1b5433858d8"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/23",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-0/23"
+    },
+    {
+      "method": "mixed",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {
+        "checkpoint.pkl": "feedb7515520b7656bf7439e2fbaf160dca5fc95ee3ee08d4a0ae1b5433858d8"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/23",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-1/23"
+    },
+    {
+      "method": "mixed",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {
+        "checkpoint.pkl": "feedb7515520b7656bf7439e2fbaf160dca5fc95ee3ee08d4a0ae1b5433858d8"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/23",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-2/23"
+    },
+    {
+      "method": "mixed",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {
+        "checkpoint.pkl": "be449ad41b06286d91a5084ad8652123328aa30a44d0da128241c60237dca27f"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/37",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-0/37"
+    },
+    {
+      "method": "mixed",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {
+        "checkpoint.pkl": "be449ad41b06286d91a5084ad8652123328aa30a44d0da128241c60237dca27f"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/37",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-1/37"
+    },
+    {
+      "method": "mixed",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {
+        "checkpoint.pkl": "be449ad41b06286d91a5084ad8652123328aa30a44d0da128241c60237dca27f"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/online/mixed/37",
+      "protocol_sha256": "2b9b998211e3ace18e0c0c77db218a9b16622325ccdb8f87b4d7423b41c91314",
+      "output": "closed-loop/mixed/flow-2/37"
+    },
+    {
+      "method": "s0",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "1b9a8f716797cae19eaf1e220f9cc18256caf435672a6d345a4e6b963ef08a65"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/11",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-0/11"
+    },
+    {
+      "method": "s0",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "1b9a8f716797cae19eaf1e220f9cc18256caf435672a6d345a4e6b963ef08a65"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/11",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-1/11"
+    },
+    {
+      "method": "s0",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "1b9a8f716797cae19eaf1e220f9cc18256caf435672a6d345a4e6b963ef08a65"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/11",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-2/11"
+    },
+    {
+      "method": "s0",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "ab4305112bb6a634a69d446e23f73fbf8ac475acd1be6db82dda6fabd6e23690"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/23",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-0/23"
+    },
+    {
+      "method": "s0",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "ab4305112bb6a634a69d446e23f73fbf8ac475acd1be6db82dda6fabd6e23690"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/23",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-1/23"
+    },
+    {
+      "method": "s0",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "ab4305112bb6a634a69d446e23f73fbf8ac475acd1be6db82dda6fabd6e23690"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/23",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-2/23"
+    },
+    {
+      "method": "s0",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "4336fc4632c8a465e580a65905af687a1d5036147eedba8eae624a5a8fd0ea60"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/37",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-0/37"
+    },
+    {
+      "method": "s0",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "4336fc4632c8a465e580a65905af687a1d5036147eedba8eae624a5a8fd0ea60"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/37",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-1/37"
+    },
+    {
+      "method": "s0",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "4336fc4632c8a465e580a65905af687a1d5036147eedba8eae624a5a8fd0ea60"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-s0-20261216T121037410995Z/online/s0/37",
+      "protocol_sha256": "7d3a6a4a54309f4621dfb627127a882fa6ca5d5bbbe9e13ca1d27871740c91e9",
+      "output": "closed-loop/s0/flow-2/37"
+    },
+    {
+      "method": "b0",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "4e98ddd8e16f7c0dc61a8d06ec555871091b21982e376419bcabc0d8eed1c7f5",
+        "risk.pth": "8f264283c1c8cd0f4fa0f57411429deade8961c9f9ad8908e2bb05e3c8cc7c07"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/11",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-0/11"
+    },
+    {
+      "method": "b0",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "4e98ddd8e16f7c0dc61a8d06ec555871091b21982e376419bcabc0d8eed1c7f5",
+        "risk.pth": "8f264283c1c8cd0f4fa0f57411429deade8961c9f9ad8908e2bb05e3c8cc7c07"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/11",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-1/11"
+    },
+    {
+      "method": "b0",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "4e98ddd8e16f7c0dc61a8d06ec555871091b21982e376419bcabc0d8eed1c7f5",
+        "risk.pth": "8f264283c1c8cd0f4fa0f57411429deade8961c9f9ad8908e2bb05e3c8cc7c07"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/11",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-2/11"
+    },
+    {
+      "method": "b0",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "00ed14aa6ee3e83b01b2484e4c38c38762d4daaad15ae47d6629020fb4618dac",
+        "risk.pth": "6e2d00491db37514221e21390f64a62cfaff4e36179ad9aee97c940ef8d3b562"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/23",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-0/23"
+    },
+    {
+      "method": "b0",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "00ed14aa6ee3e83b01b2484e4c38c38762d4daaad15ae47d6629020fb4618dac",
+        "risk.pth": "6e2d00491db37514221e21390f64a62cfaff4e36179ad9aee97c940ef8d3b562"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/23",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-1/23"
+    },
+    {
+      "method": "b0",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "00ed14aa6ee3e83b01b2484e4c38c38762d4daaad15ae47d6629020fb4618dac",
+        "risk.pth": "6e2d00491db37514221e21390f64a62cfaff4e36179ad9aee97c940ef8d3b562"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/23",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-2/23"
+    },
+    {
+      "method": "b0",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "7298c96f4283b5c2e7f659c3ba65c7dfd500f25ce1c3865aadc06850a433155f",
+        "risk.pth": "63ef839bf0d21b77e456cd4b3844d723d72a168f1ed13fbdc05353e0282c2c55"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/37",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-0/37"
+    },
+    {
+      "method": "b0",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "7298c96f4283b5c2e7f659c3ba65c7dfd500f25ce1c3865aadc06850a433155f",
+        "risk.pth": "63ef839bf0d21b77e456cd4b3844d723d72a168f1ed13fbdc05353e0282c2c55"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/37",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-1/37"
+    },
+    {
+      "method": "b0",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "7298c96f4283b5c2e7f659c3ba65c7dfd500f25ce1c3865aadc06850a433155f",
+        "risk.pth": "63ef839bf0d21b77e456cd4b3844d723d72a168f1ed13fbdc05353e0282c2c55"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-b0-rwb-20261217T015456962014Z/online/b0/37",
+      "protocol_sha256": "ec4dbe42e81bac04fb4a7f830446b4c948a9d798027c5303780299c2633c2e34",
+      "output": "closed-loop/b0/flow-2/37"
+    },
+    {
+      "method": "a_b",
+      "seed": 11,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "9ba21b1ce93c2c649c5271411288c13f885247ae4a45d37e302b91680b206c8d",
+        "risk.pth": "c00c41bd593e594b3f36b5e3ba02d4e1f1183b4255d3ceee370d95bee1773e65"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/11",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-0/11"
+    },
+    {
+      "method": "a_b",
+      "seed": 11,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "9ba21b1ce93c2c649c5271411288c13f885247ae4a45d37e302b91680b206c8d",
+        "risk.pth": "c00c41bd593e594b3f36b5e3ba02d4e1f1183b4255d3ceee370d95bee1773e65"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/11",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-1/11"
+    },
+    {
+      "method": "a_b",
+      "seed": 11,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "9ba21b1ce93c2c649c5271411288c13f885247ae4a45d37e302b91680b206c8d",
+        "risk.pth": "c00c41bd593e594b3f36b5e3ba02d4e1f1183b4255d3ceee370d95bee1773e65"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/11",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-2/11"
+    },
+    {
+      "method": "a_b",
+      "seed": 23,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "a9133bd50371e2701b1e2aa28f39bd5e18f5265bdae7aae3ce4cab9e6429151c",
+        "risk.pth": "da8faf1878590bced112bc3a8f085b639e1e984b79c821cad1e594fef213f97d"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/23",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-0/23"
+    },
+    {
+      "method": "a_b",
+      "seed": 23,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "a9133bd50371e2701b1e2aa28f39bd5e18f5265bdae7aae3ce4cab9e6429151c",
+        "risk.pth": "da8faf1878590bced112bc3a8f085b639e1e984b79c821cad1e594fef213f97d"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/23",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-1/23"
+    },
+    {
+      "method": "a_b",
+      "seed": 23,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "a9133bd50371e2701b1e2aa28f39bd5e18f5265bdae7aae3ce4cab9e6429151c",
+        "risk.pth": "da8faf1878590bced112bc3a8f085b639e1e984b79c821cad1e594fef213f97d"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/23",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-2/23"
+    },
+    {
+      "method": "a_b",
+      "seed": 37,
+      "flow": "flow-0",
+      "files": {
+        "actor.pth": "e782da5aa523a34a3c489eafe4b74ed2c0852f76a4cf71fbcb9efc516851dbda",
+        "risk.pth": "502052214c441ff13e6b01d30a75fc3ec356339ca650feb0af5d5680ea3e3346"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/37",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-0/37"
+    },
+    {
+      "method": "a_b",
+      "seed": 37,
+      "flow": "flow-1",
+      "files": {
+        "actor.pth": "e782da5aa523a34a3c489eafe4b74ed2c0852f76a4cf71fbcb9efc516851dbda",
+        "risk.pth": "502052214c441ff13e6b01d30a75fc3ec356339ca650feb0af5d5680ea3e3346"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/37",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-1/37"
+    },
+    {
+      "method": "a_b",
+      "seed": 37,
+      "flow": "flow-2",
+      "files": {
+        "actor.pth": "e782da5aa523a34a3c489eafe4b74ed2c0852f76a4cf71fbcb9efc516851dbda",
+        "risk.pth": "502052214c441ff13e6b01d30a75fc3ec356339ca650feb0af5d5680ea3e3346"
+      },
+      "model_dir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/ablation-a_b-20261217T122904084226Z/online/a_b/37",
+      "protocol_sha256": "3e4a05bd7dbed9aee7b258307e9ea49580d7a47b0bf30cfb16cc0a0648997de8",
+      "output": "closed-loop/a_b/flow-2/37"
+    }
+  ],
+  "lane_km": 810.653819999991
+}

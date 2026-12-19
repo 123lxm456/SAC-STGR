@@ -1,0 +1,47 @@
+***Starting server on port 56187 ***
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (572ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+Simulation ended at time: 1.00
+Reason: TraCI issued load command.
+Performance: 
+ Duration: 0.48s
+ TraCI-Duration: 0.47s
+ Real time factor: 2.08768
+ UPS: 0.000000
+Vehicles: 
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Statistics (avg):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (529ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+Error: Answered with error to command 0xa4: Get Vehicle Variable: unsupported variable 0x33 specified
+Simulation ended at time: 2000.00
+Reason: TraCI requested termination.
+Performance: 
+ Duration: 246.08s
+ TraCI-Duration: 236.74s
+ Real time factor: 8.1275
+ UPS: 5464.060176
+Vehicles: 
+ Inserted: 2615 (Loaded: 6057)
+ Running: 986
+ Waiting: 3407
+Teleports: 1 (Collisions: 1)
+Statistics (avg):
+ RouteLength: 3155.62
+ Speed: 8.38
+ Duration: 408.68
+ WaitingTime: 42.08
+ TimeLoss: 92.62
+ DepartDelay: 77.98
+

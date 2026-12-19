@@ -1,0 +1,1528 @@
+{
+  "m1": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.27394521199505184,
+        "sample_sd": 0.17465202895913215
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.2334375,
+        "sample_sd": 0.009463424141629439
+      },
+      "awt": {
+        "n": 3,
+        "mean": 14.508303819444448,
+        "sample_sd": 2.2672936587466177
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 7.419941102307852,
+        "sample_sd": 0.26492122379728733
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2169,
+        "sample_sd": 38.43175770115127
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2020.6666666666667,
+        "sample_sd": 65.9570567364352
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2931.3333333333335,
+        "sample_sd": 27.53785273643051
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 762.3333333333334,
+        "sample_sd": 65.57692683660414
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 139,
+        "sample_sd": 96.57639463140049
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 47.586250776299295,
+        "sample_sd": 33.301223149181816
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.05450381940777569,
+        "sample_sd": 0.029292405142630592
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6893065238209487,
+        "sample_sd": 0.02031686637108405
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 543.1471666666666,
+        "sample_sd": 7.027868993040047
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.6700112344708037,
+        "sample_sd": 0.008669383674822053
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.1169387425806797,
+        "sample_sd": 0.023936813798450966
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.10768229166666667,
+        "sample_sd": 0.0011354047208851728
+      },
+      "awt": {
+        "n": 3,
+        "mean": 4.339468750000003,
+        "sample_sd": 1.302849826583349
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 8.465588614364094,
+        "sample_sd": 0.09833970354805001
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1819.6666666666667,
+        "sample_sd": 11.930353445448855
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1774.3333333333333,
+        "sample_sd": 10.503967504392486
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2391.3333333333335,
+        "sample_sd": 0.5773502691896257
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 571.6666666666666,
+        "sample_sd": 12.503332889007368
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 41.666666666666664,
+        "sample_sd": 8.082903768654761
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 17.423604496050082,
+        "sample_sd": 3.376668526734291
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.02509013967745079,
+        "sample_sd": 0.0035678377774156673
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7419855767190883,
+        "sample_sd": 0.004545793951848888
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 437.336,
+        "sample_sd": 1.7859056526031867
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.5394855229325939,
+        "sample_sd": 0.0022030435292381455
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.6153643595824874,
+        "sample_sd": 0.22816505794140318
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.330625,
+        "sample_sd": 0.025936539891868768
+      },
+      "awt": {
+        "n": 3,
+        "mean": 27.67958246527776,
+        "sample_sd": 4.659014277711991
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 6.339801151290622,
+        "sample_sd": 0.31717829540215864
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2440,
+        "sample_sd": 53.563046963368315
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2118,
+        "sample_sd": 120.42840196564929
+      },
+      "departed": {
+        "n": 3,
+        "mean": 3403.6666666666665,
+        "sample_sd": 36.96394639825858
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 963.6666666666666,
+        "sample_sd": 90.00740710260091
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 374.6666666666667,
+        "sample_sd": 156.4267666779996
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 110.01564522091131,
+        "sample_sd": 45.46670212094976
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.10749345232149148,
+        "sample_sd": 0.03012499374392242
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6224487997330717,
+        "sample_sd": 0.039180287523162785
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 659.3308333333333,
+        "sample_sd": 14.490799333830173
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.8133321734465405,
+        "sample_sd": 0.017875446924841876
+      }
+    }
+  },
+  "ppo": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.3348055465421572,
+        "sample_sd": 0.12972139221978296
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.23026041666666666,
+        "sample_sd": 0.011623890376029808
+      },
+      "awt": {
+        "n": 3,
+        "mean": 14.876075000000005,
+        "sample_sd": 2.0942571435345956
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 7.358692556495863,
+        "sample_sd": 0.4360704084310554
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2175.3333333333335,
+        "sample_sd": 67.33745861950341
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2026,
+        "sample_sd": 94.69424480928078
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2921.3333333333335,
+        "sample_sd": 19.60442127004348
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 746,
+        "sample_sd": 51.29327441292864
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 178.66666666666666,
+        "sample_sd": 99.0067337777251
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 61.29464750682072,
+        "sample_sd": 34.33642506726332
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.06273330475032338,
+        "sample_sd": 0.022423339048926204
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.693407223881928,
+        "sample_sd": 0.02829640546161362
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 549.5485,
+        "sample_sd": 18.01473166605595
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.6779077411860047,
+        "sample_sd": 0.02222247181424019
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.15923406779616464,
+        "sample_sd": 0.0791127434082486
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.10953645833333334,
+        "sample_sd": 0.008338193569665336
+      },
+      "awt": {
+        "n": 3,
+        "mean": 3.0050763888888894,
+        "sample_sd": 0.7188160084622227
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 8.566825505668437,
+        "sample_sd": 0.08433341586117234
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1823.3333333333333,
+        "sample_sd": 20.305992547357377
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1755,
+        "sample_sd": 46.50806381693394
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2391,
+        "sample_sd": 0.0
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 567.6666666666666,
+        "sample_sd": 20.305992547357377
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 59,
+        "sample_sd": 32.51153641401772
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 24.6758678377248,
+        "sample_sd": 13.597463995825061
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.03331939216506343,
+        "sample_sd": 0.012646568488695501
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7340025094102886,
+        "sample_sd": 0.019451302307375143
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 436.6885,
+        "sample_sd": 4.4263005715834405
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.5386867849460141,
+        "sample_sd": 0.005460161245627022
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.49055810301231606,
+        "sample_sd": 0.29865453842077927
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.32225,
+        "sample_sd": 0.014507196153439681
+      },
+      "awt": {
+        "n": 3,
+        "mean": 26.340398437500006,
+        "sample_sd": 3.8183321817356797
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 6.335817638143513,
+        "sample_sd": 0.29138684604254117
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2456.3333333333335,
+        "sample_sd": 47.60602202803059
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2178.3333333333335,
+        "sample_sd": 191.3774629713053
+      },
+      "departed": {
+        "n": 3,
+        "mean": 3397,
+        "sample_sd": 26.514147167125703
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 940.6666666666666,
+        "sample_sd": 70.43673284113434
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 315.6666666666667,
+        "sample_sd": 224.6693867293302
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 92.92940930481062,
+        "sample_sd": 66.16700974664236
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.09174735142641026,
+        "sample_sd": 0.05114031004155946
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6413358885976901,
+        "sample_sd": 0.057671943065501476
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 662.5938333333334,
+        "sample_sd": 16.804750707265242
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.8173573194700305,
+        "sample_sd": 0.020729872965090566
+      }
+    }
+  },
+  "fcfs": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.004418145874443685,
+        "sample_sd": 9.046933150274076e-05
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.25377083333333333,
+        "sample_sd": 0.048192663302871724
+      },
+      "awt": {
+        "n": 3,
+        "mean": 52.4593026909722,
+        "sample_sd": 10.785125101994817
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 4.463621506467805,
+        "sample_sd": 0.1459649555938626
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1614,
+        "sample_sd": 13.45362404707371
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1612,
+        "sample_sd": 13.45362404707371
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2635.6666666666665,
+        "sample_sd": 34.07834111768548
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 1021.6666666666666,
+        "sample_sd": 44.83674088661366
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 1,
+        "sample_sd": 0.0
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 0.37945262710036765,
+        "sample_sd": 0.0048699928503443506
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.0007589052542007353,
+        "sample_sd": 9.739985700688712e-06
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6117094750269506,
+        "sample_sd": 0.012072092246855433
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 691.0828333333334,
+        "sample_sd": 18.577779101209426
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.8525005573073609,
+        "sample_sd": 0.02291703146629176
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.009330969487729775,
+        "sample_sd": 0.01616171323662291
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.21758854166666666,
+        "sample_sd": 0.02423203432710939
+      },
+      "awt": {
+        "n": 3,
+        "mean": 29.593256423611198,
+        "sample_sd": 6.594553140516376
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 4.660399240813623,
+        "sample_sd": 0.26273613577541355
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1301,
+        "sample_sd": 95.78622030334009
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1297.6666666666667,
+        "sample_sd": 93.40413980832614
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2360.3333333333335,
+        "sample_sd": 33.08070938376826
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 1059.3333333333333,
+        "sample_sd": 65.6835849610337
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 2.3333333333333335,
+        "sample_sd": 3.2145502536643185
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 0.9794279393142903,
+        "sample_sd": 1.3414306017903237
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.0016801490781826495,
+        "sample_sd": 0.002207721017186007
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.5495101664006761,
+        "sample_sd": 0.03284458166928733
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 594.6733333333333,
+        "sample_sd": 12.84215812600569
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.7335724802152168,
+        "sample_sd": 0.015841728995992187
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.0014628865677755348,
+        "sample_sd": 0.002533793861097278
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.28072395833333336,
+        "sample_sd": 0.03895683625688605
+      },
+      "awt": {
+        "n": 3,
+        "mean": 66.94415017361104,
+        "sample_sd": 7.205815140296717
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 4.301269307497866,
+        "sample_sd": 0.08915554133153349
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1705.3333333333333,
+        "sample_sd": 19.553345834749955
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1704.6666666666667,
+        "sample_sd": 20.5993527406405
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2820.6666666666665,
+        "sample_sd": 34.19551627528576
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 1115.3333333333333,
+        "sample_sd": 22.72296928953902
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 0.3333333333333333,
+        "sample_sd": 0.5773502691896258
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 0.11887779362815026,
+        "sample_sd": 0.205902378455644
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.00023775558725630053,
+        "sample_sd": 0.00041180475691128803
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6043632701389566,
+        "sample_sd": 0.005115392758409402
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 774.2149999999999,
+        "sample_sd": 16.934573606973387
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.9550500853743076,
+        "sample_sd": 0.02089001888250346
+      }
+    }
+  },
+  "mixed": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.009064473077587305,
+        "sample_sd": 0.009253596289024425
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.45864583333333336,
+        "sample_sd": 0.041450072132840826
+      },
+      "awt": {
+        "n": 3,
+        "mean": 96.84222873263916,
+        "sample_sd": 30.956206771261453
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 1.8491497892826947,
+        "sample_sd": 0.25681324659443844
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 996.3333333333334,
+        "sample_sd": 66.7108187128095
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 994.3333333333334,
+        "sample_sd": 67.65599258996451
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2761,
+        "sample_sd": 57.29746940310715
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 1764.6666666666667,
+        "sample_sd": 12.055427546683417
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 1.6666666666666667,
+        "sample_sd": 0.5773502691896257
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 0.606545919243743,
+        "sample_sd": 0.21866842982128928
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.0012130918384874862,
+        "sample_sd": 0.00043733685964257845
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.3599038696497167,
+        "sample_sd": 0.01694168789273251
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 916.9583333333333,
+        "sample_sd": 31.888014132794986
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 1.1311342902613393,
+        "sample_sd": 0.03933616711112935
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.011756259104086113,
+        "sample_sd": 0.010702105191513935
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.3768958333333333,
+        "sample_sd": 0.030358793312320727
+      },
+      "awt": {
+        "n": 3,
+        "mean": 70.11713064236123,
+        "sample_sd": 12.625697882592426
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 2.2949738325116265,
+        "sample_sd": 0.05828157103181504
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 832.6666666666666,
+        "sample_sd": 18.77054430040145
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 830.6666666666666,
+        "sample_sd": 17.55942292142123
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2359.3333333333335,
+        "sample_sd": 12.096831541082702
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 1526.6666666666667,
+        "sample_sd": 10.692676621563626
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 2.3333333333333335,
+        "sample_sd": 2.081665999466133
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 0.9875787678617283,
+        "sample_sd": 0.8824035923364629
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.0018336147190214042,
+        "sample_sd": 0.0016033967144616214
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.3520628280758859,
+        "sample_sd": 0.0060942031111442235
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 737.9066666666666,
+        "sample_sd": 6.360824579669945
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.910261135470471,
+        "sample_sd": 0.007846536243633594
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.0077416894494298175,
+        "sample_sd": 0.0067046342916627834
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.4996041666666667,
+        "sample_sd": 0.05054460324621918
+      },
+      "awt": {
+        "n": 3,
+        "mean": 138.82598315972268,
+        "sample_sd": 44.8040987224437
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 1.5280472439738544,
+        "sample_sd": 0.267612723529678
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1079.6666666666667,
+        "sample_sd": 147.12692932748013
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1079,
+        "sample_sd": 147.65161699080713
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2838.3333333333335,
+        "sample_sd": 238.52113812686147
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 1758.6666666666667,
+        "sample_sd": 100.72404545754372
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 0.6666666666666666,
+        "sample_sd": 0.5773502691896257
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 0.2466733090994029,
+        "sample_sd": 0.21372845480418062
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.0004933466181988058,
+        "sample_sd": 0.00042745690960836123
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.37911779871402457,
+        "sample_sd": 0.022368771862215753
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 1031.9383333333333,
+        "sample_sd": 9.88712251281098
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 1.2729704195230274,
+        "sample_sd": 0.012196479272510094
+      }
+    }
+  },
+  "s0": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.2502316194793883,
+        "sample_sd": 0.11366323729611807
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.23224479166666667,
+        "sample_sd": 0.010101853526034626
+      },
+      "awt": {
+        "n": 3,
+        "mean": 11.141575434027782,
+        "sample_sd": 1.6446221185416898
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 7.696598642404368,
+        "sample_sd": 0.03979559999405777
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2201.3333333333335,
+        "sample_sd": 25.540817005987364
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2086.6666666666665,
+        "sample_sd": 41.88476254359494
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2944,
+        "sample_sd": 20.663978319771825
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 742.6666666666666,
+        "sample_sd": 37.64748774265467
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 125,
+        "sample_sd": 71.58212067269312
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 42.46030424902522,
+        "sample_sd": 24.247107904792
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.04823496557539296,
+        "sample_sd": 0.017575904418888674
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7088429165052268,
+        "sample_sd": 0.017297917165160583
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 545.53,
+        "sample_sd": 7.221260606708458
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.6729506313804899,
+        "sample_sd": 0.008907946189297581
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.12883009165524428,
+        "sample_sd": 0.03315031173085128
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.11930208333333334,
+        "sample_sd": 0.0022238241567642753
+      },
+      "awt": {
+        "n": 3,
+        "mean": 3.473946093749998,
+        "sample_sd": 1.2153867603601638
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 8.540603156670967,
+        "sample_sd": 0.07735512705897592
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1833,
+        "sample_sd": 18.35755975068582
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1785.6666666666667,
+        "sample_sd": 15.17673658377628
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2390.6666666666665,
+        "sample_sd": 1.1547005383792515
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 557.6666666666666,
+        "sample_sd": 18.823743871327334
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 44,
+        "sample_sd": 12.529964086141668
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 18.40351147245817,
+        "sample_sd": 5.2332853698213055
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.026629326952230352,
+        "sample_sd": 0.006748747091119266
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7469342251950948,
+        "sample_sd": 0.006633002252687613
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 437.644,
+        "sample_sd": 1.0448603973737474
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.539865463164048,
+        "sample_sd": 0.0012889107182320323
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.610344421696321,
+        "sample_sd": 0.18652566126054376
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.32744791666666667,
+        "sample_sd": 0.01930109602957066
+      },
+      "awt": {
+        "n": 3,
+        "mean": 25.75813645833328,
+        "sample_sd": 2.5390959218435887
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 6.606823697778176,
+        "sample_sd": 0.14257541961225334
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2533,
+        "sample_sd": 35.0
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2170.3333333333335,
+        "sample_sd": 112.09965804289206
+      },
+      "departed": {
+        "n": 3,
+        "mean": 3422,
+        "sample_sd": 57.105166141076936
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 889,
+        "sample_sd": 72.77362159464101
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 412.3333333333333,
+        "sample_sd": 169.34383169555758
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 120.901404487936,
+        "sample_sd": 50.448745078193646
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.11796945215113122,
+        "sample_sd": 0.04284915273938698
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6340547721995013,
+        "sample_sd": 0.024766041429458836
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 659.8335,
+        "sample_sd": 5.346625267400028
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.813952249062377,
+        "sample_sd": 0.006595448186995651
+      }
+    }
+  },
+  "b0": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.4056669153292628,
+        "sample_sd": 0.07190968239295274
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.23521354166666666,
+        "sample_sd": 0.018206741414726238
+      },
+      "awt": {
+        "n": 3,
+        "mean": 14.100650086805565,
+        "sample_sd": 2.415601991784448
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 7.382903211447421,
+        "sample_sd": 0.3324487432878481
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2189.6666666666665,
+        "sample_sd": 36.67878587594378
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1995.6666666666667,
+        "sample_sd": 76.74199198179139
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2924.3333333333335,
+        "sample_sd": 26.350205565295564
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 734.6666666666666,
+        "sample_sd": 44.410959608336924
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 217.33333333333334,
+        "sample_sd": 39.80368492154129
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 74.36413242549133,
+        "sample_sd": 13.983500915022075
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.07970555077167525,
+        "sample_sd": 0.01078953517803033
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6824060490033751,
+        "sample_sd": 0.024314596291779022
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 556.6056666666667,
+        "sample_sd": 18.023563356987214
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.6866132656559527,
+        "sample_sd": 0.022233366342475778
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.17987379887185057,
+        "sample_sd": 0.06720934025868155
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.11309374999999999,
+        "sample_sd": 0.00654922392229606
+      },
+      "awt": {
+        "n": 3,
+        "mean": 4.1609026909722235,
+        "sample_sd": 1.2761613577841313
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 8.482658970656885,
+        "sample_sd": 0.06451695888643177
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1820,
+        "sample_sd": 8.18535277187245
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1757.6666666666667,
+        "sample_sd": 14.571661996262929
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2391.6666666666665,
+        "sample_sd": 1.1547005383792515
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 571.6666666666666,
+        "sample_sd": 8.504900548115382
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 66,
+        "sample_sd": 28.687976575562104
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 27.59966813844157,
+        "sample_sd": 12.004951738555965
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.036101683490738036,
+        "sample_sd": 0.013237915582847613
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7349112195760801,
+        "sample_sd": 0.005770188675322292
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 438.2025,
+        "sample_sd": 1.2041468971849072
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.5405544132266038,
+        "sample_sd": 0.001485402113055994
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.5097813513513929,
+        "sample_sd": 0.26586943672911695
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.33946875,
+        "sample_sd": 0.012027434459912912
+      },
+      "awt": {
+        "n": 3,
+        "mean": 25.395995312499938,
+        "sample_sd": 2.0391899573620615
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 6.490514505616615,
+        "sample_sd": 0.22154328322153588
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2450.6666666666665,
+        "sample_sd": 108.42662649613946
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2148.3333333333335,
+        "sample_sd": 98.90567897412834
+      },
+      "departed": {
+        "n": 3,
+        "mean": 3444.3333333333335,
+        "sample_sd": 26.576932353703526
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 993.6666666666666,
+        "sample_sd": 133.04259969398274
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 333.6666666666667,
+        "sample_sd": 201.34630201057414
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 97.00766291111,
+        "sample_sd": 58.92153104254619
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.09861975372704208,
+        "sample_sd": 0.04671259977225708
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6237733289322017,
+        "sample_sd": 0.029835834360222933
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 672.3261666666666,
+        "sample_sd": 30.739094478096362
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.8293628551169648,
+        "sample_sd": 0.037918891787985055
+      }
+    }
+  },
+  "a_b": {
+    "flow-0": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.30942133858087584,
+        "sample_sd": 0.19813128280280165
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.2269375,
+        "sample_sd": 0.014198311202943301
+      },
+      "awt": {
+        "n": 3,
+        "mean": 12.148687934027782,
+        "sample_sd": 2.9518323997425484
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 7.665088993013743,
+        "sample_sd": 0.41000375524452914
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2211.3333333333335,
+        "sample_sd": 53.7152988759565
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2057,
+        "sample_sd": 151.50247522730444
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2917.3333333333335,
+        "sample_sd": 8.504900548115382
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 706,
+        "sample_sd": 61.83041322844284
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 154.33333333333334,
+        "sample_sd": 112.3046451992674
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 52.83118980975934,
+        "sample_sd": 38.284386791975116
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.059008672914795675,
+        "sample_sd": 0.03447326887199467
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7051954055020292,
+        "sample_sd": 0.05379308593589902
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 539.0356666666667,
+        "sample_sd": 12.56226449862179
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.6649394024525446,
+        "sample_sd": 0.015496460003879244
+      }
+    },
+    "flow-1": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.11361304419707315,
+        "sample_sd": 0.03613878353128557
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.10769270833333333,
+        "sample_sd": 0.0035601120468966027
+      },
+      "awt": {
+        "n": 3,
+        "mean": 3.4567304687500013,
+        "sample_sd": 0.8440478668628839
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 8.517432678825333,
+        "sample_sd": 0.06332095547008557
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 1831.6666666666667,
+        "sample_sd": 4.932882862316247
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 1778.3333333333333,
+        "sample_sd": 24.00694344004112
+      },
+      "departed": {
+        "n": 3,
+        "mean": 2391.3333333333335,
+        "sample_sd": 2.516611478423583
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 559.6666666666666,
+        "sample_sd": 5.033222956847166
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 39.333333333333336,
+        "sample_sd": 14.189197769195175
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 16.446042173399235,
+        "sample_sd": 5.927828072744015
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.025646402833695615,
+        "sample_sd": 0.007537500240684561
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.7436596236599343,
+        "sample_sd": 0.010230398463468298
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 437.208,
+        "sample_sd": 2.386530798041364
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.539327625693548,
+        "sample_sd": 0.002943957999286792
+      }
+    },
+    "flow-2": {
+      "reference_cr_percent": {
+        "n": 3,
+        "mean": 0.528611666524843,
+        "sample_sd": 0.0756896441114362
+      },
+      "aql": {
+        "n": 3,
+        "mean": 0.331125,
+        "sample_sd": 0.038473766554506
+      },
+      "awt": {
+        "n": 3,
+        "mean": 28.21900607638886,
+        "sample_sd": 6.825641297261562
+      },
+      "mean_speed": {
+        "n": 3,
+        "mean": 6.366468257700906,
+        "sample_sd": 0.5865003242318579
+      },
+      "arrived": {
+        "n": 3,
+        "mean": 2440.3333333333335,
+        "sample_sd": 73.45973954033143
+      },
+      "successful_arrivals": {
+        "n": 3,
+        "mean": 2158.3333333333335,
+        "sample_sd": 60.61627944152737
+      },
+      "departed": {
+        "n": 3,
+        "mean": 3399.6666666666665,
+        "sample_sd": 35.21836642056717
+      },
+      "unfinished_departed_vehicles": {
+        "n": 3,
+        "mean": 959.3333333333334,
+        "sample_sd": 108.02931700854789
+      },
+      "collision_pair_events": {
+        "n": 3,
+        "mean": 313.6666666666667,
+        "sample_sd": 29.160475533388226
+      },
+      "collision_events_per_1000_departed": {
+        "n": 3,
+        "mean": 92.32878846189088,
+        "sample_sd": 9.468653066324825
+      },
+      "collision_vehicle_fraction": {
+        "n": 3,
+        "mean": 0.09437597510094624,
+        "sample_sd": 0.008167692327200712
+      },
+      "completion_fraction": {
+        "n": 3,
+        "mean": 0.6350213376827264,
+        "sample_sd": 0.023840062205629904
+      },
+      "mean_network_vehicles": {
+        "n": 3,
+        "mean": 660.1211666666667,
+        "sample_sd": 33.57348448676919
+      },
+      "vehicles_per_lane_km": {
+        "n": 3,
+        "mean": 0.8143071066595036,
+        "sample_sd": 0.04141531645008415
+      }
+    }
+  }
+}
