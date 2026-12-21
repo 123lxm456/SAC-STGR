@@ -139,6 +139,7 @@ class Env(gym.Env):
 
         # env level
         self._step = 0
+        self.previous_inner_ids = set()
         self.previous_obs = {}
         self.previous_action = {}
         self.previous_reward = {}
@@ -434,6 +435,7 @@ class Env(gym.Env):
                 self.inner_lane_newly_enter[JuncID][keyword] = []
                 self.inner_lane_occmap[JuncID][keyword] = [0 for _ in range(10)]
 
+        stable_entries = getattr(self, 'config', {}).get('metric_schema') == 'reference-cr-v2'
         present_ids = set(self.sumo_interface.tc.vehicle.getIDList())
         for veh in self.vehicles:
             # Teleported/removed vehicles can retain a cached lane in the
@@ -454,7 +456,7 @@ class Env(gym.Env):
                     self.inner_lane_obs[veh.road_id[1:last_dash_ind]][edge_label + direction].extend([veh])
                     self.inner_lane_occmap[veh.road_id[1:last_dash_ind]][edge_label + direction][
                         min(round(10 * veh.laneposition / self.map.edge_length(veh.road_id)), 9)] = 1
-                    if veh not in self.prev_inner[veh.road_id[1:last_dash_ind]][edge_label + direction]:
+                    if not stable_entries and veh not in self.prev_inner[veh.road_id[1:last_dash_ind]][edge_label + direction]:
                         self.inner_lane_newly_enter[veh.road_id[1:last_dash_ind]][edge_label + direction].extend([veh])
                     self.inner_speed[veh.road_id[1:last_dash_ind]].extend([veh.speed])
             else:
@@ -483,6 +485,11 @@ class Env(gym.Env):
                         self.control_queue[JuncID][keyword].extend([veh])
                         self.control_queue_waiting_time[JuncID][keyword].extend(
                             [self.veh_waiting_juncs[veh.id][JuncID]])
+
+        if stable_entries:
+            from algos.p5_metrics import junction_entries
+            self.inner_lane_newly_enter, self.previous_inner_ids = junction_entries(
+                self.inner_lane_obs, self.previous_inner_ids)
 
         ## update previous global waiting for next step reward calculation
         for JuncID in self.junction_list:
@@ -637,6 +644,10 @@ class Env(gym.Env):
         # gathering states from sumo 从sumo中收集状态
         sim_res = self.sumo_interface.get_sim_info()
 
+        credit = getattr(self, 'config', {}).get('collision_credit')
+        if credit is not None:
+            credit.observe(self._step + 1, sim_res.colliding_vehicles_ids,
+                           set(sim_res.arrived_vehicles_ids), set(self.sumo_interface.tc.vehicle.getIDList()))
         # P4 observes physical outcomes before the legacy junction-only filter.
         # This also runs on idle steps while wait_for_observation advances SUMO.
         if collector is not None:
@@ -726,6 +737,9 @@ class Env(gym.Env):
 
         ## update obs
         self._update_obs()
+        if collector is not None and self.config.get('passive_distance'):
+            collector.observe_approaches(self, self._step + 1, set(current_sumo_veh_ids),
+                                         self.config['passive_distance'])
 
         TTI_dict = {}
         for rl_veh in self.rl_vehicles:

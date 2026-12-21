@@ -97,6 +97,7 @@ class MixedAdapter:
         from algos.journal_io import JournalWriter
         from tensorboard_live import ScalarWriter
         from training_progress import TrainingProgress
+        from algos.transition_credit import training_epoch
         output = Path(output).resolve()
         output.mkdir(parents=True, exist_ok=True)
         if (output / 'result.json').exists():
@@ -141,6 +142,7 @@ class MixedAdapter:
                     overrides = transitions = 0
                     last_update = None
                     try:
+                        training_epoch(bridge.env, scene, epoch - 1, seed)
                         states = bridge.reset()
                         for index in range(hp['episode_decisions']):
                             idle = 0
@@ -192,6 +194,9 @@ class MixedAdapter:
                                   shield_overrides=overrides, metrics=metrics, losses=last_update,
                                   tensorboard_directory=str(tensorboard_directory),
                                   directory=str(directory.relative_to(output)))
+                    if scene.get('train_schedule'):
+                        record.update(traffic=scene['train_schedule'][epoch - 1]['scenario_id'],
+                                      simulation_seed=bridge.env.sumo_interface.seed)
                     atomic_json(directory / 'summary.json', record)
                     # Epoch-boundary resume: replay, optimizer, target, exploration and RNG.
                     history.append(record)

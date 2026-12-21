@@ -15,6 +15,7 @@ from core.runtime import wait_for_observation
 from Env import Env
 from reward_logging import RewardRecorder, reward_components
 from training_progress import TrainingProgress
+from algos.transition_credit import CollisionCredit, begin_credit, dispatch, training_epoch
 
 
 def system_config(scene, seed, observer, horizon, reward_version="physical-progress-v3"):
@@ -72,6 +73,10 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
         progress.stage('starting_sumo', 'Starting no-risk PPO on the common traffic scenario')
         env = Env(system_config(scene, seed, None, hp['episode_decisions'], protocol.get('reward_version', 'physical-progress-v3')))
         cleanup.callback(env.close)
+        credit = None
+        if protocol.get('profile') == 'stgr-v2':
+            credit = CollisionCredit(**hp['credit'])
+            env.config['collision_credit'] = credit
         episode = 0
         try:
             while steps < hp['decision_steps']:
@@ -80,6 +85,7 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                 env.config['physical_observer'] = observer
                 progress.stage('resetting', 'Resetting common training scenario', episode=episode + 1)
                 before = rewards.summary()
+                training_epoch(env, scene, episode, seed)
                 state, _ = env.reset()
                 for _ in range(min(hp['episode_decisions'], hp['decision_steps'] - steps)):
                     state = wait_for_observation(env, state)
@@ -89,14 +95,23 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                                    for index, key in enumerate(state)}
                     actions = {key: float(value) * env.max_acc for key, value in normalized.items()}
                     contexts = {key: (episode, env.risk_history_context(key)) for key in state}
+                    costs = begin_credit(env, actions)
                     next_state, reward, dones, _, _, following = env.step(actions, {key: 0.0 for key in state})
-                    rewards.record(reward, steps + 1, episode + 1, reward_components(env, reward))
-                    for key, value in reward.items():
-                        agent.record(state[key], normalized[key], value, following[key],
-                                     bool(dones.get(key, False)), contexts[key], policy_info=policy_info[key])
+
+                    def commit(values, parts, states=state, commands=normalized, after=following,
+                               terminal=dones, ids=contexts, info=policy_info,
+                               index=steps + 1, number=episode + 1):
+                        rewards.record(values, index, number, parts)
+                        for key, value in values.items():
+                            agent.record(states[key], commands[key], value, after[key],
+                                         bool(terminal.get(key, False)), ids[key], policy_info=info[key])
+
+                    dispatch(env, costs, reward, reward_components(env, reward), commit)
                     state = {key: value for key, value in next_state.items() if not dones.get(key, False)}
                     steps += 1
                     if steps % protocol['ppo']['rollout_decisions'] == 0 or steps == hp['decision_steps']:
+                        if credit is not None:
+                            credit.flush(env.env_step, final=True)
                         losses = update_ppo(agent, output, steps, seed)
                         updates += losses['updates']
                         row = dict(decision_steps=steps, ppo_updates=updates, losses=losses,
@@ -127,6 +142,10 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
                 metrics = observer.metrics.summary()
                 write_json(output / ('metrics-episode-{:04d}.json'.format(episode)), metrics)
                 reward_summary = rewards.episode_summary(before, episode + 1, steps)
+                if credit is not None:
+                    reward_summary.update(training_reward=protocol['training_reward'],
+                                          traffic=scene['train_schedule'][episode]['scenario_id'],
+                                          simulation_seed=env.sumo_interface.seed)
                 write_json(output / ('reward-episode-{:04d}.json'.format(episode)), reward_summary)
                 if writer is not None:
                     from tensorboard_live import log_episode, log_reward
@@ -162,6 +181,9 @@ def train_ppo(protocol, scene, seed, output, device, tensorboard_root=None):
             from experiment_plan import protocol_hash
             report.update(metric_schema=protocol['metric_schema'], implementation_revision=protocol['implementation_revision'],
                           protocol_sha256=protocol_hash(protocol))
+        if credit is not None:
+            report['training_reward'] = protocol['training_reward']
+            report['collision_credit'] = dict(credit.stats)
         write_json(output / 'result.json', report)
         progress.complete()
 

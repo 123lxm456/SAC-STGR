@@ -58,6 +58,7 @@ class HorizonRiskBuffer(RiskExperienceBuffer):
         self.horizon = horizon
         self.pending = defaultdict(list)
         self.staged = {}
+        self.approaches = {}
         self.routes = {}
         self.counts = defaultdict(int)
         self.episode = 0
@@ -72,6 +73,34 @@ class HorizonRiskBuffer(RiskExperienceBuffer):
         self.episode = episode
         self.last_step = None
 
+    def observe_approaches(self, env, step, present, distance):
+        """Passive frames are never actions, training labels or replay transitions."""
+        from collections import deque
+        for real in list(self.approaches):
+            if real not in present or self.approaches[real][-1][0] < step - 1:
+                del self.approaches[real]
+        for veh in env.rl_vehicles:
+            if veh.id not in present or not veh.road_id or veh.road_id.startswith(':'):
+                continue
+            if not env.map.check_veh_location_to_control(veh):
+                continue
+            remaining = env.get_distance_to_intersection(veh)
+            if not env.control_distance <= remaining <= distance:
+                continue
+            junction, _ = env.map.get_veh_moving_direction(veh)
+            if junction not in env.junction_list:
+                continue
+            groups = tuple(env.rotated_keywords_order(veh))
+            scale = env.compute_max_len_of_control_queue(junction) + 1e-5
+            queues = [env.get_queue_len(junction, g, 'rv') / scale for g in groups]
+            waits = [env.get_avg_wait_time(junction, g, 'rv') for g in groups]
+            occupancy = [env.inner_lane_occmap[junction][g] for g in groups]
+            state = np.concatenate(([remaining / env.control_distance, veh.speed / env.max_speed],
+                                    queues, env.norm_value(waits, env.max_wait_time, 0),
+                                    np.asarray(occupancy).reshape(80)))
+            frames = self.approaches.setdefault(veh.id, deque(maxlen=9))
+            frames.append((step, junction, groups, state))
+
     def add(self, vehicle_id, state, action, context=None, step=None):
         if self.closed or step is None or vehicle_id not in self.routes:
             raise ValueError('Open collector, route and simulation decision step required')
@@ -79,12 +108,23 @@ class HorizonRiskBuffer(RiskExperienceBuffer):
             raise RuntimeError('Previous decision has not been executed')
         if self.last_step is not None and step != self.last_step:
             raise ValueError('Decision must use the latest observed simulation step')
+        frames = self.approaches.pop(vehicle_id, ())
+        history = []
+        for t, junction, groups, frame in reversed(frames):
+            if step - t != len(history) + 1 or not context or context[1:] != (junction, groups):
+                break
+            history.append((t, frame))
+        for t, frame in reversed(history):
+            # -6 encodes missing control (-2 after scaling), outside [-3, 3].
+            super().add(vehicle_id, frame, [-6.], context=context, step=t)
         super().add(vehicle_id, state, action, context=context, step=step)
         states, actions, mask = self.get_sequence(vehicle_id)
         if not np.isfinite(states).all() or not np.isfinite(actions).all():
             raise ValueError('Nonfinite risk inputs')
         if not -3 <= float(actions[0, -1, 0]) <= 3:
             raise ValueError('Action is outside the actual SUMO command bounds')
+        if self.metadata.get('passive_distance'):
+            self.counts['valid_history_{}'.format(int(mask.sum()))] += 1
         self.staged[vehicle_id] = {
             'vehicle_id': vehicle_id, 'route_hash': self.routes[vehicle_id],
             'episode': self.episode, 'decision_step': int(step),
@@ -182,6 +222,7 @@ class HorizonRiskBuffer(RiskExperienceBuffer):
         # Failure before simulationStep did not execute the staged action.
         self.counts['unexecuted_discarded'] += len(self.staged)
         self.staged.clear()
+        self.approaches.clear()
         super().clear_pending()
 
     def close(self, reason='collection_end'):

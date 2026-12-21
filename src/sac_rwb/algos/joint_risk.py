@@ -2,19 +2,21 @@
 from collections import deque
 import math
 import numpy as np
-from algos.risk_optimization import RetainedRiskBuffer
+from algos.risk_optimization import RetainedRiskBuffer, corrected_probability
 
 
 def prior_probability(score, prior):
     """Odds correction assuming stable class-conditionals, not calibrated truth."""
     if not 0 <= score <= 1 or not 0 < prior < 1:
         raise ValueError('Invalid score or prior')
-    return score * prior / (score * prior + (1-score) * (1-prior))
+    return corrected_probability(score, prior)
 
 
 class JointRiskBuffer(RetainedRiskBuffer):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        import random
+        self.calibration_rng = random.Random(kwargs.get('sampling_seed', 0) + 17)
         self.prequential = deque(maxlen=10000)
         self.natural_positives = 0
         self.diagnostic_totals = [0.] * 5
@@ -74,6 +76,15 @@ class JointRiskBuffer(RetainedRiskBuffer):
                      (('state_seq', np.float32), ('action_seq', np.float32),
                       ('valid_mask', np.bool_), ('label', np.float32)))
 
+    def sample_natural(self, size):
+        if len(self.natural_window) < size:
+            return None
+        indices = self.calibration_rng.sample(range(len(self.natural_window)), size)
+        rows = [self.natural_window[i] for i in indices]
+        return tuple(np.asarray([r[key] for r in rows], dtype=dtype) for key, dtype in
+                     (('state_seq', np.float32), ('action_seq', np.float32),
+                      ('valid_mask', np.bool_), ('label', np.float32)))
+
     def diagnostics(self):
         n = len(self.prequential)
         if not n:
@@ -81,6 +92,7 @@ class JointRiskBuffer(RetainedRiskBuffer):
         positives, brier, log_loss, tp, fp = self.diagnostic_totals
         negatives = n-positives
         return dict(resolved=n, positives=positives, negatives=negatives,
+                    balanced_score_precision=tp/(tp+fp) if tp+fp else None,
             brier=brier/n, log_loss=log_loss/n,
             balanced_score_recall=tp/positives if positives else None,
             balanced_score_false_alarm=fp/negatives if negatives else None)

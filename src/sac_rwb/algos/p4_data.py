@@ -148,7 +148,13 @@ def read_dataset(directory):
             raise ValueError('Invalid stored tensor shapes')
         if mask.dtype != np.bool_ or not mask[-1] or np.any(mask[:-1] & ~mask[1:]):
             raise ValueError('Invalid left padding mask')
-        if not np.isfinite(states).all() or not np.isfinite(actions).all() or np.abs(actions).max() > 3:
+        invalid = np.abs(actions[:, 0]) > 3
+        if manifest['metadata'].get('missing_action') == -6.:
+            # Only passive, pre-control observations may use the missing-action code.
+            passive = mask & (actions[:, 0] == -6.) & (states[:, 0] >= 1.)
+            passive[-1] = False
+            invalid &= ~passive
+        if not np.isfinite(states).all() or not np.isfinite(actions).all() or invalid.any():
             raise ValueError('Invalid recorded state/action values')
         if np.any(states[~mask]) or np.any(actions[~mask]):
             raise ValueError('Padding must match online zero padding')

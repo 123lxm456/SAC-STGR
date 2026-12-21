@@ -76,7 +76,7 @@ class MixedEnvironment:
 def create_environment(scene, seed, observer=None, execution='common', mechanism='flexible'):
     # Lazy imports keep inspection, protocol preparation and unit tests SUMO-free.
     from Env import Env
-    config = dict(junction_list=['229', '499', '332', '334'], spawn_rl_prob={},
+    config = dict(metric_schema=scene.get('metric_schema'), junction_list=['229', '499', '332', '334'], spawn_rl_prob={},
                   probablity_RL=1.0, cfg=scene['config'], map_xml=scene['network'], render=False,
                   max_episode_steps=scene.get('evaluation_steps', 1000), max_reset_wait_steps=1000,
                   conflict_mechanism='flexible', sumo_seed=seed,

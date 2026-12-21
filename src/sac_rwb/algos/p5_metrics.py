@@ -6,6 +6,22 @@ from pathlib import Path
 from algos.journal_io import JournalWriter, open_journal
 
 
+def junction_entries(occupancy, previous):
+    """Count one entry per (junction, physical ID), even across lane changes."""
+    current = set()
+    entries = {}
+    for junction, movements in occupancy.items():
+        entries[junction] = {}
+        for group, vehicles in movements.items():
+            entered = entries[junction][group] = []
+            for vehicle in vehicles:
+                key = (junction, vehicle.id)
+                if key not in previous and key not in current:
+                    entered.append(vehicle)
+                current.add(key)
+    return entries, current
+
+
 class PhysicalMetrics:
     def __init__(self):
         self.steps = 0

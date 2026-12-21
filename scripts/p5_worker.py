@@ -25,6 +25,7 @@ from sac.utils import Actor
 from Env import Env
 from algos.main_risk import NaturalWindowBuffer, prior_weighted_update, risk_weight, risk_reward_signal
 from training_progress import TrainingProgress
+from algos.transition_credit import CollisionCredit, begin_credit, dispatch, training_epoch
 from algos.journal_io import journal_digest_size, journal_path
 from reward_logging import RewardRecorder, reward_components
 from algos.risk_optimization import (REVISION as RISK_REVISION, MODE as RISK_MODE,
@@ -33,7 +34,7 @@ from algos.risk_optimization import (REVISION as RISK_REVISION, MODE as RISK_MOD
 
 
 def env_config(scene, seed, predictor, collector=None, observer=None, horizon=1000):
-    return dict(junction_list=['229', '499', '332', '334'], spawn_rl_prob={},
+    return dict(metric_schema=scene.get('metric_schema'), junction_list=['229', '499', '332', '334'], spawn_rl_prob={},
                 probablity_RL=1.0, cfg=scene['config'], map_xml=scene['network'], render=False,
                 max_episode_steps=horizon, max_reset_wait_steps=min(1000, horizon),
                 conflict_mechanism='flexible',
@@ -53,7 +54,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     seed_all(seed)
     predictor = worker_predictor(variant, protocol).to(device)
     hp = protocol['online']
-    joint = protocol.get('profile') in ('m1-fcfs-ppo-200-v1', ABLATION_PROFILE)
+    joint = protocol.get('profile') in ('m1-fcfs-ppo-200-v1', ABLATION_PROFILE, 'stgr-v2')
     optimized = joint or protocol.get('implementation_revision') == RISK_REVISION
     original = protocol.get('version') == 'original-v1'
     modern = protocol.get('version') in ('main-v3', 'original-v1')
@@ -67,7 +68,9 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     collector = buffer_class(output / 'online-data', dict(
         split='train', scenario_id=scene['scenario_id'], seed=seed, run_id=str(output),
         behavior='online shared SAC; from scratch', frozen_risk_model=False,
-        allowed_route_hashes=scene['route_hashes']), max_size=10000, compression='xz' if compression else None,
+        allowed_route_hashes=scene['route_hashes'],
+        **({'passive_distance': hp['passive_distance'], 'missing_action': -6.}
+           if protocol.get('profile') == 'stgr-v2' else {})), max_size=10000, compression='xz' if compression else None,
         **({'sampling_seed': seed + 104729} if optimized else {})) if not (original and variant == 's0') else None
     if collector is not None:
         predictor.buffer = collector
@@ -110,6 +113,10 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
         if modern:
             config['reward_version'] = protocol.get('reward_version', 'physical-progress-v3')
         progress.stage('starting_sumo', 'Starting SUMO environment; decision steps have not started')
+        credit = None
+        if protocol.get('profile') == 'stgr-v2':
+            credit = CollisionCredit(**hp['credit'])
+            config.update(collision_credit=credit, passive_distance=hp['passive_distance'])
         env = Env(config)
         episode = 0
         while steps < hp['decision_steps']:
@@ -122,6 +129,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                                             compression=compression)
                 env.config['physical_observer'] = observer
             progress.stage('resetting', 'Resetting SUMO and waiting for controllable vehicles', episode=episode + 1)
+            training_epoch(env, scene, episode, seed)
             state, _ = env.reset()
             for _ in range(min(hp['episode_decisions'], hp['decision_steps'] - steps)):
                 state = wait_for_observation(env, state)
@@ -149,11 +157,17 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                         raw = {key: collector.staged[env.convert_virtual_id_to_real_id(key)]['score'] for key in state}
                         scores = {key: weight * max(0., prior_probability(value, p) - p) for key, value in raw.items()}
                 score_mean = float(np.mean(list(scores.values()))) if scores and collector is not None else None
+                costs = begin_credit(env, actions)
                 next_state, rewards, dones, _, _, replay_next = env.step(actions, scores)
-                reward_log.record(rewards, steps + 1, episode + 1, reward_components(env, rewards))
-                for vehicle, reward in rewards.items():
-                    agent.replay_buffer.add(state[vehicle], np.asarray(normalized[vehicle]), reward,
-                                            replay_next[vehicle], bool(dones.get(vehicle, False)))
+
+                def commit(values, parts, states=state, commands=normalized, following=replay_next,
+                           terminal=dones, index=steps + 1, number=episode + 1):
+                    reward_log.record(values, index, number, parts)
+                    for vehicle, value in values.items():
+                        agent.replay_buffer.add(states[vehicle], np.asarray(commands[vehicle]), value,
+                                                following[vehicle], bool(terminal.get(vehicle, False)))
+
+                dispatch(env, costs, rewards, reward_components(env, rewards), commit)
                 for vehicle, done in dones.items():
                     if done:
                         next_state.pop(vehicle, None)
@@ -172,9 +186,14 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                             s, a, mask, y = collector.sample(128)
                             if s is not None:
                                 if optimized:
+                                    calibration = {}
+                                    if credit is not None:
+                                        calibration = dict(natural=collector.sample_natural(128),
+                                                           prior=collector.smoothed_prior,
+                                                           calibration_weight=hp['calibration_weight'])
                                     risk_diagnostics = isolated_balanced_update(
                                         predictor, (s, a, mask, y), device,
-                                        seed=seed + 1000003 + risk_updates)
+                                        seed=seed + 1000003 + risk_updates, **calibration)
                                     risk_loss = risk_diagnostics['loss']
                                 elif modern:
                                     risk_loss = prior_weighted_update(
@@ -192,7 +211,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                             risk_weight=risk_weight(risk_updates, hp['risk_minimum_updates'], hp['risk_ramp_updates']),
                             risk_loss=risk_loss, losses=losses)
                         if optimized and collector is not None:
-                            row.update(risk_training_mode=RISK_MODE,
+                            row.update(risk_training_mode=protocol.get('risk_training_mode', RISK_MODE),
                                 risk_update_status=risk_status,
                                 risk_batch_diagnostics=risk_diagnostics,
                                 risk_reward_input_mean=score_mean,
@@ -208,7 +227,13 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                 progress.update(steps, episode=episode + 1, simulation_step=env.env_step,
                                 sac_updates=sac_updates, risk_updates=risk_updates,
                                 replay_size=agent.replay_buffer.size)
+            if credit is not None:
+                credit.flush(env.env_step, final=True)
             reward_summary = reward_log.episode_summary(reward_start, episode + 1, steps)
+            if credit is not None:
+                reward_summary.update(training_reward=protocol['training_reward'],
+                                      traffic=scene['train_schedule'][episode]['scenario_id'],
+                                      simulation_seed=env.sumo_interface.seed)
             write_json(output / ('reward-episode-{:04d}.json'.format(episode)), reward_summary)
             if writer is not None:
                 from tensorboard_live import log_reward
@@ -280,6 +305,11 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
             report.update(risk_reward_mapping='gate * max(0, prior_corrected_score - smoothed_prior); coefficient -3',
                           risk_score_interpretation='balanced score; prior correction assumes stable class-conditionals',
                           risk_prequential=collector.diagnostics())
+        if credit is not None:
+            report['training_reward'] = protocol['training_reward']
+            report['collision_credit'] = dict(credit.stats)
+            if collector is not None:
+                report['risk_training_mode'] = 'balanced-plus-natural-v2'
         report['effective_journal_storage'] = dict(risk='xz' if compression and collector is not None else None, rewards='gzip')
         if tensorboard_dir is not None:
             report['tensorboard_logdir'] = str(tensorboard_dir.resolve())

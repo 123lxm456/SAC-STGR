@@ -53,7 +53,13 @@ def centered_risk_signal(score):
     return max(0.0, 2.0 * score - 1.0)
 
 
-def isolated_balanced_update(model, batch, device, seed):
+def corrected_probability(score, prior):
+    if not 0 < prior < 1:
+        raise ValueError('Calibration needs a smoothed prior')
+    return score * prior / (score * prior + (1 - score) * (1 - prior))
+
+
+def isolated_balanced_update(model, batch, device, seed, natural=None, prior=None, calibration_weight=0.):
     """Restore all policy/environment torch RNG streams after risk dropout.
 
     A per-update seed makes the risk stream reproducible without consuming
@@ -81,6 +87,19 @@ def isolated_balanced_update(model, batch, device, seed):
             negative_score_mean=float(predictions[labels == 0].mean().detach().cpu()),
             positive_recall_at_half=float((predictions[labels == 1] >= .5).float().mean().cpu()),
             negative_false_alarm_at_half=float((predictions[labels == 0] >= .5).float().mean().cpu()))
+        if natural is not None and calibration_weight:
+            if not 0 < prior < 1 or calibration_weight < 0:
+                raise ValueError('Invalid calibration settings')
+            ns, na, mask, targets = [torch.as_tensor(v, device=device) for v in natural]
+            score = model(ns, na, mask)
+            probability = corrected_probability(score, prior)
+            calibration = F.binary_cross_entropy(probability, targets)
+            loss = loss + calibration_weight * calibration
+            if not bool(torch.isfinite(loss)):
+                raise ValueError('Nonfinite joint risk loss')
+            diagnostics.update(natural_bce=calibration.detach().item(),
+                               natural_brier=(probability - targets).square().mean().detach().item(),
+                               objective=loss.detach().item())
         model.optimizer.zero_grad()
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

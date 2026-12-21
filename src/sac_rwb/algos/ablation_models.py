@@ -21,6 +21,6 @@ class AdaptedRWB(TransformerRiskPredictor):
 
 
 def worker_predictor(variant, protocol):
-    if protocol.get('profile') == ABLATION_PROFILE and variant == 'b0':
+    if protocol.get('profile') in (ABLATION_PROFILE, 'stgr-v2') and variant == 'b0':
         return AdaptedRWB()
     return create_p5_predictor(variant, protocol_version=protocol.get('version'))

@@ -1,4 +1,4 @@
-"""Rewards actually returned by Env.step; no reconstruction from traffic metrics."""
+"""Record the reward consumed by the learner, including finalized v2 collision credit."""
 import json
 import math
 
