@@ -1,0 +1,20 @@
+{
+  "episode": 96,
+  "decision_steps": 96000,
+  "reward_sum": -21213.292946054367,
+  "reward_count": 25471,
+  "reward_mean": -0.8328409935241792,
+  "reward_decisions": 1000,
+  "efficiency_reward_sum": -19738.400646304013,
+  "efficiency_reward_count": 25471,
+  "efficiency_reward_mean": -0.7749362273292769,
+  "risk_reward_sum": -774.8922997497866,
+  "risk_reward_count": 25471,
+  "risk_reward_mean": -0.030422531496595604,
+  "collision_reward_sum": -699.9999999999782,
+  "collision_reward_count": 25471,
+  "collision_reward_mean": -0.027482234698283467,
+  "training_reward": "delayed-vehicle-onset-v2 for SAC/PPO; Wang author reward",
+  "traffic": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+  "simulation_seed": 95866
+}

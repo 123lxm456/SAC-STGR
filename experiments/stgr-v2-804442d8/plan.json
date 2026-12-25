@@ -1,0 +1,1926 @@
+{
+  "protocol": {
+    "version": "original-v1",
+    "implementation_revision": "stgr-v2",
+    "metric_schema": "reference-cr-v2",
+    "research_run": true,
+    "main_variant": "m1",
+    "risk_variants": [
+      "m1",
+      "b0",
+      "a_b"
+    ],
+    "policy_variants": [
+      "m1",
+      "b0",
+      "a_b",
+      "s0",
+      "ppo",
+      "mixed"
+    ],
+    "training_seeds": [
+      11,
+      23,
+      37
+    ],
+    "online": {
+      "decision_steps": 200000,
+      "episode_decisions": 1000,
+      "update_every": 10,
+      "risk_updates_per_trigger": 1,
+      "learning_starts": 2000,
+      "risk_lr": 3e-05,
+      "risk_minimum_updates": 500,
+      "risk_ramp_updates": 1500,
+      "episodes": 200,
+      "sac_updates_per_trigger": 1,
+      "credit": {
+        "horizon": 10,
+        "decay": 0.2,
+        "penalty": 10.0
+      },
+      "passive_distance": 90.0,
+      "calibration_weight": 1.0
+    },
+    "evaluation": {
+      "simulation_steps": 3600,
+      "seeds": [
+        11,
+        23,
+        37
+      ],
+      "densities": {
+        "flow-0": 1.0,
+        "flow-1": 0.75,
+        "flow-2": 1.25
+      }
+    },
+    "label_protocol": "p4-h10-v1",
+    "reward_version": "physical-progress-v4",
+    "risk_training": "event-balanced BCE plus natural prior-corrected BCE",
+    "checkpoint_selection": "fixed final budget; no test selection",
+    "acceptance": "200000 decision steps; fixed final policy; paired 3600-step evaluations",
+    "storage": {
+      "journal_compression": "gzip",
+      "replay_storage": "memmap"
+    },
+    "system_references_required": [
+      "ppo",
+      "mixed",
+      "fcfs"
+    ],
+    "experiments": [
+      "m1",
+      "b0",
+      "a_b",
+      "s0",
+      "ppo",
+      "fcfs",
+      "mixed"
+    ],
+    "profile": "stgr-v2",
+    "risk_training_mode": "balanced-plus-natural-v2",
+    "ppo_numerics_version": "latent-kl-v4",
+    "ppo": {
+      "rollout_decisions": 1000,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_ratio": 0.2,
+      "epochs": 10,
+      "batch_size": 256,
+      "learning_rate": 0.0003,
+      "target_kl": 0.01
+    },
+    "training_reward": "delayed-vehicle-onset-v2 for SAC/PPO; Wang author reward",
+    "mixed": {
+      "execution": "common",
+      "source_revision": "sha256:9393b8897f887fa9f2f0f77000f00823d834ce7e1fd1e9a6acb521356c016d7d",
+      "source_manifest_sha256": "50f73fefc09472c19293a577ac74e0cff0d8b90096c8a7440c11b72a75561e93"
+    },
+    "run_binding": "0c28e0bfc1e0605db2419da5b6d367c76ff81aca76381a01e6e666d1d781f051"
+  },
+  "scenarios": {
+    "train": {
+      "split": "train",
+      "seed": 100,
+      "scenario_id": "1ead70ea4ec5ef39a816121c1166b1c135fafc4517cfd706be3b8ee2d59ed2d9",
+      "route_hashes": [
+        "05420234a50452d3df27906336e114969bfbddfce8fd10d3f7be17bb7504655e",
+        "06b71490618143621a1f43e6763a7e7d88d4e830fb59f50b0dc65466ad318b5a",
+        "2fafec742cad9cb2b6227be0eb9cd6d5bd6850337c71ffdae01571bee53f9971",
+        "4ccc9e413a891d3fdfba4dd01b5a42a6df1af5dcbefeaf918c777107c40597a1",
+        "5162bc68e5dd602acdf61fe3acaab5a45d11a514148f797b86c940cd2e385725",
+        "56802220d95df368674585ef9a4bd6b911401c5c9025374a4151a65dfe1ee280",
+        "69625cdf4fc4ec90b26bd7b9d35663519c9a4c66daa74681db632b486a90ed80",
+        "70c8639d8bcbcd24def40acccff7d724dd3bd62294bdbfdb1d810cfc4b44a996",
+        "88ad412f392c5e2dadbdf644df232f7e3a06307727aca06ed7f12eb1a732e17a",
+        "8a59fe4a92cf23c3b9ba2b89be86b53ed7c232f4ce5bde7f4f3d53861c558348",
+        "8da40d080840a8319499918f70ebb2008dc19dade47bcf84df67f014de27038d",
+        "ad57e887c7e03bc45a70dd73be3c78bc4aae86d232dfef715f8d2bad886b9238",
+        "ae0b53af9cc775e587c3f2e37939a40d2fde09e583d137efb9de4985df2f06f1",
+        "b81c275bc47587ddd507e9e91d15b45b7065a3bb5e0e92815853367b88f245ed",
+        "bafbfd3cc4e72bc13bbcaa89d75b2b043e147dad5e5fe1ceb95814292b96c55b",
+        "d71b5625cdb37a86511921bbf3f5d6cec63c4e26e6341cee98bf9bf5c319213a",
+        "e573c49e3982f1601748933832aa26074ec665a48e366ff76d51dec7f05e76ef",
+        "ea439f5d4f12956204289e4fc3b533c8ebbd8c0e328d9980bf21e54836ffdf30",
+        "f4a6461c083cd4a9505e91a85f52713a157debfeb2063e8484c2d81fe70524f7"
+      ],
+      "demand_elements": 5203,
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train/osm.sumocfg",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "train_schedule": [
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-1/osm.sumocfg",
+          "scenario_id": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-2/osm.sumocfg",
+          "scenario_id": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-1/osm.sumocfg",
+          "scenario_id": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-1/osm.sumocfg",
+          "scenario_id": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 1
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-1200-3/osm.sumocfg",
+          "scenario_id": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 1200,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-2/osm.sumocfg",
+          "scenario_id": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 2
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-2400-3/osm.sumocfg",
+          "scenario_id": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 2400,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-3/osm.sumocfg",
+          "scenario_id": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 3
+        },
+        {
+          "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/train-0-2/osm.sumocfg",
+          "scenario_id": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+          "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+          "metric_schema": "reference-cr-v2",
+          "offset": 0,
+          "copies": 2
+        }
+      ],
+      "metric_schema": "reference-cr-v2"
+    },
+    "validation-flow-0": {
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/validation-flow-0/osm.sumocfg",
+      "scenario_id": "e18836ea330d09910b8c95a869e26731e5e4b07c6585d617d45577993750a75e",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "metric_schema": "reference-cr-v2",
+      "density": "flow-0",
+      "evaluation_steps": 3600
+    },
+    "validation-flow-1": {
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/validation-flow-1/osm.sumocfg",
+      "scenario_id": "fe137fac0ff40881b8a802c00d8e6ebf6a46d2fa994540c5ef1f2d7cb05763bd",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "metric_schema": "reference-cr-v2",
+      "density": "flow-1",
+      "evaluation_steps": 3600
+    },
+    "validation-flow-2": {
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/validation-flow-2/osm.sumocfg",
+      "scenario_id": "ca03441c98d41a5cde0e19d7f7455cc28b852b55ccb332c0ed7e6fe4ac2c7d5a",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "metric_schema": "reference-cr-v2",
+      "density": "flow-2",
+      "evaluation_steps": 3600
+    },
+    "test-flow-0": {
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/test-flow-0/osm.sumocfg",
+      "scenario_id": "2f8694d1fc9fbe49d6d0fde1de4d9da1cd1c000566c3c0436ee4f7a3d684b068",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "metric_schema": "reference-cr-v2",
+      "density": "flow-0",
+      "evaluation_steps": 3600
+    },
+    "test-flow-1": {
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/test-flow-1/osm.sumocfg",
+      "scenario_id": "d118e86a7f1ee20ad0b52dcf523f0fc1a9adc5a46f11112e6180d9eaf4c7590e",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "metric_schema": "reference-cr-v2",
+      "density": "flow-1",
+      "evaluation_steps": 3600
+    },
+    "test-flow-2": {
+      "config": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/scenarios/test-flow-2/osm.sumocfg",
+      "scenario_id": "b393143234f26659f7e4f70b4d86c754b9d1de25a7dd05514696cdeb9e10549f",
+      "network": "/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml",
+      "metric_schema": "reference-cr-v2",
+      "density": "flow-2",
+      "evaluation_steps": 3600
+    }
+  },
+  "source_sha256": {
+    "src/sac_rwb/Env.py": "a5c29b446e095ada8344d86e02b7ba4cb98204ae634da025eceecff03901307f",
+    "src/sac_rwb/algos/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/sac_rwb/algos/ablation_models.py": "633d2a515ba2f4e9544848b50535dfdf00f17f56a2b117b4e458d1e00ee1b5b2",
+    "src/sac_rwb/algos/experiment_scope.py": "174b61ebdbec7246144da093432caf91db2c0ea71d8ca60acdf797c629936040",
+    "src/sac_rwb/algos/horizon_risk.py": "1b0c4d7d5804a353f19c883e5a03a1243ddc7f765f6b21c7b8e06e010daf5b1a",
+    "src/sac_rwb/algos/joint_risk.py": "4b24ff8ae9fc4ace6932682e9a0fb5e8992710eaa8b3e9fa5472dc2fa129e8a3",
+    "src/sac_rwb/algos/journal_io.py": "ca04b950317c799df6c96256afc461276f02786458899ef08c0aeb0431b1a0a5",
+    "src/sac_rwb/algos/main_risk.py": "4de10008f1ea805dc39230db7bd5aeea25236805014616a109b47a96f0fdbece",
+    "src/sac_rwb/algos/mixed_author/__init__.py": "6ca662e753b354f092f20222bbebb312a2fb2f5b8aa2b478f838d8b0e7797f00",
+    "src/sac_rwb/algos/mixed_author/adapter.py": "474729cc193bbae6f31d149bd1bbf2b88c9c380d776f70db6fbacbd85d6506b2",
+    "src/sac_rwb/algos/mixed_author/controller.py": "ed6edf34290a8fe215301ed41765597792a32379dd175bbc73ea5035dcc8cf6a",
+    "src/sac_rwb/algos/mixed_author/env_adapter.py": "eab69fa1d74e5ef4468f58222c29e46f23fdb9cdc645c7622fa6a1f0a10273f3",
+    "src/sac_rwb/algos/mixed_author/learner.py": "c7fd152386199292442c72f4af7c329c958497e3e77a289c257c2f4f8ba18d0d",
+    "src/sac_rwb/algos/mixed_author/observation.py": "c206e76c55189c2cb58c72710dcc73a47775131b095006515206ab943369acce",
+    "src/sac_rwb/algos/mixed_author/protocol.py": "d5d26b001496bb2059e6178bd7d1e6c5f4b384341727aa66433e75b5898b8bee",
+    "src/sac_rwb/algos/mixed_author/reward.py": "a265e79596e1baeba3836e5bb10e910ccae739460b7fde65461135a98d3a4f12",
+    "src/sac_rwb/algos/online_risk.py": "35b2b70212c565377e4ba27a5275edf03a636ae19ae4341dd1c8d0ab3639eae3",
+    "src/sac_rwb/algos/original_models.py": "ac6fdcde6a607bd102ad5cab355cfaee23d3b2ab1597c99127990724618a90d2",
+    "src/sac_rwb/algos/p4_data.py": "dead2168717c4ddf415fe794a57f951dd6f05eb0bd131989051b388c8dcb3c72",
+    "src/sac_rwb/algos/p5_experiment.py": "2b428ff24ca46c6167672ff81e5119aa379f0cda8434980fcdbc241982d3dd03",
+    "src/sac_rwb/algos/p5_metrics.py": "86157223cdb77a4e31c10c0729d709f7af868c2be9cedfa71ae7d5ce9c23db26",
+    "src/sac_rwb/algos/p5_models.py": "c3b0ec00aa0d0ad6b028e982a1fecc20cf561e40f2373ff0c786ed113375a3a6",
+    "src/sac_rwb/algos/risk_optimization.py": "81eacda8373d4cf5adee20ed9db1f49d19146b0c81b22932f72720590b68f2ee",
+    "src/sac_rwb/algos/risk_training.py": "a4ef43ffc678f36f54bcab8a1e6db03dfa4f5151c446c274396d0a4fde58b514",
+    "src/sac_rwb/algos/spatiotemporal_risk_model.py": "be3f341bb1e5a0de2da2ca817d3f2a09e5d6f39bba655cd19918cb6a7ac781b0",
+    "src/sac_rwb/algos/system_baselines.py": "0a9dc61e48c20bb2c3c42b222d50bd51acea11f15280d2c524360c4ddc380b0d",
+    "src/sac_rwb/algos/transformer_risk_model.py": "bce9a0d58f2d6e0f6f9f7693c9b1283db5aa44610c72e6c148cecee281abae20",
+    "src/sac_rwb/algos/transition_credit.py": "8d030f863ea48c021056a36039cddadde7da210ac1ae81edc185f274443bb53a",
+    "src/sac_rwb/core/NetMap.py": "bbaf57344c9b1cafcd8fa7f7b03ec4bda8fbc6b410a2596f21b92948d100dd73",
+    "src/sac_rwb/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/sac_rwb/core/costomized_data_structures.py": "c8c7515bf9de898e73e0d12628b7e8a043a41fc933bc7c6e4306581e0b4b7568",
+    "src/sac_rwb/core/monitor.py": "4f1ee5008668582c0322a1a5e03344e142ade54b6d572263d6dfcfdbfb53513e",
+    "src/sac_rwb/core/output_storage.py": "d508ba030fda3fa2fbc4ef1e80bb241127f2dffe1d9dd9694431f16c83f6c544",
+    "src/sac_rwb/core/physical_reward.py": "e7f4aa980a2febd9f6b40e023b9f5820e37a0d1421248465946e0a1d5eaa02d7",
+    "src/sac_rwb/core/runtime.py": "eac28f60ca7b3f9978ec721a5f20262b14b739bc624ea5917694530dfa4aa648",
+    "src/sac_rwb/core/sumo_interface.py": "50a5b191add3c2f20167fe0a08316d338f09ad0afed2142c8d37eed02614979d",
+    "src/sac_rwb/core/utils.py": "81402cb3e9d0402376119130f0bcc130911a3e7cba462a85830037ecba7bef78",
+    "src/sac_rwb/sac/SAC.py": "bed0b31af0154357c8d3938b3502f120c12f785412e915e5ac5e9efd9cddae21",
+    "src/sac_rwb/sac/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/sac_rwb/sac/disk_replay.py": "b32284543954ec95db95b0f4c21d635b364a81edae3c19341690b69952b263b4",
+    "src/sac_rwb/sac/utils.py": "8fc8a337a96a9b3fa0e6faa912267565ae69ee65261ae23a44026b1d36133a64",
+    "src/sac_rwb/test_sac.py": "401cf8e8d29f3317972c1af80dc1a246b06eed7c85b26bc577f69d5106ed9042",
+    "src/sac_rwb/train_sac.py": "e6ea5670563fcb449704d2fa9904387be0262fa63b21b8f683d0e6221b512a32",
+    "scripts/accept_p012.py": "ff99467e37fc8dc77832a3c8c01ae3c275c9e234795fe63b681ee405c2eb050d",
+    "scripts/accept_p3.py": "45224e2cbfd7e5b6633b995ede3f267645dd6c4978c6d464b4d990464e87bf4b",
+    "scripts/accept_p4.py": "e2a6cb9330b037828108f568bc19b83158ad1968a9bb97b7d1d0e7fe0304a17c",
+    "scripts/accept_p5.py": "4e68b6d332f2eb346ea6acbce976f0ee1776a638e2bf50d705bb2e6a15a7b21c",
+    "scripts/audit_p0123.py": "6ca77a859f77b451cf4e5008f5a506baaea36327c813c4fd323cffd1e705e359",
+    "scripts/audit_p4.py": "b8d717216d74f87e2ff0978f091d2ee1a81a823a70443c6bcb85b65a54b9bb77",
+    "scripts/audit_p5.py": "683a183f9362692c455953ae976d8b7c7315cf5061ba7cf6d0d6fa8301cc29ae",
+    "scripts/audit_storage.py": "ed235e2932a18106ca11aeab2e486cca80a786f99fe8cbc79a9ddd96df35a48b",
+    "scripts/benchmark_risk.py": "d64cb2dcd553b0996514e5a1e7f697a534485689e93ef1d0c9c456fc952bb37f",
+    "scripts/benchmark_storage.py": "52aa81a295564d83d984c63d935802efa25510933a17afab80729a7f6652903c",
+    "scripts/check_mixed_author.py": "3336c9eddcc1247641a624db2ae7da6d0acd1f8096bc7062784a4bbc6a40b0dd",
+    "scripts/clean_retired_eval_work.py": "5d86db53d121c0930a5ea8693bcbf1b89146a7f4e1a68e81848f593ebb559f9f",
+    "scripts/collect_p4.py": "ef0bf235a17f37bb2279704427f826d8cffcdb1b27121bb2427d05afcef6e073",
+    "scripts/compress_journals.py": "93447d161dd30edab912dbfe535414a70dded6045848e08b44a757fa2e72619a",
+    "scripts/consolidate_p5.py": "48141173bd69e866e8bc14763860aad344eeabcc2c851f23304f8deb37fe79c3",
+    "scripts/experiment_plan.py": "fd1a2c6e424a44e7e72ca13ee81aac8b5355dabb157fd210124ee2a8438f6e10",
+    "scripts/export_p5.py": "40b393d829c655595532f717529e531422f545de6d0417eab77124c378b9cb52",
+    "scripts/export_test_curves.py": "c8a3596a0bd696a8d33effa5d07e3e6783a4bb3a4333b2f8d3b605e13f6ab782",
+    "scripts/extend_p4_train.py": "420d10c15d44fe816d5777bc5acf821aedf220d5489ac6c985a88a1f8b73c329",
+    "scripts/format_chapter_docx.py": "61c8924977b5971fd6a97faa69a3989b3475a5c1b7a2a3e47358c4ba90a4f9b1",
+    "scripts/historical_analysis/m1_s0_analysis_20261204/analyze.py": "93a5c57153db651285ca8bebb72037fde82ce5ec6a1d536f5ddc9a3484df3353",
+    "scripts/historical_analysis/m1_s0_analysis_20261204/cr_detail.py": "683d907f6dfad11f5b8ff196a8ba66317780bad8c1d0e0ca709259006149987b",
+    "scripts/historical_analysis/m1_s0_analysis_20261204/inspect_training.py": "1987821751c17bcab164e23a8d49597cf7b915f584a0937f301ced64e9b1a7dc",
+    "scripts/historical_analysis/m1_s0_analysis_20261204/test_stages.py": "e49b43a39368dee1d7660bc1770a4849a9007afcc0531fefce5bbdb445011bd7",
+    "scripts/historical_analysis/m1_s0_analysis_20261204/verify.py": "a735650e449d5d04b64e44d91da21d869cd063948ac43f1dc1afc7003b510b00",
+    "scripts/optimize_storage.py": "26afc6b0ec7b6de44a9d856751b566f8e11824c8eb6a55336cc45e57b46895fb",
+    "scripts/original_worker.py": "7063f0021705c2fc3a58a8dda6608ce87c801f4136c4ee536952442c033876de",
+    "scripts/p0_snapshot.py": "1591acc140b2361f59daa723f089dbd44536bd36eb83a07894e01e2d07b1adf0",
+    "scripts/p5_reuse.py": "3b5c388c54986f1e690f68201f6755edf2e9818aff3d8abd8ff7d9937bef0b84",
+    "scripts/p5_scope.py": "076e2acaac47ba0953d271e0323f2fd6869d439c158764becd394b6557202568",
+    "scripts/p5_storage.py": "6b7587aa5a53014b24c031ab47bb83691d84f33fe03a2e8ee587c21410b482f1",
+    "scripts/p5_worker.py": "15f38b243ba66114538e6cd210c1988d02bac966f43800c6b22c754be951bae1",
+    "scripts/package_p5.py": "7ac954f37b79c8529c1471f5bb46d6595ad2ac733efc5ceeced763fa5d5a5593",
+    "scripts/plot_run_metrics.py": "e52fa91c93abefe8c9dfaa55f5990be38070d452c411d8a6c3d575737e47e104",
+    "scripts/repair_fcfs_run.py": "92531b2197afa038f766324f55d6f8bbc877861d55240f3098bcf81f6dd8a761",
+    "scripts/review_p5_progress.py": "9f59e1c0bae8fa8f4659dbc8a055fdcac86a7c301caf2d2ff83c198e615366e7",
+    "scripts/reward_logging.py": "6958244a72d38cf5b14d46823a1acf52cc7fc9e4d76d1d548c5e02d996c434d5",
+    "scripts/run_ablation.py": "47055400859c995554e7894dd34a7ec7b26b65d961d0200e12d1c18dfe23310e",
+    "scripts/run_candidate.py": "47fce7123e125e885aefff307240e62c56a3296cd1b621654ec7fffb7dc8f6a7",
+    "scripts/run_experiments.py": "27fd71bd7bfa662f0d12fb8a3143d2da48ef85a29ea9f779c1aee1db2f060c6b",
+    "scripts/run_flow_tests.py": "1054d4a04075098ed3b487f1dbc0d26631596f5a6a5c1f2f541e22604ed772ac",
+    "scripts/run_fresh_experiments.py": "42a3971c441fdd2980549a1681c58ea6d8e7dd1e8311db1d573d32d76b9611fd",
+    "scripts/run_m1_s0.py": "cfc1b1c75045518562352c20598bcf74ee09d8450a94d986bb8f7e1114199134",
+    "scripts/run_m1_s0_paired.py": "8bcb174a8af1b7912ba3ef372a0e30807fa7872e2bcebf0a45d9f00fd68fc47b",
+    "scripts/run_mixed_comparison.py": "a1f4885f463ae0d1ee7fc938f386c9d55d677e1cd50dcc4728353d4e6d418a43",
+    "scripts/run_ppo_paired.py": "c8d0ab8b15a6ba6a28b4ec19894fe3aea2e1f86defe8acd968627281ac9c413f",
+    "scripts/run_unit_checks.py": "a4d28b771343018917bb90cab3d013ae455d27e5be2d506c25aeb838b377f165",
+    "scripts/stage_p5_storage.py": "d13f11929a1ac24e110e54dfe4040c1091c3268797216780fd210a3e939982c8",
+    "scripts/stgr_v2.py": "58048817036164cab7b585e90746e60e2b05dd597f121a88089827e024eb8a20",
+    "scripts/stgr_v2_batch.py": "b1f177c505c0848101b0cd4d56c0eeb9a76a8295fb90bf5c310a0c4e396ea0ea",
+    "scripts/summarize_experiments.py": "4b3c772e1ac999cb1c18b1d6c88ef11e1f1ecc80e205ce5572aa74f28e01e6fe",
+    "scripts/tensorboard_live.py": "f712b992d54addbcd3421657be2c334fdbd9805bfedb7cf024b9786071731ec4",
+    "scripts/training_progress.py": "8b9e45c1d6fc26e8e5d69b80ef4ccf81e89f71ad83f726551d71bb154a54c510",
+    "scripts/verify_p01234.py": "9c7aa3a392e7f936fd5a9170d624bdd8a2072cd6cb6a2234d298871a00eb560d",
+    "scripts/verify_plan.py": "169253fddacdd8bcb303433081a643d8cca552ce13fd5e0dc64358bc9dbeffba",
+    "scripts/verify_storage.py": "0282fd3b236fbf6e03454d1fd2f123d3221b81c3c1b24d57a94ebb4424698ff6"
+  },
+  "network_sha256": "2f9aac9750a21fad365a0316b33e5f14fae09ae8cb0c5da1506d0cd9463c39e4",
+  "files": {
+    "scenarios/scenarios.json": "ef851ef9c48417e43bbb4445622d82eca50f8f95351c4039d823896b2e000983",
+    "scenarios/train-2400-2/routes.xml": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+    "scenarios/train-2400-2/osm.sumocfg": "73e224a399f8e2cb040eba1f12fd5dcd058565701c00aa52341f3b433480ed10",
+    "scenarios/train-2400-1/routes.xml": "a94748aa2daf6af08a6145afd8a150bc00c382e9feafbc93b89485e98e31081c",
+    "scenarios/train-2400-1/osm.sumocfg": "277529ad64b2e686a051ce3b3d2ba361c7f0ceadbc2aa5144fe854028b616eb9",
+    "scenarios/train-1200-3/routes.xml": "5332afded78e0cb90eafd05b60a815b855987b95de49d2362cfcb1d117a46381",
+    "scenarios/train-1200-3/osm.sumocfg": "40491c5cbe9c580a69c726855fc2ec9fd4840fc53f06b812c0a0bc2d3e0ec3f7",
+    "scenarios/train-2400-3/routes.xml": "2bb7c201ecd2756cf027473e099915e26b10659fe3870e7bcc1eeb5678d205ed",
+    "scenarios/train-2400-3/osm.sumocfg": "e3270699155940bec61573bd082f66acdcc0376981087a64da4756b0f6d73698",
+    "scenarios/train-0-2/routes.xml": "a1e09929f468ff8c55959d63dae806ad1737cd23d1bd6a7097fa6eb0a24ad181",
+    "scenarios/train-0-2/osm.sumocfg": "11f6c69516c8343b5a8235a34e1a14dd00d83fc8f60ecc1b4ff3259300568945",
+    "scenarios/train/routes.xml": "3170b62fb1dc5200b608e82f24c8b3e001181b3e0ce84a71d7cb3599626ee736",
+    "scenarios/train/osm.sumocfg": "156315a8f18a20cdb83e6ba900ca41986fda66557967205195c92d179d36fe44",
+    "scenarios/train-0-3/routes.xml": "c4c3b518230ffa1d622f0d9dc9f20cc5eda47f6e94e9f65f2fd917fffc051ce5",
+    "scenarios/train-0-3/osm.sumocfg": "0934bf38e856093a84e41e8301f3f4e1c0309fd8b9bf61179238071b48df766e",
+    "scenarios/test/routes.xml": "2f8694d1fc9fbe49d6d0fde1de4d9da1cd1c000566c3c0436ee4f7a3d684b068",
+    "scenarios/test/osm.sumocfg": "bd2b148aeeaba505e16aa5d10cc84813a3be679bf8e7834e0996025e996e8692",
+    "scenarios/test-flow-2/routes.xml": "b393143234f26659f7e4f70b4d86c754b9d1de25a7dd05514696cdeb9e10549f",
+    "scenarios/test-flow-2/osm.sumocfg": "203c3f7444d04ef61391b9714917e829d1e147c45436dfeaa01fd3f1076faf6f",
+    "scenarios/validation-flow-1/routes.xml": "fe137fac0ff40881b8a802c00d8e6ebf6a46d2fa994540c5ef1f2d7cb05763bd",
+    "scenarios/validation-flow-1/osm.sumocfg": "9fdd9a4c745b3eaf5deb28fd8f7f0d6a79b8db16e1b8147399e07e1b98f1649f",
+    "scenarios/test-flow-1/routes.xml": "d118e86a7f1ee20ad0b52dcf523f0fc1a9adc5a46f11112e6180d9eaf4c7590e",
+    "scenarios/test-flow-1/osm.sumocfg": "c1f0d7e0c803b932e9f598e28cda8841552b4e0966fe22712f175b7a9e38e76c",
+    "scenarios/train-1200-2/routes.xml": "3de437042f20f8abad3fcbd4bd6038a88ea582eaa37dd78e6ec2bb644aac4446",
+    "scenarios/train-1200-2/osm.sumocfg": "91242c1d847f46daec86d682d6add62f6a617de30f57347d6dbe378ed7c82479",
+    "scenarios/validation/routes.xml": "e18836ea330d09910b8c95a869e26731e5e4b07c6585d617d45577993750a75e",
+    "scenarios/validation/osm.sumocfg": "ad77b5352a1e1f3b714081e74ca919d0a28b7374da52fcb6e30d39c9883fb3b5",
+    "scenarios/train-1200-1/routes.xml": "cd0e3923c247edcbe6992601ea3e95e9e41557d9540312ad6ef199f21343284a",
+    "scenarios/train-1200-1/osm.sumocfg": "d524e8a06fef34a764b2dafa5560b6c9729a0a861debafc5cf9e32935772f9c3",
+    "scenarios/test-flow-0/routes.xml": "2f8694d1fc9fbe49d6d0fde1de4d9da1cd1c000566c3c0436ee4f7a3d684b068",
+    "scenarios/test-flow-0/osm.sumocfg": "be4837ddee4d74af43b3af8ef334017a88f8ca8eb0c11abc16ad6744bbf468ae",
+    "scenarios/validation-flow-2/routes.xml": "ca03441c98d41a5cde0e19d7f7455cc28b852b55ccb332c0ed7e6fe4ac2c7d5a",
+    "scenarios/validation-flow-2/osm.sumocfg": "567389e3fbf68000157665c6f0eeba9208a2788007ac4cfad670b9346125b91a",
+    "scenarios/train-0-1/routes.xml": "ccf0a431cd9ca1ab7e1abd32f77f58ca86273a7c90c7174dcb9cf244c9daa2e8",
+    "scenarios/train-0-1/osm.sumocfg": "9986539fcfd14c40d31e43db1ba78a756bebcebe2d8a6be2da1001180d145a83",
+    "scenarios/validation-flow-0/routes.xml": "e18836ea330d09910b8c95a869e26731e5e4b07c6585d617d45577993750a75e",
+    "scenarios/validation-flow-0/osm.sumocfg": "25c30242fc0db6ad1bc1e7ba97c1a0e6b8a9a90c7154a2b1acd8e3cee09971e0"
+  },
+  "digest": "04df2975f455cfe8bf1d3eb963bd090d0fcf53f003dead224cf57decfa9f20aa"
+}

@@ -1,0 +1,74 @@
+{
+  "completed": true,
+  "variant": "ppo",
+  "seed": 23,
+  "protocol_version": "original-v1",
+  "reward_version": "physical-progress-v4",
+  "decision_steps": 200000,
+  "ppo_updates": 65702,
+  "sac_updates": 0,
+  "risk_updates": 0,
+  "actor_sha256": "61384902d0925f60c6dce5d48dc1665f3d8a47b6e2167d9aa2b301b56b3b9360",
+  "initial_actor_sha256": "6b02d2016ae67dc45aed92c06e020c23378ab5bc727185819cbf1d314170a204",
+  "policy_parameter_count": 91394,
+  "critic_parameter_count": 91393,
+  "risk_parameter_count": 0,
+  "network_config": {
+    "algorithm": "PPO",
+    "state_dim": 98,
+    "action_dim": 1,
+    "numerics_version": "latent-kl-v4",
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "distribution": "tanh Gaussian",
+    "risk_predictor": false,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "epochs": 10,
+    "batch_size": 256,
+    "entropy_coefficient": 0.0,
+    "value_coefficient": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.01
+  },
+  "initialized_from_scratch": true,
+  "storage_configuration": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "effective_journal_storage": {
+    "physical": "gzip",
+    "rewards": "gzip",
+    "risk": null,
+    "replay": null
+  },
+  "training_seconds": 36657.518101444,
+  "rewards": {
+    "reward_sum": -2698708.641163372,
+    "reward_count": 3634150,
+    "reward_mean": -0.7425969322024055,
+    "reward_decisions": 200000,
+    "efficiency_reward_sum": -2612348.6411633743,
+    "efficiency_reward_count": 3634150,
+    "efficiency_reward_mean": -0.7188334661924726,
+    "risk_reward_sum": 0.0,
+    "risk_reward_count": 3634150,
+    "risk_reward_mean": 0.0,
+    "collision_reward_sum": -86359.99999999841,
+    "collision_reward_count": 3634150,
+    "collision_reward_mean": -0.02376346600993311
+  },
+  "tensorboard_logdir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/tensorboard/stgr-v2-804442d8/ppo-23",
+  "metric_schema": "reference-cr-v2",
+  "implementation_revision": "stgr-v2",
+  "protocol_sha256": "69fe96c1aa25791eff442c9763772be372881825b0ad6138c30def23c4dc5a22",
+  "training_reward": "delayed-vehicle-onset-v2 for SAC/PPO; Wang author reward",
+  "collision_credit": {
+    "credited_vehicle_events": 8636,
+    "censored_boundary": 61855
+  }
+}

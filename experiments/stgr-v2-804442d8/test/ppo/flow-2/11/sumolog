@@ -1,0 +1,46 @@
+***Starting server on port 55959 ***
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (569ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+Simulation ended at time: 1.00
+Reason: TraCI issued load command.
+Performance: 
+ Duration: 0.50s
+ TraCI-Duration: 0.49s
+ Real time factor: 2.01207
+ UPS: 0.000000
+Vehicles: 
+ Inserted: 0
+ Running: 0
+ Waiting: 0
+Statistics (avg):
+ RouteLength: 0.00
+ Speed: 0.00
+ Duration: 0.00
+ WaitingTime: 0.00
+ TimeLoss: 0.00
+ DepartDelay: 0.00
+
+Loading net-file from '/home/lab2439/Work/LXM/SAC-STGR/src/sac_rwb/real_data/CSeditClean_1.net_threelegs.xml' ... done (520ms).
+Loading done.
+Simulation version 1.12.0 started with time: 0.00
+Simulation ended at time: 3600.00
+Reason: TraCI requested termination.
+Performance: 
+ Duration: 440.61s
+ TraCI-Duration: 417.22s
+ Real time factor: 8.17057
+ UPS: 6952.315674
+Vehicles: 
+ Inserted: 6206 (Loaded: 14277)
+ Running: 1343
+ Waiting: 8071
+Teleports: 488 (Collisions: 488)
+Statistics (avg):
+ RouteLength: 2900.14
+ Speed: 7.72
+ Duration: 426.89
+ WaitingTime: 81.62
+ TimeLoss: 136.63
+ DepartDelay: 93.83
+

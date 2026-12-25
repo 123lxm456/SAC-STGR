@@ -1,0 +1,22 @@
+{
+  "simulation_steps": 1035,
+  "departed": 2833,
+  "arrived": 1902,
+  "successful_arrivals": 1872,
+  "unfinished_departed_vehicles": 931,
+  "collision_pair_events": 62,
+  "collision_vehicles": 74,
+  "collision_events_per_1000_departed": 21.88492763854571,
+  "collision_vehicle_fraction": 0.02612072008471585,
+  "completion_fraction": 0.6607836216025414,
+  "aql": 0.2806461352657005,
+  "awt": 10.44165006038646,
+  "mean_speed": 7.028058041723434,
+  "vehicle_time_samples": 671264,
+  "group_time_samples": 33120,
+  "definitions": "Reference AQL=sum approach vehicles within 30m/(groups*steps), no halted-speed threshold, unit veh; reference AWT=sum group mean waiting time/(groups*steps), unit s. Pair-event and vehicle-fraction fields are stricter supplementary physical audits.",
+  "reference_conflicts": 60,
+  "intersection_entries": 2241,
+  "reference_cr_fraction": 0.02677376171352075,
+  "reference_cr_percent": 2.677376171352075
+}
