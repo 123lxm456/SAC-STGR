@@ -1,0 +1,85 @@
+{
+  "completed": true,
+  "variant": "s0",
+  "seed": 11,
+  "decision_steps": 200000,
+  "rewards": {
+    "reward_sum": -2635644.4124059076,
+    "reward_count": 3568732,
+    "reward_mean": -0.7385380612514214,
+    "reward_decisions": 200000,
+    "efficiency_reward_sum": -2549674.4124059086,
+    "efficiency_reward_count": 3568732,
+    "efficiency_reward_mean": -0.7144482724973208,
+    "risk_reward_sum": 0.0,
+    "risk_reward_count": 3568732,
+    "risk_reward_mean": 0.0,
+    "collision_reward_sum": -85969.99999999878,
+    "collision_reward_count": 3568732,
+    "collision_reward_mean": -0.024089788754100554
+  },
+  "sac_updates": 19801,
+  "risk_updates": 0,
+  "risk_update_attempts": 0,
+  "safe_pool": 0,
+  "collision_pool": 0,
+  "initial_actor_sha256": "006e94b855e13582ac6f6721f63ac5204e1b993cbb985df562fe632cd6e629aa",
+  "actor_sha256": "450f41a1a79a0bc2152345125efad9e3a13e22b93afb5402d58279dcaff92a42",
+  "risk_sha256": null,
+  "risk_supervision": null,
+  "inference": {
+    "calls": 0
+  },
+  "risk_parameter_count": 0,
+  "policy_parameter_count": 91650,
+  "critic_parameter_count": 183298,
+  "training_seconds": 15252.978679829044,
+  "network_config": {
+    "p5_variant": "s0"
+  },
+  "initialized_from_scratch": true,
+  "protocol_version": "original-v1",
+  "reward_version": "physical-progress-v4",
+  "final_risk_weight": 0.0,
+  "natural_window_size": 0,
+  "natural_prevalence": null,
+  "risk_score_mean": null,
+  "risk_score_fraction_above_half": null,
+  "risk_positive_prior_floor": 0.0,
+  "online_hyperparameters": {
+    "decision_steps": 200000,
+    "episode_decisions": 1000,
+    "update_every": 10,
+    "risk_updates_per_trigger": 1,
+    "learning_starts": 2000,
+    "risk_lr": 3e-05,
+    "risk_minimum_updates": 500,
+    "risk_ramp_updates": 1500,
+    "episodes": 200,
+    "sac_updates_per_trigger": 1,
+    "credit": {
+      "horizon": 10,
+      "decay": 0.2,
+      "penalty": 10.0
+    },
+    "passive_distance": 90.0,
+    "calibration_weight": 1.0
+  },
+  "storage_configuration": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "training_reward": "delayed-vehicle-onset-v2 for SAC/PPO; Wang author reward",
+  "collision_credit": {
+    "credited_vehicle_events": 8597,
+    "censored_boundary": 60461
+  },
+  "effective_journal_storage": {
+    "risk": null,
+    "rewards": "gzip"
+  },
+  "tensorboard_logdir": "/home/lab2439/Work/LXM/SAC-STGR/experiments/stgr-v2-804442d8/tensorboard/stgr-v2-804442d8/s0-11",
+  "metric_schema": "reference-cr-v2",
+  "implementation_revision": "stgr-v2",
+  "protocol_sha256": "69fe96c1aa25791eff442c9763772be372881825b0ad6138c30def23c4dc5a22"
+}
