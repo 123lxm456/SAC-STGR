@@ -13,7 +13,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/sac_rwb'))
 from algos.p5_experiment import seed_all, write_json, fit_offline, load_corpus, balanced_update, corpus_fingerprint, make_directory
-from algos.ablation_models import worker_predictor
+from algos.ablation_models import worker_predictor as legacy_predictor
 from algos.experiment_scope import ABLATION_PROFILE
 from algos.online_risk import OnlineRiskRuntime
 from algos.horizon_risk import HorizonRiskBuffer
@@ -31,6 +31,13 @@ from reward_logging import RewardRecorder, reward_components
 from algos.risk_optimization import (REVISION as RISK_REVISION, MODE as RISK_MODE,
                                      RetainedRiskBuffer, centered_risk_signal,
                                      isolated_balanced_update)
+
+
+def worker_predictor(variant, protocol):
+    if protocol.get('risk_v3') and variant in protocol['risk_variants']:
+        from algos.v3_risk import predictor
+        return predictor(variant)
+    return legacy_predictor(variant, protocol)
 
 
 def env_config(scene, seed, predictor, collector=None, observer=None, horizon=1000):
@@ -54,6 +61,11 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     seed_all(seed)
     predictor = worker_predictor(variant, protocol).to(device)
     hp = protocol['online']
+    v3 = protocol.get('risk_v3') if variant in ('m1', 'a_b', 'b0') else None
+    if v3:
+        from algos.v3_risk import DiagnosticBuffer, shape
+        from collections import Counter
+        interval = Counter()
     joint = protocol.get('profile') in ('m1-fcfs-ppo-200-v1', ABLATION_PROFILE, 'stgr-v2')
     optimized = joint or protocol.get('implementation_revision') == RISK_REVISION
     original = protocol.get('version') == 'original-v1'
@@ -64,7 +76,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
     buffer_class = RetainedRiskBuffer if optimized else NaturalWindowBuffer if modern else HorizonRiskBuffer
     if joint:
         from algos.joint_risk import JointRiskBuffer
-        buffer_class = JointRiskBuffer
+        buffer_class = DiagnosticBuffer if v3 else JointRiskBuffer
     collector = buffer_class(output / 'online-data', dict(
         split='train', scenario_id=scene['scenario_id'], seed=seed, run_id=str(output),
         behavior='online shared SAC; from scratch', frozen_risk_model=False,
@@ -155,10 +167,26 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                         from algos.joint_risk import prior_probability
                         p = collector.smoothed_prior
                         raw = {key: collector.staged[env.convert_virtual_id_to_real_id(key)]['score'] for key in state}
-                        scores = {key: weight * max(0., prior_probability(value, p) - p) for key, value in raw.items()}
+                        if v3:
+                            scores, stats = shape(raw, p, weight, v3)
+                            collector.costs.extend(3. * value for value in scores.values())
+                            interval.update(stats)
+                            for key, value in raw.items():
+                                interval['score_bin_{}'.format(min(9, int(value * 10)))] += 1
+                                action = actions[key]
+                                interval['braking' if action < 0 else 'accelerating_or_zero'] += 1
+                                interval['hard_braking'] += int(action <= -2.5)
+                            interval.update(actions=len(raw), prior_sum=p * len(raw),
+                                            prevalence_sum=collector.prevalence * len(raw))
+                        else:
+                            scores = {key: weight * max(0., prior_probability(value, p) - p) for key, value in raw.items()}
                 score_mean = float(np.mean(list(scores.values()))) if scores and collector is not None else None
                 costs = begin_credit(env, actions)
                 next_state, rewards, dones, _, _, replay_next = env.step(actions, scores)
+
+                components = reward_components(env, rewards)
+                if v3:
+                    interval['efficiency_cost'] -= sum(part['efficiency'] for part in components.values())
 
                 def commit(values, parts, states=state, commands=normalized, following=replay_next,
                            terminal=dones, index=steps + 1, number=episode + 1):
@@ -167,7 +195,7 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                         agent.replay_buffer.add(states[vehicle], np.asarray(commands[vehicle]), value,
                                                 following[vehicle], bool(terminal.get(vehicle, False)))
 
-                dispatch(env, costs, rewards, reward_components(env, rewards), commit)
+                dispatch(env, costs, rewards, components, commit)
                 for vehicle, done in dones.items():
                     if done:
                         next_state.pop(vehicle, None)
@@ -219,6 +247,16 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
                                 reward_risk_model_updates=reward_risk_updates if collector is not None else None)
                         if joint and collector is not None:
                             row['risk_prequential'] = collector.diagnostics()
+                            if v3:
+                                row['v3_interval_sums'] = dict(interval)
+                                if risk_diagnostics:
+                                    row['balanced_bce'] = risk_diagnostics['loss']
+                                    row['natural_bce'] = risk_diagnostics.get('natural_bce')
+                                    row['risk_objective'] = risk_diagnostics.get('objective', risk_diagnostics['loss'])
+                                row['risk_efficiency_ratio'] = (
+                                    interval['risk_cost_v3_actual'] / interval['efficiency_cost']
+                                    if interval['efficiency_cost'] else None)
+                                interval.clear()
                         telemetry.write(json.dumps(row) + '\n')
                         telemetry.flush()
                         if writer is not None:
@@ -230,6 +268,8 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
             if credit is not None:
                 credit.flush(env.env_step, final=True)
             reward_summary = reward_log.episode_summary(reward_start, episode + 1, steps)
+            if v3:
+                reward_summary['risk_diagnostics'] = collector.epoch_summary()
             if credit is not None:
                 reward_summary.update(training_reward=protocol['training_reward'],
                                       traffic=scene['train_schedule'][episode]['scenario_id'],
@@ -310,6 +350,8 @@ def _train(protocol, scene, variant, seed, output, device, tensorboard_root, pro
             report['collision_credit'] = dict(credit.stats)
             if collector is not None:
                 report['risk_training_mode'] = 'balanced-plus-natural-v2'
+        if v3:
+            report.update(risk_v3=v3, risk_reward_mapping='bounded-excess-v3; coefficient -3')
         report['effective_journal_storage'] = dict(risk='xz' if compression and collector is not None else None, rewards='gzip')
         if tensorboard_dir is not None:
             report['tensorboard_logdir'] = str(tensorboard_dir.resolve())
