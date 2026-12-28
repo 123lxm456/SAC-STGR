@@ -1,0 +1,42 @@
+{
+  "epoch": 33,
+  "decision_steps": 33000,
+  "agent_steps": 173964,
+  "policy_updates": 32000,
+  "target_updates": 64,
+  "epsilon": 0.020000000000000018,
+  "author_reward_sum": -45.63390476190481,
+  "physical_reward_sum": -1590.2583476271845,
+  "agent_transitions": 4878,
+  "shield_overrides": 40,
+  "metrics": {
+    "simulation_steps": 1080,
+    "departed": 1391,
+    "arrived": 1074,
+    "successful_arrivals": 1069,
+    "unfinished_departed_vehicles": 317,
+    "collision_pair_events": 3,
+    "collision_vehicles": 6,
+    "collision_events_per_1000_departed": 2.156721782890007,
+    "collision_vehicle_fraction": 0.004313443565780014,
+    "completion_fraction": 0.7685118619698059,
+    "aql": 0.04146412037037037,
+    "awt": 0.03377700617283951,
+    "mean_speed": 9.079350114756355,
+    "vehicle_time_samples": 279418,
+    "group_time_samples": 34560,
+    "definitions": "Reference AQL=sum approach vehicles within 30m/(groups*steps), no halted-speed threshold, unit veh; reference AWT=sum group mean waiting time/(groups*steps), unit s. Pair-event and vehicle-fraction fields are stricter supplementary physical audits.",
+    "reference_conflicts": 3,
+    "intersection_entries": 8010,
+    "reference_cr_fraction": 0.0003745318352059925,
+    "reference_cr_percent": 0.03745318352059925
+  },
+  "losses": {
+    "policy_updates": 32000,
+    "target_updates": 64,
+    "dqn_loss": 0.0589141771197319,
+    "mean_abs_td_error": 0.32274484634399414
+  },
+  "tensorboard_directory": "/home/lab2439/Work/LXM/SAC-STGR/experiments/wang-common-200-v1/tensorboard/mixed-23/attempt-1796991639134605106",
+  "directory": "epochs/0033-attempt-0001"
+}

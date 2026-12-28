@@ -1,0 +1,69 @@
+{
+  "completed": true,
+  "variant": "ppo",
+  "seed": 37,
+  "protocol_version": "original-v1",
+  "reward_version": "physical-progress-v4",
+  "decision_steps": 200000,
+  "ppo_updates": 10007,
+  "sac_updates": 0,
+  "risk_updates": 0,
+  "actor_sha256": "564a9dbfba342a3e53516c49c1f734c3a08c3f33bbfea1048ba1e643d4b20a45",
+  "initial_actor_sha256": "274ec6b174639c0c33fe5d656b87f71fe9607da9bd26aa39c0301508219026e5",
+  "policy_parameter_count": 91394,
+  "critic_parameter_count": 91393,
+  "risk_parameter_count": 0,
+  "network_config": {
+    "algorithm": "PPO",
+    "state_dim": 98,
+    "action_dim": 1,
+    "numerics_version": "latent-kl-v4",
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "distribution": "tanh Gaussian",
+    "risk_predictor": false,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "epochs": 10,
+    "batch_size": 256,
+    "entropy_coefficient": 0.0,
+    "value_coefficient": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.01
+  },
+  "initialized_from_scratch": true,
+  "storage_configuration": {
+    "journal_compression": "gzip",
+    "replay_storage": "memmap"
+  },
+  "effective_journal_storage": {
+    "physical": "gzip",
+    "rewards": "gzip",
+    "risk": null,
+    "replay": null
+  },
+  "training_seconds": 20190.624084794952,
+  "rewards": {
+    "reward_sum": -40370.87668576094,
+    "reward_count": 736224,
+    "reward_mean": -0.05483504570044027,
+    "reward_decisions": 200000,
+    "efficiency_reward_sum": -40030.87668576094,
+    "efficiency_reward_count": 736224,
+    "efficiency_reward_mean": -0.05437322973138737,
+    "risk_reward_sum": 0.0,
+    "risk_reward_count": 736224,
+    "risk_reward_mean": 0.0,
+    "collision_reward_sum": -340.0,
+    "collision_reward_count": 736224,
+    "collision_reward_mean": -0.0004618159690528969
+  },
+  "tensorboard_logdir": "/home/lab2439/Work/LXM/SAC-STGR/tensorboard_logs/fresh/joint-20261208T141950408833973/ppo-37",
+  "metric_schema": "reference-cr-v1",
+  "implementation_revision": "joint-progress-20261208",
+  "protocol_sha256": "f8da8fb57b499e71f8d49bcfe94dd78abbf9826acbf6106650167f7e02c61763"
+}
