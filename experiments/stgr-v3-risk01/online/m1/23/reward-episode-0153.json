@@ -1,0 +1,70 @@
+{
+  "episode": 154,
+  "decision_steps": 154000,
+  "reward_sum": -18645.926458470058,
+  "reward_count": 22966,
+  "reward_mean": -0.8118926438417686,
+  "reward_decisions": 1000,
+  "efficiency_reward_sum": -17333.014304297045,
+  "efficiency_reward_count": 22966,
+  "efficiency_reward_mean": -0.7547249980099732,
+  "risk_reward_sum": -782.9121541693894,
+  "risk_reward_count": 22966,
+  "risk_reward_mean": -0.03409005286812634,
+  "collision_reward_sum": -529.9999999999782,
+  "collision_reward_count": 22966,
+  "collision_reward_mean": -0.023077592963510328,
+  "risk_diagnostics": {
+    "resolved": 22670,
+    "frames": 189725,
+    "passive_frames": 24617,
+    "risk_cost_p50_p90_p99": [
+      0.0,
+      0.0,
+      1.1181695695016012
+    ],
+    "average_precision": 0.6103182958541051,
+    "brier": 0.004618784452900818,
+    "score_bins": {
+      "count": [
+        19480,
+        1206,
+        459,
+        267,
+        121,
+        97,
+        106,
+        118,
+        182,
+        634
+      ],
+      "positives": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        5.0,
+        139.0
+      ],
+      "predicted": [
+        1.8424085703515172,
+        1.200330948027823,
+        0.8754540664924416,
+        0.8237841142546118,
+        0.5643170050183547,
+        0.6741385944025344,
+        1.1089690866842443,
+        1.9956487229517825,
+        6.525578474184452,
+        219.98526940346903
+      ]
+    }
+  },
+  "training_reward": "delayed-vehicle-onset-v2 for SAC/PPO; Wang author reward",
+  "traffic": "32f5d26f8bb14a48e073103d65620ed7bbb623f218b2102b6b2157f8ca5037ee",
+  "simulation_seed": 154400
+}
